@@ -769,10 +769,20 @@
             </div>
           </div>
 
+          <div class="olah-info-box" id="olahBackupInfo">
+            <div id="olahBackupTerakhir">Backup terakhir: …</div>
+            <div id="olahLindungData">Perlindungan data dari browser: memeriksa…</div>
+            <div class="olah-info-tip">Simpan salinan backup di luar hape (Drive atau email).</div>
+          </div>
+
           <div class="olah-menu-grid" style="grid-template-columns: repeat(3, 1fr);">
             <button type="button" class="olah-opt-btn olah-opt-reset" id="resetAllDataBtn">Reset data</button>
             <button type="button" class="olah-opt-btn olah-opt-io" id="importDataBtn">Import data</button>
             <button type="button" class="olah-opt-btn olah-opt-io" id="exportDataBtn">Export data</button>
+          </div>
+          <div class="olah-menu-grid" id="olahExtraRow" style="grid-template-columns: 1fr; display:none;">
+            <button type="button" class="olah-opt-btn olah-opt-io" id="bagikanBackupBtn" style="display:none;">Kirim backup ke Drive / Email…</button>
+            <button type="button" class="olah-opt-btn olah-opt-io" id="pulihkanImportBtn" style="display:none;">Kembalikan data sebelum import</button>
           </div>
           <input type="file" id="importDataFileInput" accept=".json,application/json" style="display:none;" />
         </div>
@@ -806,6 +816,7 @@
   <script src="galat.js"></script>
   <script src="aturan.js"></script>
   <script src="data.js"></script>
+  <script src="backup.js"></script>
   <script src="cuti.js"></script>
   <script src="kalender.js"></script>
   <script src="slip.js"></script>

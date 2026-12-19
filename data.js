@@ -109,6 +109,21 @@
     let _simpanRantai = Promise.resolve();
     const _sig = new Map();
     const statusPenyimpanan = { mode: "idb", persisten: null, asal: "", versiData: VERSI_DATA };
+    let _info = {}; // catatan "info": versi data, asal data, backup terakhir, dll.
+
+    function ambilInfo() {
+      return _info || {};
+    }
+
+    // Ubah catatan info (gabungkan dengan yang lama) lalu simpan.
+    async function ubahInfo(perubahan) {
+      _info = { ...(_info || {}), ...perubahan, k: "info" };
+      if (MODE_SIMPAN === "ls") {
+        try { localStorage.setItem("absensi_info_ls", JSON.stringify(_info)); } catch (e) { /* abaikan */ }
+        return;
+      }
+      if (_db && !_bacaSaja) await idbTulis(_db, { meta: [_info] });
+    }
 
     function adalahPeta(x) {
       return x !== null && typeof x === "object" && !Array.isArray(x);
@@ -324,6 +339,11 @@
       MODE_SIMPAN = "ls";
       statusPenyimpanan.mode = "ls";
       appState = loadState();
+      try { _info = JSON.parse(localStorage.getItem("absensi_info_ls") || "{}") || {}; } catch (e) { _info = {}; }
+      if (!_info.dibuat) {
+        _info.dibuat = new Date().toISOString();
+        try { localStorage.setItem("absensi_info_ls", JSON.stringify({ ..._info, k: "info" })); } catch (e) { /* abaikan */ }
+      }
       _siapSimpan = true;
       if (typeof tampilkanGalat === "function") {
         tampilkanGalat("Penyimpanan utama tidak bisa dipakai, app jalan dalam mode darurat. Lakukan Backup secara rutin.", alasan);
@@ -344,6 +364,7 @@
           }
           appState = normalisasiState(susunDariDb(semua));
           catatSigDariState();
+          _info = info;
           statusPenyimpanan.asal = info.asal || "";
         } else {
           // Pertama kali: pindahkan data lama dari localStorage (kalau ada), lalu periksa hasilnya.
@@ -351,7 +372,9 @@
           appState = adaLama ? loadState() : defaultState();
           _sig.clear();
           const asal = adaLama ? "localStorage" : "baru";
-          await tulisPerubahan({ k: "info", versiData: VERSI_DATA, asal, dibuat: new Date().toISOString() });
+          const infoBaru = { k: "info", versiData: VERSI_DATA, asal, dibuat: new Date().toISOString() };
+          await tulisPerubahan(infoBaru);
+          _info = infoBaru;
           const cek = susunDariDb(await idbBacaSemua(_db));
           if (kanon(cek) !== kanon(JSON.parse(JSON.stringify(appState)))) {
             throw new Error("Pemeriksaan hasil pemindahan data gagal");
@@ -362,7 +385,10 @@
         if (navigator.storage && navigator.storage.persist) {
           navigator.storage.persisted()
             .then((p) => (p ? true : navigator.storage.persist()))
-            .then((v) => { statusPenyimpanan.persisten = !!v; })
+            .then((v) => {
+              statusPenyimpanan.persisten = !!v;
+              if (typeof perbaruiInfoBackup === "function") perbaruiInfoBackup();
+            })
             .catch(() => {});
         }
       } catch (err) {
@@ -386,7 +412,10 @@
       Promise.all([muatData().catch(() => {}), domSiap]).then(() => {
         const sk = document.createElement("script");
         sk.src = "app.js";
-        sk.onload = () => { lapis.remove(); };
+        sk.onload = () => {
+          lapis.remove();
+          if (typeof mulaiBackupUI === "function") mulaiBackupUI();
+        };
         sk.onerror = () => {
           lapis.textContent = "Gagal memuat app.js. Periksa koneksi lalu muat ulang.";
         };
@@ -422,6 +451,7 @@
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* abaikan */ }
       appState = defaultState();
       saveState();
+      if (typeof hapusSalinanSebelumImport === "function") hapusSalinanSebelumImport();
       disarmResetAllButton();
       disarmResetCutiButton();
       loadConfigInputs();
@@ -520,28 +550,43 @@
         exportBtn.addEventListener("click", (ev) => {
           ev.stopPropagation();
           closeOlahSubpanels();
-          try {
-            const payload = {
-              app: "absensi-jam-kerja",
-              schemaVersion: "v4.4.5",
-              exportedAt: new Date().toISOString(),
-              state: appState
-            };
-            const jsonStr = JSON.stringify(payload, null, 2);
-            const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const stamp = new Date().toISOString().slice(0, 10);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `absensi-jam-kerja-backup-${stamp}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1200);
-            showOlahToast("Backup JSON berhasil diunduh.", false);
-          } catch (err) {
-            showOlahToast("Gagal mengekspor data JSON.", true);
-          }
+          unduhBackup()
+            .then((nama) => {
+              showOlahToast(`Backup diunduh: ${nama}. Simpan juga salinannya di Drive atau email.`, false);
+            })
+            .catch(() => {
+              showOlahToast("Gagal mengekspor data JSON.", true);
+            });
+        });
+      }
+
+      const bagikanBtn = document.getElementById("bagikanBackupBtn");
+      if (bagikanBtn) {
+        bagikanBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          closeOlahSubpanels();
+          bagikanBackup()
+            .then((nama) => {
+              if (nama) showOlahToast(`Backup dikirim: ${nama}.`, false);
+            })
+            .catch(() => {
+              showOlahToast("Gagal mengirim backup.", true);
+            });
+        });
+      }
+
+      const pulihBtn = document.getElementById("pulihkanImportBtn");
+      if (pulihBtn) {
+        pulihBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          closeOlahSubpanels();
+          pulihkanSebelumImport()
+            .then(() => {
+              showOlahToast("Data sebelum import sudah dikembalikan.", false);
+            })
+            .catch((err) => {
+              showOlahToast((err && err.pesanPengguna) || "Gagal mengembalikan data.", true);
+            });
         });
       }
 
@@ -558,33 +603,13 @@
           if (!file) return;
           const reader = new FileReader();
           reader.onload = () => {
-            try {
-              const parsed = JSON.parse(String(reader.result || ""));
-              const candidate = (parsed && typeof parsed === "object" && parsed.state && typeof parsed.state === "object")
-                ? parsed.state
-                : parsed;
-              if (!candidate || typeof candidate !== "object" || Array.isArray(candidate)) {
-                showOlahToast("Format file tidak valid. Gunakan file backup JSON aplikasi.", true);
-                return;
-              }
-              const hasKnownKeys = ["entries", "dateMeta", "cutiData", "config", "jobEntries", "kpiView"]
-                .some(k => Object.prototype.hasOwnProperty.call(candidate, k));
-              if (!hasKnownKeys) {
-                showOlahToast("Struktur data JSON tidak dikenali.", true);
-                return;
-              }
-              appState = normalisasiState(JSON.parse(JSON.stringify(candidate)));
-              ensureJobAndKpiState();
-              saveState();
-              loadConfigInputs();
-              syncCalShiftPanel();
-              renderAll();
-              renderJobView();
-              renderKpiView();
-              showOlahToast(`Import berhasil dari "${file.name}".`, false);
-            } catch (err) {
-              showOlahToast("File JSON rusak atau tidak dapat dibaca.", true);
-            }
+            terapkanBackupDariTeks(String(reader.result || ""))
+              .then(() => {
+                showOlahToast(`Import berhasil dari "${file.name}".`, false);
+              })
+              .catch((err) => {
+                showOlahToast((err && err.pesanPengguna) || "File JSON rusak atau tidak dapat dibaca.", true);
+              });
           };
           reader.onerror = () => {
             showOlahToast("Gagal membaca file yang dipilih.", true);
