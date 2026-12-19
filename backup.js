@@ -10,14 +10,15 @@ function dua(n) { return String(n).padStart(2, "0"); }
 function tglLokal(d) { return d.getFullYear() + "-" + dua(d.getMonth() + 1) + "-" + dua(d.getDate()); }
 function jamLokal(d) { return dua(d.getHours()) + dua(d.getMinutes()); }
 
-function namaBerkasBackup() {
+function namaBerkasBackup(ekstensi) {
+  const ext = ekstensi || "json";
   const sekarang = new Date();
   const info = (typeof ambilInfo === "function" ? ambilInfo() : {}) || {};
   const tgl = tglLokal(sekarang);
   // Backup kedua di hari yang sama diberi jam supaya tidak menimpa/bertabrakan.
   return info.backupTanggal === tgl
-    ? "absensi_" + tgl + "_" + jamLokal(sekarang) + ".json"
-    : "absensi_" + tgl + ".json";
+    ? "absensi_" + tgl + "_" + jamLokal(sekarang) + "." + ext
+    : "absensi_" + tgl + "." + ext;
 }
 
 function buatPaketBackup() {
@@ -57,7 +58,7 @@ async function unduhBackup() {
 function dukungBagikan() {
   try {
     if (!navigator.share || !navigator.canShare) return false;
-    const f = new File(["{}"], "x.json", { type: "application/json" });
+    const f = new File(["{}"], "x.txt", { type: "text/plain" });
     return navigator.canShare({ files: [f] });
   } catch (e) {
     return false;
@@ -65,11 +66,13 @@ function dukungBagikan() {
 }
 
 // Kirim backup lewat menu bagikan hape (Drive, Email, WhatsApp, dll).
+// Browser berbasis Chrome (termasuk Brave) menolak berkas .json di menu kirim, tapi menerima teks (.txt).
+// Isinya sama persis dengan backup .json, dan bisa di-import lagi.
 // Hasil: null kalau dibatalkan pengguna; { nama, cadangan:false } kalau terkirim;
 // { nama, cadangan:true, rincian } kalau menu kirim gagal dan backup diunduh biasa sebagai gantinya.
 async function bagikanBackup() {
-  const nama = namaBerkasBackup();
-  const file = new File([JSON.stringify(buatPaketBackup())], nama, { type: "application/json" });
+  const nama = namaBerkasBackup("txt");
+  const file = new File([JSON.stringify(buatPaketBackup())], nama, { type: "text/plain" });
   try {
     await navigator.share({ files: [file] });
   } catch (err) {

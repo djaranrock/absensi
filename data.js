@@ -571,7 +571,7 @@
               if (hasil.cadangan) {
                 showOlahToast(`Menu kirim tidak jalan di browser ini (${hasil.rincian}). Backup diunduh ke hape: ${hasil.nama}. Unggah sendiri ke Drive atau email.`, false);
               } else {
-                showOlahToast(`Backup dikirim: ${hasil.nama}.`, false);
+                showOlahToast(`Backup dikirim: ${hasil.nama}. Isinya sama dengan backup .json dan bisa di-import lagi.`, false);
               }
             })
             .catch((err) => {
