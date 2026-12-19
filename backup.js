@@ -64,18 +64,23 @@ function dukungBagikan() {
   }
 }
 
-// Kirim backup lewat menu bagikan hape (Drive, Email, WhatsApp, dll). Null kalau dibatalkan.
+// Kirim backup lewat menu bagikan hape (Drive, Email, WhatsApp, dll).
+// Hasil: null kalau dibatalkan pengguna; { nama, cadangan:false } kalau terkirim;
+// { nama, cadangan:true, rincian } kalau menu kirim gagal dan backup diunduh biasa sebagai gantinya.
 async function bagikanBackup() {
   const nama = namaBerkasBackup();
   const file = new File([JSON.stringify(buatPaketBackup())], nama, { type: "application/json" });
   try {
-    await navigator.share({ files: [file], title: "Backup Absensi & Jam Kerja" });
+    await navigator.share({ files: [file] });
   } catch (err) {
     if (err && err.name === "AbortError") return null;
-    throw err;
+    // Menu kirim tidak jalan di browser ini: unduh biasa supaya backup tetap terbuat.
+    const rincian = (err && err.name ? err.name : "Galat") + (err && err.message ? ": " + err.message : "");
+    const namaUnduh = await unduhBackup();
+    return { nama: namaUnduh, cadangan: true, rincian };
   }
   await catatBackupSelesai();
-  return nama;
+  return { nama, cadangan: false };
 }
 
 // ---------- Import ----------

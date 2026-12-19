@@ -566,11 +566,16 @@
           ev.stopPropagation();
           closeOlahSubpanels();
           bagikanBackup()
-            .then((nama) => {
-              if (nama) showOlahToast(`Backup dikirim: ${nama}.`, false);
+            .then((hasil) => {
+              if (!hasil) return;
+              if (hasil.cadangan) {
+                showOlahToast(`Menu kirim tidak jalan di browser ini (${hasil.rincian}). Backup diunduh ke hape: ${hasil.nama}. Unggah sendiri ke Drive atau email.`, false);
+              } else {
+                showOlahToast(`Backup dikirim: ${hasil.nama}.`, false);
+              }
             })
-            .catch(() => {
-              showOlahToast("Gagal mengirim backup.", true);
+            .catch((err) => {
+              showOlahToast(`Gagal mengirim backup (${(err && err.name) || "galat"}).`, true);
             });
         });
       }
