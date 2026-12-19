@@ -1,12 +1,13 @@
 // Nomor versi aplikasi. Setiap kali kamu ganti file di GitHub,
 // naikkan angka ini (misal pwa-2, pwa-3) supaya HP semua orang tahu ada yang baru.
-const VERSI = "pwa-3";
+const VERSI = "pwa-4";
 const NAMA_CACHE = "absensi-" + VERSI;
 
 const FILE_APP = [
   "./",
   "./index.html",
   "./style.css",
+  "./aturan.js",
   "./kpi.js",
   "./manifest.json",
   "./icon-192.png",
