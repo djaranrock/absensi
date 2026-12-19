@@ -2,10 +2,117 @@
 
 Aplikasi untuk mencatat absensi, jam kerja, cuti, KPI kehadiran, Job 434, dan menghitung rekap gaji per periode. Jalan di browser hape dan bisa dipasang seperti aplikasi biasa (PWA). Bisa dipakai tanpa internet setelah dibuka sekali.
 
-**Link aplikasi:** 
-`https://djaranrock.github.io/absensi/`
+**Link aplikasi:** (tempel link GitHub Pages di sini, bentuknya `https://namakamu.github.io/nama-repo/`)
 
 > Semua data disimpan **di hapemu sendiri**. Tidak ada server, tidak ada akun, dan tidak ada data yang dikirim ke mana pun.
+
+---
+
+## Apakah aplikasi ini aman?
+
+Wajar kalau kamu ragu memasang aplikasi dari link yang belum kamu kenal. Di bawah ini penjelasan jujurnya, dan **cara membuktikannya sendiri**, jadi kamu tidak perlu percaya begitu saja.
+
+### Yang TIDAK dilakukan aplikasi ini
+
+| | Penjelasan |
+|---|---|
+| **Tidak mengirim datamu ke mana pun** | Kode aplikasi tidak punya perintah untuk mengirim data ke internet. Datamu (absensi, gaji, cuti, job) hanya ada di hapemu. Pembuat aplikasi **tidak bisa melihat** datamu karena datanya memang tidak pernah sampai ke pembuat. |
+| **Bukan phishing** | Phishing adalah situs palsu yang meniru situs lain untuk mencuri password atau data. Aplikasi ini tidak meniru situs atau aplikasi apa pun, tidak punya halaman login, dan **tidak pernah meminta password, OTP, nomor rekening, KTP, email, atau nomor telepon**. Isiannya hanya tanggal, jam, angka, dan catatan. |
+| **Tanpa akun dan tanpa server** | Tidak perlu daftar atau masuk. Tidak ada server milik pembuat yang menyimpan data pengguna. |
+| **Tanpa iklan dan pelacak** | Tidak ada iklan, tidak ada analitik, dan tidak memuat skrip, gambar, atau huruf dari situs lain. Semua kode ada di repo ini dan bisa dibaca siapa saja. |
+| **Tidak meminta izin hape** | Lokasi, kamera, mikrofon, kontak, dan notifikasi tidak dipakai. Satu-satunya permintaan ke browser adalah **perlindungan penyimpanan**, supaya datamu tidak dihapus otomatis saat memori hape penuh. |
+| **Gratis dan mudah dilepas** | Tidak ada pembayaran. Dipasang lewat browser, bukan file APK. Cukup hapus ikonnya kalau tidak mau memakainya lagi. |
+
+### Yang perlu kamu tahu juga (jujur apa adanya)
+
+- Saat kamu membuka link atau saat ada update, browser mengunduh file aplikasi dari **GitHub** (tempat aplikasi ini dihosting). Seperti situs mana pun, GitHub bisa mencatat alamat IP dan waktu pengunduhan. Aplikasi ini tidak menambah pelacakan apa pun. Setelah terpasang, aplikasi bisa dipakai tanpa internet.
+- Data di hapemu **tidak dienkripsi oleh aplikasi**. Pakai kunci layar hape, supaya orang lain tidak bisa membuka aplikasinya.
+- File backup berisi **semua** datamu. Simpan di Drive atau email milikmu sendiri, jangan dikirim ke orang lain.
+- Hasil hitungan di aplikasi adalah alat bantu pribadi, **bukan slip gaji resmi**. Cocokkan dengan slip dari perusahaan.
+- Penjelasan di atas berlaku untuk versi sekarang. Kalau suatu hari aplikasi ditambah fitur yang memakai internet, bagian ini akan diperbarui.
+
+### Cara membuktikan sendiri (tanpa perlu jadi programmer)
+
+1. **Coba mode pesawat.** Nyalakan mode pesawat lalu buka aplikasi dari ikon di layar utama. Kalau tetap jalan, berarti aplikasinya tidak butuh internet untuk bekerja.
+2. **Cek izin.** Tekan lama ikon aplikasi, pilih **Info aplikasi → Izin**. Seharusnya tidak ada izin yang diberikan.
+3. **Baca sendiri kodenya.** Repo ini publik. Semua file dan riwayat perubahannya (**Commits**) bisa dibuka siapa saja.
+4. **Minta AI memeriksanya.** Caranya ada di bawah.
+
+<details>
+<summary><b>Cara cek semua file pakai AI (ChatGPT, Gemini, Claude, atau AI apa saja)</b></summary>
+
+#### Langkah 1: Berikan kodenya ke AI
+
+File yang perlu dicek: `index.html`, `sw.js`, `manifest.json`, `galat.js`, `data.js`, `backup.js`, `aturan.js`, `cuti.js`, `kalender.js`, `slip.js`, `job.js`, `kpi.js`, `app.js`.
+(`style.css` hanya tampilan, dan file `.png` hanya gambar ikon.)
+
+**Cara A: kalau AI-mu bisa membuka link.** Berikan link mentah (raw) tiap file. Bentuknya:
+
+```
+https://raw.githubusercontent.com/NAMAKAMU/NAMA-REPO/main/sw.js
+```
+
+Ganti `NAMAKAMU` dan `NAMA-REPO` sesuai alamat repo ini, dan ganti `sw.js` dengan nama file lain untuk file berikutnya. Kalau AI bilang tidak bisa membuka link, pakai Cara B.
+
+**Cara B: unggah atau salin file.** Di halaman repo tekan **Code → Download ZIP**, lalu unggah file-file di atas ke AI (kebanyakan AI bisa menerima file). Atau buka tiap file di GitHub, tekan **Raw**, pilih semua, salin, lalu tempel ke AI. Kalau AI membatasi panjang, cek per kelompok, dan mulai dari yang paling penting: `sw.js`, `index.html`, `data.js`, `backup.js`.
+
+#### Langkah 2: Tempel perintah ini
+
+```
+Saya bukan programmer. Tolong periksa kode aplikasi web ini (file terlampir
+atau link di atas). Jawab dalam bahasa Indonesia yang sederhana.
+
+Periksa dan jawab satu per satu, sebutkan nama file dan nomor baris sebagai bukti:
+1. Apakah ada kode yang mengirim data ke internet atau server lain
+   (fetch, XMLHttpRequest, WebSocket, sendBeacon, form yang dikirim, gambar atau
+   skrip dari alamat luar)? Kalau ada, apa tujuannya dan data apa yang dikirim?
+2. Apakah ada kode yang meminta izin perangkat (lokasi, kamera, mikrofon,
+   kontak, notifikasi)?
+3. Apakah ada kolom password, login, nomor rekening, KTP, OTP, atau pembayaran?
+4. Apakah ada kode yang disembunyikan atau dikaburkan, memakai eval, atau memuat
+   kode lain dari luar?
+5. Data apa saja yang disimpan, dan disimpan di mana?
+6. Apakah ada hal mencurigakan lain, atau fungsi yang tidak sesuai dengan tujuan
+   aplikasi absensi dan jam kerja?
+
+Jangan menebak. Kalau kamu tidak yakin atau tidak bisa membaca bagian tertentu,
+katakan dengan jelas. Tutup dengan kesimpulan: aman atau tidak, beserta alasannya.
+```
+
+#### Langkah 3: Cocokkan jawaban AI dengan yang seharusnya
+
+- Tidak ada pengiriman data ke luar. Satu-satunya aktivitas jaringan ada di `sw.js`, yaitu mengambil file aplikasi dari situs ini sendiri supaya bisa dipakai offline.
+- Tidak ada permintaan izin perangkat, tidak ada kolom password atau login.
+- Data hanya disimpan di hape (IndexedDB, dan `localStorage` untuk data versi lama dan mode darurat).
+
+Catatan: AI bisa keliru. Karena itu minta bukti nama file dan nomor baris, dan kalau mau lebih yakin, tanya **dua AI yang berbeda**.
+
+#### Cara cek manual tanpa AI
+
+Buka satu file di GitHub, lalu pakai **Cari di halaman** dari menu browser (titik tiga). Cari kata-kata ini:
+
+| Kata yang dicari | Hasil yang seharusnya |
+|---|---|
+| `http` | Tidak ada sama sekali di semua file kode, artinya tidak ada alamat internet yang ditulis di kode |
+| `fetch` | Hanya ada di `sw.js` (3 kali), untuk mengambil file aplikasi dari situs sendiri |
+| `XMLHttpRequest`, `WebSocket`, `sendBeacon` | Tidak ada |
+| `eval(` | Tidak ada |
+| `password`, `cookie`, `geolocation` | Tidak ada |
+| `indexedDB` | Hanya di `data.js`, tempat data disimpan di hape |
+
+Hasil di atas berlaku untuk versi sekarang (`pwa-15`). Kalau aplikasi diperbarui, angkanya bisa berubah.
+
+</details>
+
+---
+
+## Tentang pembuat dan kontak
+
+- **Dibuat oleh:** (ISI: nama atau inisial pembuat)
+- **Kontak:** (ISI: nomor WhatsApp atau email yang mau ditampilkan)
+- **Tujuan aplikasi:** (ISI: contoh: "Dibuat gratis untuk membantu teman-teman kerja mencatat absensi dan jam kerja. Tidak ada keuntungan dari aplikasi ini.")
+
+Kalau ada yang bertanya atau curiga, silakan hubungi lewat kontak di atas.
 
 ---
 
@@ -89,6 +196,7 @@ Semua file ada di satu folder (tanpa subfolder) supaya mudah diunggah dari hape.
 1. Di GitHub: **Add file → Upload files**, unggah file yang berubah (nama sama otomatis menimpa), lalu **Commit changes**.
 2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-15";` (jadi `pwa-16`, `pwa-17`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
 3. Kalau menambah file baru, tambahkan juga namanya ke daftar `FILE_APP` di `sw.js` dan ke `index.html`.
+4. Kalau suatu hari menambah fitur yang memakai internet atau meminta izin hape, **perbarui bagian "Apakah aplikasi ini aman?"** di README ini, supaya penjelasannya tetap jujur. Angka di tabel "Cara cek manual" juga ikut dicek ulang.
 
 ### Hari libur nasional
 
