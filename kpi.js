@@ -1,3 +1,266 @@
+    // --- TAMPILAN KPI (mingguan/bulanan) ---
+    function fmtKpiPct(num, den) {
+      if (!den || den <= 0) return "0,00%";
+      return ((num / den) * 100).toFixed(2).replace(".", ",") + "%";
+    }
+
+    function getFullMonSatWeekDates(dateKey) {
+      const parts = (dateKey || getTodayDateKey()).split("-").map(Number);
+      const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+      const dow = dt.getDay();
+      const diffToMon = dow === 0 ? -6 : (1 - dow);
+      const mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + diffToMon);
+      const list = [];
+      for (let i = 0; i < 6; i++) {
+        const cur = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+        list.push(formatDateKey(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+      }
+      return list;
+    }
+
+    function triggerKpiForWeekDate(dateKey) {
+      ensureJobAndKpiState();
+      const validKey = /^\d{4}-\d{2}-\d{2}$/.test(dateKey || "")
+        ? dateKey
+        : (appState.selectedDate || getTodayDateKey());
+      appState.kpiView.mode = "W";
+      appState.kpiView.anchorDate = validKey;
+      saveState();
+      openTargetView("view-kpi");
+    }
+
+    function triggerKpiForMonth(yearNum, monthIdx) {
+      ensureJobAndKpiState();
+      const yVal = Number(yearNum) || appState.year;
+      const mVal = Math.min(Math.max(0, Number(monthIdx)), 11);
+      appState.kpiView.mode = "M";
+      appState.kpiView.anchorDate = formatDateKey(yVal, mVal, 1);
+      saveState();
+      openTargetView("view-kpi");
+    }
+
+    function getDateColorClassForKpi(dateKey) {
+      if (isCalendarOffDate(dateKey)) return "kpi-date-off";
+      const entry = appState.entries && appState.entries[dateKey];
+      if (!entry) return "kpi-date-default";
+      if (entry.presetId === "cuti_sakit") return "kpi-date-blue";
+      if (entry.presetId === "permisi_mangkir") return "kpi-date-pmmk";
+      if (entry.presetId === "pulang_awal") return "kpi-date-pa";
+      const ev = evaluateEntry(entry, dateKey);
+      if (ev.pureHours > 0) return "kpi-date-ot";
+      if (ev.pureHours < 0) return "kpi-date-pa";
+      return "kpi-date-blue";
+    }
+
+    function renderKpiView() {
+      ensureJobAndKpiState();
+      const mode = appState.kpiView.mode === "M" ? "M" : "W";
+      const anchorStr = appState.kpiView.anchorDate || appState.selectedDate || getTodayDateKey();
+      const parts = anchorStr.split("-").map(Number);
+      const anchorDt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+
+      const btnW = document.getElementById("kpiModeWBtn");
+      const btnM = document.getElementById("kpiModeMBtn");
+      const labelEl = document.getElementById("kpiPeriodLabel");
+      const tbody = document.getElementById("kpiTableBody");
+
+      if (btnW) btnW.classList.toggle("active", mode === "W");
+      if (btnM) btnM.classList.toggle("active", mode === "M");
+
+      const tableWrap = tbody ? tbody.closest(".kpi-table-wrap") : null;
+      if (tableWrap) {
+        tableWrap.classList.toggle("mode-m-scroll", mode === "M");
+      }
+
+      const dateList = [];
+      if (mode === "W") {
+        const dow = anchorDt.getDay();
+        const diffToMon = dow === 0 ? -6 : (1 - dow);
+        const mon = new Date(anchorDt.getFullYear(), anchorDt.getMonth(), anchorDt.getDate() + diffToMon);
+        const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+        for (let i = 0; i < 7; i++) {
+          const cur = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+          dateList.push(formatDateKey(cur.getFullYear(), cur.getMonth(), cur.getDate()));
+        }
+        const wkNum = getYearWeekNumber(mon.getFullYear(), mon.getMonth(), mon.getDate());
+        if (labelEl) {
+          labelEl.textContent = `W${wkNum} • ${formatReadableDateStr(dateList[0], true, true)} – ${formatReadableDateStr(formatDateKey(sun.getFullYear(), sun.getMonth(), sun.getDate()), true, true)}`;
+        }
+      } else {
+        const y = anchorDt.getFullYear();
+        const m = anchorDt.getMonth();
+        const totalDays = new Date(y, m + 1, 0).getDate();
+        for (let d = 1; d <= totalDays; d++) {
+          dateList.push(formatDateKey(y, m, d));
+        }
+        if (labelEl) {
+          labelEl.textContent = `${MONTHS[m]} ${y}`;
+        }
+      }
+
+      let sumTarget = 0;
+      let sumAktual = 0;
+      let sumJobAct = 0;
+
+      const dayNamesShort = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+
+      const rowsHtml = dateList.map(dk => {
+        const [dy, dm, dd] = dk.split("-").map(Number);
+        const dt = new Date(dy, dm - 1, dd);
+        const dowLabel = dayNamesShort[dt.getDay()];
+        const att = calcAttendanceKpiForDate(dk);
+        const jobAct = getJobActTotalForDate(dk);
+        const isOffDay = isCalendarOffDate(dk);
+        const isFutureDay = !isDateOnOrBeforeToday(dk);
+        const disableActInput = isOffDay || isFutureDay;
+        const jobActDisp = fmtCommaNum(jobAct, 2);
+        const isZeroAct = Math.abs(jobAct) < 0.0001;
+
+        sumTarget += att.target;
+        sumAktual += att.aktual;
+        sumJobAct += jobAct;
+
+        const attPct = fmtKpiPct(att.aktual, att.target);
+        const jobPct = fmtKpiPct(jobAct, att.aktual);
+        const jobPctCls = getJobCompletionPctClass(jobAct, att.aktual);
+        const colorCls = getDateColorClassForKpi(dk);
+
+        const dateCellText = `${dd} ${MONTHS[dm - 1].slice(0, 3)} (${dowLabel})`;
+
+        return `
+          <tr>
+            <td class="kpi-date-cell ${colorCls}" data-kpi-jump-cal-date="${dk}" title="Klik untuk buka tanggal ini di kalender Absensi">${dateCellText}</td>
+            <td>${fmtCommaNum(att.target, 2)}</td>
+            <td>${fmtCommaNum(att.aktual, 2)}</td>
+            <td class="kpi-pct">${attPct}</td>
+            <td><button type="button" class="kpi-act-link-btn${isZeroAct ? " is-zero" : ""}" data-kpi-jump-job-date="${dk}" title="Klik untuk input job tanggal ini di tab Job" ${disableActInput ? "disabled" : ""}>${jobActDisp}</button></td>
+            <td class="${jobPctCls}">${jobPct}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const totalAttPct = fmtKpiPct(sumAktual, sumTarget);
+      const totalJobPct = fmtKpiPct(sumJobAct, sumAktual);
+      const totalJobPctCls = getJobCompletionPctClass(sumJobAct, sumAktual);
+
+      const totalRowHtml = `
+        <tr class="kpi-total-row">
+          <td>Total</td>
+          <td>${fmtCommaNum(sumTarget, 2)}</td>
+          <td>${fmtCommaNum(sumAktual, 2)}</td>
+          <td class="kpi-pct">${totalAttPct}</td>
+          <td>${fmtCommaNum(sumJobAct, 2)}</td>
+          <td class="${totalJobPctCls}">${totalJobPct}</td>
+        </tr>
+      `;
+
+      if (tbody) {
+        tbody.innerHTML = rowsHtml + totalRowHtml;
+      }
+    }
+
+    function bindKpiViewEvents() {
+      ensureJobAndKpiState();
+      const btnW = document.getElementById("kpiModeWBtn");
+      const btnM = document.getElementById("kpiModeMBtn");
+      const prevBtn = document.getElementById("kpiPrevBtn");
+      const nextBtn = document.getElementById("kpiNextBtn");
+      const tbody = document.getElementById("kpiTableBody");
+
+      if (btnW) {
+        btnW.onclick = () => {
+          appState.kpiView.mode = "W";
+          if (!appState.kpiView.anchorDate) {
+            appState.kpiView.anchorDate = appState.selectedDate || getTodayDateKey();
+          }
+          saveState();
+          renderKpiView();
+        };
+      }
+
+      if (btnM) {
+        btnM.onclick = () => {
+          appState.kpiView.mode = "M";
+          if (!appState.kpiView.anchorDate) {
+            appState.kpiView.anchorDate = appState.selectedDate || getTodayDateKey();
+          }
+          saveState();
+          renderKpiView();
+        };
+      }
+
+      function stepKpiPeriod(dir) {
+        const mode = appState.kpiView.mode === "M" ? "M" : "W";
+        const parts = (appState.kpiView.anchorDate || appState.selectedDate || getTodayDateKey()).split("-").map(Number);
+        const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+        if (mode === "W") {
+          dt.setDate(dt.getDate() + (dir * 7));
+        } else {
+          dt.setDate(1);
+          dt.setMonth(dt.getMonth() + dir);
+        }
+        appState.kpiView.anchorDate = formatDateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+        saveState();
+        renderKpiView();
+      }
+
+      if (prevBtn) prevBtn.onclick = () => stepKpiPeriod(-1);
+      if (nextBtn) nextBtn.onclick = () => stepKpiPeriod(1);
+
+      if (tbody) {
+        tbody.onclick = (ev) => {
+          const calTd = ev.target.closest("[data-kpi-jump-cal-date]");
+          if (calTd) {
+            const targetDate = calTd.getAttribute("data-kpi-jump-cal-date");
+            if (!targetDate || !/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) return;
+            const [ty, tm, tdNum] = targetDate.split("-").map(Number);
+            appState.year = ty;
+            appState.month = (tm || 1) - 1;
+            appState.selectedDate = targetDate;
+            appState.activePeriod = getPeriodOfDay(tdNum || 1);
+            saveState();
+            renderCalendar();
+            loadEditorForSelectedDate();
+            syncCalShiftPanel();
+            renderSlip();
+            openTargetView("view-calendar");
+            requestAnimationFrame(() => {
+              const cellEl = document.querySelector(`#calGrid .day-cell[data-date-key="${targetDate}"]`);
+              if (cellEl) {
+                cellEl.scrollIntoView({ block: "center", behavior: "smooth" });
+              }
+            });
+            return;
+          }
+
+          const actBtn = ev.target.closest("[data-kpi-jump-job-date]");
+          if (actBtn && !actBtn.disabled) {
+            const targetDate = actBtn.getAttribute("data-kpi-jump-job-date");
+            if (!targetDate || !/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) return;
+            appState.jobSelectedDate = targetDate;
+            job434ExpandedId = null;
+            exitJob434DeleteMode();
+            showJobSearchMsg("");
+            saveState();
+            openTargetView("view-job");
+            requestAnimationFrame(() => {
+              const inputBtn = document.getElementById("job434BtnInput");
+              if (inputBtn && !inputBtn.disabled) {
+                inputBtn.classList.remove("input-cue-pulse");
+                void inputBtn.offsetWidth;
+                inputBtn.classList.add("input-cue-pulse");
+                inputBtn.focus({ preventScroll: true });
+                setTimeout(() => {
+                  inputBtn.classList.remove("input-cue-pulse");
+                }, 2400);
+              }
+            });
+          }
+        };
+      }
+    }
+
+
     // --- EXPORT REKAP KPI HTML (perW & perM) — V4.4.5 ---
     function getKpiPeriodData(mode, anchorStr) {
       const mMode = mode === "M" ? "M" : "W";
