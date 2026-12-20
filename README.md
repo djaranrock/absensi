@@ -2,7 +2,8 @@
 
 Aplikasi untuk mencatat absensi, jam kerja, cuti, KPI kehadiran, Job 434, dan menghitung rekap gaji per periode. Jalan di browser hape dan bisa dipasang seperti aplikasi biasa (PWA). Bisa dipakai tanpa internet setelah dibuka sekali.
 
-**Link aplikasi:** (tempel link GitHub Pages di sini, bentuknya `https://namakamu.github.io/nama-repo/`)
+**Link aplikasi:**
+`https://djaranrock.github.io/absensi/`
 
 > Semua data disimpan **di hapemu sendiri**. Tidak ada server, tidak ada akun, dan tidak ada data yang dikirim ke mana pun.
 
@@ -49,10 +50,10 @@ File yang perlu dicek: `index.html`, `sw.js`, `manifest.json`, `galat.js`, `data
 **Cara A: kalau AI-mu bisa membuka link.** Berikan link mentah (raw) tiap file. Bentuknya:
 
 ```
-https://raw.githubusercontent.com/NAMAKAMU/NAMA-REPO/main/sw.js
+https://raw.githubusercontent.com/djaranrock/absensi/main/sw.js
 ```
 
-Ganti `NAMAKAMU` dan `NAMA-REPO` sesuai alamat repo ini, dan ganti `sw.js` dengan nama file lain untuk file berikutnya. Kalau AI bilang tidak bisa membuka link, pakai Cara B.
+Sesuai alamat repo ini, dan ganti `sw.js` dengan nama file lain untuk file berikutnya. Kalau AI bilang tidak bisa membuka link, pakai Cara B.
 
 **Cara B: unggah atau salin file.** Di halaman repo tekan **Code → Download ZIP**, lalu unggah file-file di atas ke AI (kebanyakan AI bisa menerima file). Atau buka tiap file di GitHub, tekan **Raw**, pilih semua, salin, lalu tempel ke AI. Kalau AI membatasi panjang, cek per kelompok, dan mulai dari yang paling penting: `sw.js`, `index.html`, `data.js`, `backup.js`.
 
@@ -108,11 +109,11 @@ Hasil di atas berlaku untuk versi sekarang (`pwa-15`). Kalau aplikasi diperbarui
 
 ## Tentang pembuat dan kontak
 
-- **Dibuat oleh:** (ISI: nama atau inisial pembuat)
-- **Kontak:** (ISI: nomor WhatsApp atau email yang mau ditampilkan)
-- **Tujuan aplikasi:** (ISI: contoh: "Dibuat gratis untuk membantu teman-teman kerja mencatat absensi dan jam kerja. Tidak ada keuntungan dari aplikasi ini.")
+- **Dibuat oleh:** djaranrock
+- **Kontak:** WA @djaranrock
+- **Tujuan aplikasi:**  Mencatat absensi dan rapot kerja
 
-Kalau ada yang bertanya atau curiga, silakan hubungi lewat kontak di atas.
+Kalau ada yang bertanya, silakan hubungi lewat kontak di atas.
 
 ---
 
