@@ -3,7 +3,7 @@
 Aplikasi untuk mencatat absensi, jam kerja, cuti, KPI kehadiran, Job 434, dan menghitung rekap gaji per periode. Jalan di browser hape dan bisa dipasang seperti aplikasi biasa (PWA). Bisa dipakai tanpa internet setelah dibuka sekali.
 
 **Link aplikasi:**
-`https://djaranrock.github.io/absensi/`
+https://djaranrock.github.io/absensi/
 
 > Semua data disimpan **di hapemu sendiri**. Tidak ada server, tidak ada akun, dan tidak ada data yang dikirim ke mana pun.
 
