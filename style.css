@@ -2890,3 +2890,10 @@ body > .sheet:not(.open) { display:none; }
 #calGrid .day-cell { aspect-ratio:auto; height:auto; min-height:64px; }
 #calGrid .badge-split-row { font-size:8.3px; padding-left:1px; padding-right:1px; letter-spacing:-.04em; }
 #calGrid .day-cell { padding-left:1px; padding-right:1px; }
+body > .sheet.open { bottom:auto; max-height:calc(100dvh - 300px); border-radius:18px; left:10px; right:10px; border:1px solid var(--accent); padding-bottom:14px; }
+/* Week tegak, label lebih besar */
+:has(> .cal-wk-head), .cal-body-wrap { grid-template-columns:15px 1fr !important; column-gap:2px; }
+.cal-wk-head { font-size:8px; }
+#calWeekCol .cal-week-num { writing-mode:vertical-lr; text-orientation:upright; letter-spacing:-2px; padding:0; min-width:0; }
+#calGrid, .cal-weekdays { column-gap:2px; }
+#calGrid .badge-split-row { font-size:9.3px; }

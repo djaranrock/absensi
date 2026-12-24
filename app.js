@@ -930,6 +930,7 @@
     document.addEventListener("click", (ev) => {
       const target = ev.target;
       if (!target) return;
+      if (target.closest(".sheet, #tombol4, #tirai")) return;
 
       // Abaikan tombol '?' pembuka panduan agar transisi ke Tab Info tidak langsung menutup panel
       if (target.closest("[data-open-guide]")) {

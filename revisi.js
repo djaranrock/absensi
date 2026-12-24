@@ -42,7 +42,13 @@ function showKpiJobs(k) {
   let aktif = null;
   [["toggleCalEditBtn", "Edit Tanggal"], ["toggleCalShiftBtn", "Atur Shift"], ["toggleJamKerjaBtn", "Jam Kerja"], ["toggleCalCutiBtn", "Cuti"]].forEach(([id, judul]) => {
     const btn = $(id), wrap = btn.closest(".cal-edit-wrap, .cal-shift-wrap, .card");
-    const panel = wrap.querySelector(".cal-edit-panel, .cal-shift-panel, .section-expand-panel");
+    let panel = wrap.querySelector(".cal-edit-panel, .cal-shift-panel, .section-expand-panel");
+    if (id === "toggleCalCutiBtn") {
+      // Cuti punya dua panel: dibungkus jadi satu pop-up
+      panel = document.createElement("div");
+      panel.append($("cutiTahunanPanel"), $("cutiBesarPanel"));
+      new MutationObserver(() => panel.classList.toggle("open", btn.classList.contains("open"))).observe(btn, { attributes: true, attributeFilter: ["class"] });
+    }
     const help = wrap.querySelector(".help-q-btn");
     const head = document.createElement("div");
     head.className = "sheet-head";
@@ -59,7 +65,7 @@ function showKpiJobs(k) {
     wrap.style.display = "none";
     new MutationObserver(() => {
       const buka = panel.classList.contains("open");
-      if (buka && aktif !== btn) { aktif = btn; back.classList.add("on"); history.pushState({ sheet: 1 }, ""); }
+      if (buka && aktif !== btn) { aktif = btn; scrollTo({ top: 0, behavior: "instant" }); panel.style.top = grid.getBoundingClientRect().top + "px"; panel.style.maxHeight = (innerHeight - grid.getBoundingClientRect().top - 10) + "px"; back.classList.add("on"); history.pushState({ sheet: 1 }, ""); }
       else if (!buka && aktif === btn) { aktif = null; back.classList.remove("on"); if (history.state && history.state.sheet) history.back(); }
     }).observe(panel, { attributes: true, attributeFilter: ["class"] });
   });
