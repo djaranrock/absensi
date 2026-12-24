@@ -384,7 +384,7 @@
       const badge = document.getElementById("calEditTargetBadge");
       if (badge) badge.textContent = `(${d} ${MONTHS[m - 1].slice(0, 3)} ${y})`;
       const dMeta = appState.dateMeta[key] || { color: "default", note: "" };
-      document.getElementById("dateColorSelect").value = dMeta.color || "default";
+      document.getElementById("dateColorSelect").value = dMeta.color === "red" || dMeta.color === "black" ? dMeta.color : (naturalRed(key) ? "red" : "black");
       document.getElementById("dateListNoteInput").value = dMeta.note || "";
     }
 
@@ -407,7 +407,8 @@
 
     function saveCalMetaEntry() {
       const key = getCalEditDateKey();
-      const dateColor = document.getElementById("dateColorSelect").value || "default";
+      let dateColor = document.getElementById("dateColorSelect").value;
+      if (dateColor === (naturalRed(key) ? "red" : "black")) dateColor = "default";
       const listNote = (document.getElementById("dateListNoteInput").value || "").trim();
       if (dateColor === "default" && !listNote) {
         delete appState.dateMeta[key];

@@ -1,0 +1,120 @@
+// Revisi R1-R5
+const $ = (id) => document.getElementById(id);
+function naturalRed(k) {
+  return new Date(k + "T00:00:00").getDay() === 0 || Boolean(HOLIDAYS_ID[k]) || isSaturdayNightOff(k);
+}
+function statCell(k) {
+  let s = "-", c = "";
+  const e = appState.entries[k];
+  if (isNationalHolidayWeekday(k) || isCalendarOffDate(k)) [s, c] = ["OFF", "badge-off"];
+  else if (e) {
+    const h = evaluateEntry(e, k).pureHours;
+    if (e.presetId === "cuti_sakit") {
+      const t = normalizeLeaveSubType(e.leaveType);
+      [s, c] = t === "S" ? ["S", "badge-sakit"] : t === "CB" ? ["CB", "badge-cb"] : ["CT", "badge-ct"];
+    } else if (e.presetId === "permisi_mangkir") [s, c] = [e.permitType === "MANGKIR" ? "MK" : "PM", "badge-pmmk"];
+    else if (e.presetId === "pulang_awal" || h < 0) [s, c] = ["PA", "badge-pa"];
+    else [s, c] = h > 0 ? ["OT", "badge-ot-pos"] : ["OW", "badge-cbs"];
+  }
+  return `<td><span class="stat ${c}">${s}</span></td>`;
+}
+let kpiJobDate = null;
+function showKpiJobs(k) {
+  kpiJobDate = k;
+  const box = $("kpiJobs");
+  if (!k) { box.innerHTML = ""; return; }
+  const x = (v) => String(v === undefined || v === "" ? "-" : v).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const rows = (appState.jobEntries && appState.jobEntries[k]) || [];
+  box.innerHTML = `<h4>JOB • ${x(formatReadableDateStr(k, true, true))}</h4>` + (rows.map((r, i) =>
+    `<details><summary><b>${i + 1}</b> ${x(r.wo)} · ${x(String(r.item || "").toUpperCase())}</summary><dl>` +
+    [["Sect", r.section], ["ID", r.partId], ["Est", r.est], ["Act", r.act], ["Pcs", r.pcs], ["Next", r.next], ["Ket", r.ket]]
+      .map(([a, b]) => `<dt>${a}</dt><dd>${x(b)}</dd>`).join("") + `</dl></details>`).join("") || "<p>Tidak ada job.</p>");
+}
+
+// R1: tombol 2x2 + pop-up bawah
+(() => {
+  const grid = document.createElement("div");
+  grid.id = "tombol4";
+  $("toggleCalEditBtn").closest(".card").after(grid);
+  const back = document.createElement("div");
+  back.id = "tirai";
+  document.body.append(back);
+  let aktif = null;
+  [["toggleCalEditBtn", "Edit Tanggal"], ["toggleCalShiftBtn", "Atur Shift"], ["toggleJamKerjaBtn", "Jam Kerja"], ["toggleCalCutiBtn", "Cuti"]].forEach(([id, judul]) => {
+    const btn = $(id), wrap = btn.closest(".cal-edit-wrap, .cal-shift-wrap, .card");
+    const panel = wrap.querySelector(".cal-edit-panel, .cal-shift-panel, .section-expand-panel");
+    const help = wrap.querySelector(".help-q-btn");
+    const head = document.createElement("div");
+    head.className = "sheet-head";
+    head.innerHTML = `<b>${judul}</b>`;
+    const x = document.createElement("button");
+    x.type = "button"; x.textContent = "✕"; x.className = "help-q-btn";
+    x.onclick = () => btn.click();
+    head.append(help, x);
+    help.addEventListener("click", () => btn.click());
+    panel.prepend(head);
+    panel.classList.add("sheet");
+    grid.append(btn);
+    document.body.append(panel);
+    wrap.style.display = "none";
+    new MutationObserver(() => {
+      const buka = panel.classList.contains("open");
+      if (buka && aktif !== btn) { aktif = btn; back.classList.add("on"); history.pushState({ sheet: 1 }, ""); }
+      else if (!buka && aktif === btn) { aktif = null; back.classList.remove("on"); if (history.state && history.state.sheet) history.back(); }
+    }).observe(panel, { attributes: true, attributeFilter: ["class"] });
+  });
+  back.onclick = () => aktif && aktif.click();
+  addEventListener("popstate", () => aktif && aktif.click());
+  const ring = $("jamKerjaSummaryBadge");
+  const bersih = () => { const t = ring.textContent.replace(/ \([+-][\d.,]+ jam\)/, ""); if (t !== ring.textContent) ring.textContent = t; };
+  new MutationObserver(bersih).observe(ring, { childList: true, characterData: true, subtree: true });
+})();
+
+// R3: satu ikon download
+(() => {
+  const b = document.createElement("button");
+  b.type = "button"; b.id = "kpiDl"; b.setAttribute("aria-label", "Download rekap");
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>';
+  b.onclick = () => $(appState.kpiView.mode === "M" ? "kpiDownloadPerMBtn" : "kpiDownloadPerWBtn").click();
+  document.querySelector("#view-kpi .card-title .help-q-btn").before(b);
+})();
+
+// R4: geser pindah tab
+let awal = null;
+addEventListener("touchstart", (e) => {
+  const t = e.touches[0];
+  awal = e.touches.length > 1 || t.clientX < 30 || t.clientX > innerWidth - 30 || e.target.closest("input, select, textarea, .sheet, #tirai, #tanya") || document.querySelector("#tirai.on") ? null : [t.clientX, t.clientY];
+}, { passive: true });
+addEventListener("touchend", (e) => {
+  if (!awal) return;
+  const dx = e.changedTouches[0].clientX - awal[0], dy = e.changedTouches[0].clientY - awal[1];
+  awal = null;
+  if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 2) return;
+  const tabs = [...document.querySelectorAll(".nav-btn")];
+  const n = tabs[tabs.findIndex((b) => b.classList.contains("active")) + (dx < 0 ? 1 : -1)];
+  if (n) n.click();
+}, { passive: true });
+
+// R5: tanya dulu sebelum simpan nominal
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("#saveCfgBtn");
+  if (!btn) return;
+  e.stopPropagation();
+  if ($("tanya")) return;
+  const eff = getActiveEffectiveDateForView();
+  const [y, m] = eff.split("-").map(Number);
+  const next = ensureRateSnapshots().find((s) => s.effectiveDate > eff);
+  let sampai = "dan seterusnya";
+  if (next) {
+    const [ny, nm] = next.effectiveDate.split("-").map(Number);
+    const d = new Date(ny, nm - 2, 1);
+    sampai = `s.d. ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  }
+  const box = document.createElement("div");
+  box.id = "tanya";
+  box.innerHTML = `<p>Simpan nominal untuk <b>${MONTHS[m - 1]} ${y}</b> ${sampai}?</p><button type="button" class="btn">Batal</button> <button type="button" class="btn btn-primary">Ya, simpan</button>`;
+  btn.parentElement.before(box);
+  const [no, ya] = box.querySelectorAll("button");
+  no.onclick = () => box.remove();
+  ya.onclick = () => { saveConfigInputs(); box.textContent = "✓ Nominal tersimpan."; setTimeout(() => box.remove(), 3000); };
+}, true);

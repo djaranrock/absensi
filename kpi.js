@@ -129,7 +129,7 @@
 
         return `
           <tr>
-            <td class="kpi-date-cell ${colorCls}" data-kpi-jump-cal-date="${dk}" title="Klik untuk buka tanggal ini di kalender Absensi">${dateCellText}</td>
+            <td class="kpi-date-cell ${colorCls}" data-kpi-jump-cal-date="${dk}">${dateCellText}</td>${statCell(dk)}
             <td>${fmtCommaNum(att.target, 2)}</td>
             <td>${fmtCommaNum(att.aktual, 2)}</td>
             <td class="kpi-pct">${attPct}</td>
@@ -145,7 +145,7 @@
 
       const totalRowHtml = `
         <tr class="kpi-total-row">
-          <td>Total</td>
+          <td>Total</td><td></td>
           <td>${fmtCommaNum(sumTarget, 2)}</td>
           <td>${fmtCommaNum(sumAktual, 2)}</td>
           <td class="kpi-pct">${totalAttPct}</td>
@@ -156,6 +156,7 @@
 
       if (tbody) {
         tbody.innerHTML = rowsHtml + totalRowHtml;
+        showKpiJobs(kpiJobDate && dateList.includes(kpiJobDate) ? kpiJobDate : null);
       }
     }
 
@@ -214,22 +215,7 @@
             const targetDate = calTd.getAttribute("data-kpi-jump-cal-date");
             if (!targetDate || !/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) return;
             const [ty, tm, tdNum] = targetDate.split("-").map(Number);
-            appState.year = ty;
-            appState.month = (tm || 1) - 1;
-            appState.selectedDate = targetDate;
-            appState.activePeriod = getPeriodOfDay(tdNum || 1);
-            saveState();
-            renderCalendar();
-            loadEditorForSelectedDate();
-            syncCalShiftPanel();
-            renderSlip();
-            openTargetView("view-calendar");
-            requestAnimationFrame(() => {
-              const cellEl = document.querySelector(`#calGrid .day-cell[data-date-key="${targetDate}"]`);
-              if (cellEl) {
-                cellEl.scrollIntoView({ block: "center", behavior: "smooth" });
-              }
-            });
+            showKpiJobs(targetDate);
             return;
           }
 

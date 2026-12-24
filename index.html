@@ -65,7 +65,7 @@
               <div class="field">
                 <label for="dateColorSelect">Warna Tanggal</label>
                 <select id="dateColorSelect">
-                  <option value="default">Bawaan</option>
+                  
                   <option value="red">Merah</option>
                   <option value="black">Hitam</option>
                 </select>
@@ -517,7 +517,7 @@
     <section id="view-kpi" class="view">
       <div class="card">
         <div class="card-title">
-          <span>Rekap KPI Kehadiran &amp; Penyelesaian Job</span>
+          <span>Rekap KPI</span>
           <button type="button" class="help-q-btn" data-open-guide="guideCardKpi|guideKpiPanel" aria-label="Panduan KPI" title="Panduan KPI">?</button>
         </div>
 
@@ -538,9 +538,9 @@
           <table class="kpi-grid-table">
             <thead>
               <tr>
-                <th rowspan="2">Tanggal / Hari</th>
-                <th colspan="3" class="grp-att">Kehadiran</th>
-                <th colspan="2" class="grp-job">Penyelesaian Job</th>
+                <th rowspan="2">Tanggal</th><th rowspan="2">Stat</th>
+                <th colspan="3" class="grp-att">Absensi</th>
+                <th colspan="2" class="grp-job">Job</th>
               </tr>
               <tr>
                 <th class="sub-col">Target</th>
@@ -558,6 +558,7 @@
           <button type="button" class="kpi-dl-btn" id="kpiDownloadPerWBtn">⬇ HTML perW</button>
           <button type="button" class="kpi-dl-btn secondary" id="kpiDownloadPerMBtn">⬇ HTML perM</button>
         </div>
+        <div id="kpiJobs"></div>
         <div class="kpi-dl-status" id="kpiDownloadStatus" aria-live="polite"></div>
 
       </div>
@@ -822,6 +823,7 @@
   <script src="slip.js"></script>
   <script src="job.js"></script>
   <script src="kpi.js"></script>
+  <script src="revisi.js"></script>
   <!-- ===== Tambahan PWA (langkah 1): daftar sw.js + banner versi baru ===== -->
   <script>
     (function () {
