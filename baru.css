@@ -114,3 +114,13 @@ body:has(#view-calendar.active) header { display:none; }
 .strip button.pagi { background:#2b3d66; }
 .strip button.malam { background:#101627; }
 .strip button.pagi .minus { color:#ff94a4; }
+/* kalender kotak, angka status dalam pill */
+.strip button, .strip.bulan button { border-radius:12px; padding:6px 0; justify-content:space-between; gap:3px; }
+.strip button { min-height:74px; }
+.strip.bulan button { min-height:0; aspect-ratio:1 / 1.05; padding:4px 0 5px; }
+.strip.bulan b { font-size:17px; line-height:1.1; }
+.strip b { font-size:21px; line-height:1.1; }
+.strip em, .strip.bulan em { font-size:10px; line-height:1; padding:3px 4px; border-radius:99px; background:#05091899; letter-spacing:-.02em; }
+.strip button.on em { background:#0a0f1c17; }
+.strip button.on .info { color:#1d63a8; } .strip button.on .minus { color:#d4314a; }
+.strip button.kini { box-shadow:0 0 0 2px var(--accent); }
