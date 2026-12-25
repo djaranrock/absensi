@@ -174,7 +174,7 @@ function minggu(k) {
       if (sebulan && luar) { strip.insertAdjacentHTML("beforeend", "<i></i>"); continue; }
       const [t, c] = nilai(k), b = document.createElement("button");
       b.type = "button";
-      b.className = k === kunci(sel) ? "on" : "";
+      b.className = k === kunci(sel) ? "on" : isNightWeekForDateKey(k) ? "malam" : "pagi";
       b.innerHTML = `${sebulan ? "" : `<small>${HARI[d.getDay()].slice(0, 3)}</small>`}<b${isCalendarOffDate(k) ? ' class="minus"' : ""}>${d.getDate()}</b><em class="${c}">${t}</em>`;
       b.onclick = () => ke(d);
       strip.append(b);

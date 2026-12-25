@@ -110,3 +110,7 @@ body:has(#view-calendar.active) header { display:none; }
 .pil.PM, .pil.MK { color:#fb923c; background:#fb923c22; } .pil.OFF { color:#fb7185; background:#fb718522; }
 #toggleCalEditBtn .ubin svg { color:#7dd3fc; } #toggleCalShiftBtn .ubin svg { color:#c084fc; } #toggleCalCutiBtn .ubin svg { color:#fbbf24; }
 .strip.bulan button { min-height:74px; padding:10px 0; border-radius:22px; justify-content:center; }
+/* warna minggu shift: pagi (S1/S2) terang, malam (S3/S4) gelap */
+.strip button.pagi { background:#2b3d66; }
+.strip button.malam { background:#101627; }
+.strip button.pagi .minus { color:#ff94a4; }
