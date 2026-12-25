@@ -197,9 +197,7 @@
         { lbl: "UANGMAKAN", val: "0", isZero: true, cls: "" },
         { lbl: "KOREKSI", val: "0", isZero: true, cls: "" },
         { lbl: `LEMBUR 1 (${ot1Disp}j)`, val: formatSlipNum(ot1Pay), isZero: Math.round(ot1Pay) === 0, cls: "pos" },
-        { lbl: `LEMBUR 2 (${ot2Disp}j)`, val: formatSlipNum(ot2Pay), isZero: Math.round(ot2Pay) === 0, cls: "pos" },
-        { lbl: "LEMBUR 3 (0j)", val: "0", isZero: true, cls: "" },
-        { lbl: "LEMBUR 4 (0j)", val: "0", isZero: true, cls: "" }
+        { lbl: `LEMBUR 2 (${ot2Disp}j)`, val: formatSlipNum(ot2Pay), isZero: Math.round(ot2Pay) === 0, cls: "pos" }
       ];
 
       document.getElementById("slipPendapatanList").innerHTML = pendapatanRows.map(r => `

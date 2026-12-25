@@ -1,0 +1,58 @@
+:root { --radius:24px; }
+.card { border-radius:24px; }
+.btn, .period-tabs button { border-radius:26px; min-height:46px; }
+.nav-btn.active { border-radius:22px; background:var(--accent); color:#06101f; }
+.hero { display:flex; justify-content:space-between; align-items:center; padding:20px; margin-bottom:14px; border-radius:28px; color:#fff; background:linear-gradient(135deg,#2453d6,#6d35c9); box-shadow:0 12px 30px #3b4fd655; }
+.hero p { margin:4px 0; }
+.hero p b { font-size:36px; }
+.ring { width:88px; height:88px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(#fff calc(var(--p)*1%), #ffffff33 0); }
+.ring span { width:68px; height:68px; border-radius:50%; display:grid; place-items:center; background:#4a41cf; font-weight:800; }
+.alih { display:block; margin:0 0 8px auto; background:none; border:0; color:var(--accent); font-weight:700; min-height:32px; }
+#calGrid .luar, #calWeekCol .luar { display:none !important; }
+#calGrid .day-cell { border-radius:18px; }
+/* satu info per tanggal */
+#calGrid .badge-split-row:not(:only-of-type):first-of-type { display:none; }
+#calGrid .badge-split-row { font-size:10px; border-radius:9px; }
+#tombol4 > button { border-radius:22px; min-height:64px; }
+#toggleJamKerjaBtn { grid-column:1 / -1; order:-1; background:var(--accent) !important; }
+#toggleJamKerjaBtn, #toggleJamKerjaBtn * { color:#06101f !important; }
+.lipat { background:#131c30; border-radius:22px; padding:0 14px; margin-bottom:10px; }
+.lipat > summary { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:54px; cursor:pointer; }
+.lipat > summary b { flex:1; }
+.lipat > summary::after { content:"▾"; }
+.lipat > .card { background:none; border:0; box-shadow:none; padding:0 0 12px; margin:0; }
+.lipat > .slip-subbox { margin-bottom:12px; }
+#view-slip .slip-summary-box { border-radius:24px; margin-bottom:10px; }
+.mata { display:block; margin-left:auto; background:none; border:0; color:var(--accent); font-weight:700; min-height:40px; }
+#view-slip.sembunyi :is(#slipNetTotal, #slipPaymentTotal, #slipFormulaText, .lipat > summary .uang, #slipGrossTotal, #slipDeductTotal) { font-size:0 !important; }
+#view-slip.sembunyi :is(#slipNetTotal, #slipPaymentTotal, #slipFormulaText, .lipat > summary .uang, #slipGrossTotal, #slipDeductTotal)::after { content:"••••••••"; font-size:18px; }
+.card:has(> .slip-grid-2col) { display:none; }
+#toggleCalCutiBtn { grid-column:1 / -1; }
+#view-slip.sembunyi #periodLogList { filter:blur(7px); }
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
+.duo .hero { margin:0; padding:14px; }
+.duo .hero p b { font-size:26px; }
+.hero.dua { background:linear-gradient(135deg,#0f8f6f,#1f6fb5); box-shadow:none; }
+.jobhero > div { width:100%; }
+.bar { height:8px; border-radius:4px; background:#ffffff33; overflow:hidden; }
+.bar i { display:block; height:100%; background:#fff; }
+#view-slip .slip-summary-box { background:linear-gradient(135deg,#2453d6,#6d35c9); color:#fff; border:0; padding:18px; }
+#view-slip .slip-summary-box :is(span, button) { color:#fff !important; }
+/* KPI: tabel jadi daftar kartu per hari */
+#view-kpi :has(> table.kpi-grid-table) { max-height:none; overflow:visible; border:0; }
+#view-kpi table.kpi-grid-table, #view-kpi .kpi-grid-table tbody { display:block; width:100%; border:0; font-size:12px; }
+#view-kpi .kpi-grid-table thead, #view-kpi .kpi-grid-table .kpi-total-row { display:none; }
+#view-kpi .kpi-grid-table tbody tr { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:4px 10px; background:#131c30; border-radius:18px; padding:10px 14px; margin-bottom:8px; }
+#view-kpi .kpi-grid-table tbody td { display:block; border:0; padding:0; background:none; text-align:left; position:static; }
+#view-kpi .kpi-grid-table td:nth-child(1) { grid-area:1 / 1; font-weight:800; font-size:14px; }
+#view-kpi .kpi-grid-table td:nth-child(2) { grid-area:1 / 2; }
+#view-kpi .kpi-grid-table td:nth-child(5) { grid-area:1 / 3; text-align:right; }
+#view-kpi .kpi-grid-table td:nth-child(4) { grid-area:2 / 1; }
+#view-kpi .kpi-grid-table td:nth-child(4)::before { content:"Jam "; opacity:.6; }
+#view-kpi .kpi-grid-table td:nth-child(3) { display:none; }
+#view-kpi .kpi-grid-table td:nth-child(6) { grid-area:2 / 2; }
+#view-kpi .kpi-grid-table td:nth-child(6)::before { content:"Job "; opacity:.6; }
+#view-kpi .kpi-grid-table td:nth-child(6) > * { width:52px; display:inline-block; }
+#view-kpi .kpi-grid-table td:nth-child(7) { grid-area:2 / 3; text-align:right; }
+#job434List > * { border-radius:20px; }
+.job434-btn { border-radius:24px; min-height:44px; }
