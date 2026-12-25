@@ -91,3 +91,22 @@ body:has(#view-calendar.active) header { display:none; }
 .strip.bulan b { font-size:15px; } .strip.bulan em { font-size:10px; }
 .harini strong { font-size:19px; }
 .catatan { margin-bottom:10px; }
+/* pwa-24 */
+.hero { border-radius:22px; }
+#view-calendar > .hero { display:block; padding:16px; }
+.hr { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.besar { font-size:28px; }
+.wp { font-size:28px; font-weight:800; line-height:1.2; padding:2px 14px; border-radius:99px; background:#ffffff26; }
+.garis { display:flex; height:12px; margin:12px 0 10px; border-radius:6px; background:#ffffff33; overflow:hidden; }
+.garis i { background:#fff; } .garis i.ot { background:#fbbf24; } .hr span.ot { color:#fbbf24; }
+.ikon { display:flex; gap:8px; margin-bottom:12px; }
+#view-calendar .judul .ikon button { width:42px; height:42px; margin:0; padding:0; border-radius:50%; background:#131c30; color:#eef2fa; display:grid; place-items:center; }
+.atas .nav button[aria-label] { width:44px; padding:0; display:grid; place-items:center; background:var(--accent); color:#06101f; }
+.buka { display:flex; justify-content:center; align-items:center; width:72px; height:34px; margin:0 auto 12px; border:0; border-radius:99px; background:#131c30; color:var(--accent); }
+.pils { display:flex; gap:6px; }
+.pil { padding:4px 12px; border-radius:10px; border:1px solid; font-weight:800; font-size:16px; color:#7dd3fc; background:#7dd3fc22; }
+.pil.S2 { color:#60a5fa; background:#60a5fa22; } .pil.S3 { color:#d8b4fe; background:#d8b4fe22; } .pil.S4 { color:#c084fc; background:#c084fc22; }
+.pil.OT { color:#4ade80; background:#4ade8022; } .pil.PA { color:#fbbf24; background:#fbbf2422; }
+.pil.PM, .pil.MK { color:#fb923c; background:#fb923c22; } .pil.OFF { color:#fb7185; background:#fb718522; }
+#toggleCalEditBtn .ubin svg { color:#7dd3fc; } #toggleCalShiftBtn .ubin svg { color:#c084fc; } #toggleCalCutiBtn .ubin svg { color:#fbbf24; }
+.strip.bulan button { min-height:74px; padding:10px 0; border-radius:22px; justify-content:center; }

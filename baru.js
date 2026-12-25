@@ -34,7 +34,8 @@ function minggu(k) {
       if (e) lembur += Math.max(0, evaluateEntry(e, it.dateKey).pureHours || 0);
     });
     const pct = target ? Math.round((aktual / target) * 100) : 0;
-    hero.innerHTML = `<div><small>Jam kerja W${minggu(appState.selectedDate)}</small><p><b>${angka(aktual)}</b> / ${angka(target)} jam</p><small>Lembur +${angka(lembur)} jam</small></div><div class="ring" style="--p:${Math.min(pct, 100)}"><span>${pct}%</span></div>`;
+    const reguler = Math.max(0, aktual - lembur), dasar = Math.max(target, aktual) || 1;
+    hero.innerHTML = `<div class="hr"><div><b class="besar">${angka(aktual)}</b> / ${angka(target)} jam</div><span class="wp">W${minggu(appState.selectedDate)}</span></div><div class="garis"><i style="width:${(reguler / dasar) * 100}%"></i><i class="ot" style="width:${(lembur / dasar) * 100}%"></i></div><div class="hr"><span>Reguler ${angka(reguler)} · <span class="ot">Lembur ${angka(lembur)}</span></span><b>${pct}%</b></div>`;
   }
   let antre = 0;
   new MutationObserver(() => { cancelAnimationFrame(antre); antre = requestAnimationFrame(() => { strip(); ringkas(); }); })
@@ -111,6 +112,7 @@ function minggu(k) {
   hero.after(atas, strip);
   kartu.after(hariIni);
   let sebulan = false, pilih = false;
+  const svg = (p, w = 2) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
   const nilai = (k) => {
     const st = statCell(k).replace(/<[^>]+>/g, "");
     if (st === "OT" || st === "PA") { const h = evaluateEntry(appState.entries[k], k).pureHours; return [(h > 0 ? "+" : "") + String(h).replace(".", ","), h > 0 ? "plus" : "minus", st]; }
@@ -120,6 +122,11 @@ function minggu(k) {
   let n = grid.closest(".cal-body-wrap").nextElementSibling;
   while (n) { const lanjut = n.nextElementSibling; catatan.append(n); n = lanjut; }
   strip.after(catatan);
+  const buka = document.createElement("button");
+  buka.type = "button";
+  buka.className = "buka";
+  buka.onclick = () => { sebulan = !sebulan; gambar(); };
+  catatan.after(buka);
   // Pindah ke tanggal mana pun lewat pilihan bulan/tahun bawaan app
   function ke(d) {
     const bln = $("monthSelect"), thn = $("yearSelect");
@@ -138,10 +145,11 @@ function minggu(k) {
   };
   function gambar() {
     const now = new Date(), sel = new Date((appState.selectedDate || kunci(now)) + "T00:00:00");
-    judul.innerHTML = `<div><small>${HARI[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}</small><h1>Absensi</h1></div><button type="button">${sebulan ? "Seminggu" : "Sebulan"}</button>`;
-    judul.lastChild.onclick = () => { sebulan = !sebulan; gambar(); };
+    judul.innerHTML = `<div><small>${HARI[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}</small><h1>Absensi</h1></div><span class="ikon"><button type="button" aria-label="Notifikasi (segera)">${svg("M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4")}</button><button type="button" aria-label="Ganti tema (segera)">${svg("M20 14A8 8 0 1110 4a7 7 0 0010 10z")}</button></span>`;
+    buka.innerHTML = svg(sebulan ? "M5 15l7-7 7 7" : "M5 9l7 7 7-7", 3.5);
+    buka.setAttribute("aria-label", sebulan ? "Tutup kalender sebulan" : "Buka kalender sebulan");
     const tahun = [...$("yearSelect").options].map((o) => `<option ${Number(o.value) === sel.getFullYear() ? "selected" : ""}>${o.value}</option>`).join("");
-    atas.innerHTML = `<div class="nav"><button type="button" aria-label="Sebelumnya">‹</button><button type="button">${MONTHS[sel.getMonth()]} ${sel.getFullYear()} ▾</button><button type="button" aria-label="Berikutnya">›</button></div>` +
+    atas.innerHTML = `<div class="nav"><button type="button" aria-label="Sebelumnya">${svg("M15 5l-7 7 7 7", 3.5)}</button><button type="button">${MONTHS[sel.getMonth()]} ${sel.getFullYear()} ▾</button><button type="button" aria-label="Berikutnya">${svg("M9 5l7 7-7 7", 3.5)}</button></div>` +
       (pilih ? `<div class="pilih"><select aria-label="Bulan">${MONTHS.map((m, i) => `<option value="${i}" ${i === sel.getMonth() ? "selected" : ""}>${m}</option>`).join("")}</select><select aria-label="Tahun">${tahun}</select></div>` : "");
     const [kiri, tengah, kanan] = atas.querySelectorAll(".nav button");
     kiri.onclick = () => geser(-1);
@@ -177,10 +185,10 @@ function minggu(k) {
     let rentang = "–";
     const m = $("jamKerjaScheduleInfo").textContent.match(/(\d{2}:\d{2})\s*[–-]\s*(\d{2}:\d{2})/);
     if (e && m && ["OT", "OW", "PA"].includes(stat)) rentang = `${m[1]} – ${/^\d{2}:\d{2}$/.test(e.presetId) ? e.presetId : e.earlyOutTime || m[2]}`;
-    hariIni.innerHTML = `<div class="baris"><div><b>${HARI[sel.getDay()]}, ${sel.getDate()} ${MONTHS[sel.getMonth()].slice(0, 3)}</b><small>${rentang}</small></div><strong>${[shift, stat === "-" ? "" : stat].filter(Boolean).join(" · ") || "–"}</strong></div><button type="button">Isi jam kerja</button>`;
+    hariIni.innerHTML = `<div class="baris"><div><b>${HARI[sel.getDay()]}, ${sel.getDate()} ${MONTHS[sel.getMonth()].slice(0, 3)}</b><small>${rentang}</small></div><span class="pils">${shift ? `<span class="pil ${shift}">${shift}</span>` : ""}${stat === "-" ? "" : `<span class="pil ${stat}">${stat}</span>`}</span></div><button type="button">Isi jam kerja</button>`;
     hariIni.lastChild.onclick = (ev) => { ev.stopPropagation(); $("toggleJamKerjaBtn").click(); };
   }
-  [["toggleCalEditBtn", "Edit tanggal", "M4 20h4L19 9l-4-4L4 16z"], ["toggleCalShiftBtn", "Atur shift", "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"], ["toggleCalCutiBtn", "Cuti", "M12 3v2M12 19v2M3 12h2M19 12h2M12 8a4 4 0 100 8 4 4 0 000-8z"]].forEach(([id, nama, path]) => {
+  [["toggleCalEditBtn", "Edit tanggal", "M4 20h4L19 9l-4-4L4 16z"], ["toggleCalShiftBtn", "Atur shift", "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"], ["toggleCalCutiBtn", "Cuti", "M3 11a9 9 0 0118 0zM12 11v9M7 20h10"]].forEach(([id, nama, path]) => {
     const u = el("ubin");
     u.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="${path}"/></svg><span>${nama}</span>`;
     $(id).append(u);
