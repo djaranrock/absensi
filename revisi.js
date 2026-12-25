@@ -65,7 +65,7 @@ function showKpiJobs(k) {
     wrap.style.display = "none";
     new MutationObserver(() => {
       const buka = panel.classList.contains("open");
-      if (buka && aktif !== btn) { aktif = btn; scrollTo({ top: 0, behavior: "instant" }); panel.style.top = grid.getBoundingClientRect().top + "px"; panel.style.maxHeight = (innerHeight - grid.getBoundingClientRect().top - 10) + "px"; back.classList.add("on"); history.pushState({ sheet: 1 }, ""); }
+      if (buka && aktif !== btn) { aktif = btn; scrollTo({ top: 0, behavior: "instant" }); panel.style.top = Math.min((document.querySelector(".harini") || grid).getBoundingClientRect().top, innerHeight * 0.4) + "px"; panel.style.maxHeight = (innerHeight - Math.min((document.querySelector(".harini") || grid).getBoundingClientRect().top, innerHeight * 0.4) - 10) + "px"; back.classList.add("on"); history.pushState({ sheet: 1 }, ""); }
       else if (!buka && aktif === btn) { aktif = null; back.classList.remove("on"); if (history.state && history.state.sheet) history.back(); }
     }).observe(panel, { attributes: true, attributeFilter: ["class"] });
   });

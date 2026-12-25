@@ -25,7 +25,7 @@
       target += Number(it.target) || 0;
       aktual += Number(it.aktual) || 0;
       const e = appState.entries[it.dateKey];
-      if (e) lembur += Math.max(0, evaluateEntry(e, it.dateKey).hours || 0);
+      if (e) lembur += Math.max(0, evaluateEntry(e, it.dateKey).pureHours || 0);
     });
     const pct = target ? Math.round((aktual / target) * 100) : 0;
     hero.innerHTML = `<div><small>Jam kerja minggu ini</small><p><b>${angka(aktual)}</b> / ${angka(target)} jam</p><small>Lembur +${angka(lembur)} jam</small></div><div class="ring" style="--p:${Math.min(pct, 100)}"><span>${pct}%</span></div>`;
@@ -92,4 +92,58 @@
   list.addEventListener("change", () => setTimeout(isiJob, 0));
   document.querySelector('.nav-btn[data-target="view-job"]').addEventListener("click", () => setTimeout(isiJob, 0));
   isiJob();
+})();
+
+// Layar Absensi sesuai konsep
+(() => {
+  const el = (cls) => { const n = document.createElement("div"); n.className = cls; return n; };
+  const view = $("view-calendar"), grid = $("calGrid"), kartu = grid.closest(".card"), hero = view.querySelector(".hero");
+  const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+  const kunci = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const judul = el("judul"), atas = el("atas"), strip = el("strip"), hariIni = el("harini");
+  view.prepend(judul);
+  hero.after(atas, strip);
+  kartu.after(hariIni);
+  let sebulan = false;
+  const nilai = (k) => {
+    const s = statCell(k).replace(/<[^>]+>/g, "");
+    if (s === "OT" || s === "PA") { const h = evaluateEntry(appState.entries[k], k).pureHours; return [(h > 0 ? "+" : "") + String(h).replace(".", ","), h > 0 ? "plus" : "minus"]; }
+    return [s === "-" ? "–" : s, s === "OFF" ? "minus" : "info"];
+  };
+  function gambar() {
+    const now = new Date(), sel = new Date((appState.selectedDate || kunci(now)) + "T00:00:00");
+    judul.innerHTML = `<small>${HARI[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}</small><h1>Absensi</h1>`;
+    atas.innerHTML = `<b>${MONTHS[sel.getMonth()]} ${sel.getFullYear()}</b><button type="button">${sebulan ? "Seminggu ‹" : "Sebulan ›"}</button>`;
+    atas.lastChild.onclick = () => { sebulan = !sebulan; gambar(); };
+    kartu.style.display = sebulan ? "" : "none";
+    strip.style.display = sebulan ? "none" : "";
+    strip.textContent = "";
+    const senin = new Date(sel);
+    senin.setDate(sel.getDate() - ((sel.getDay() + 6) % 7));
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(senin);
+      d.setDate(senin.getDate() + i);
+      const k = kunci(d), [t, c] = nilai(k), b = document.createElement("button");
+      b.type = "button";
+      b.className = k === kunci(sel) ? "on" : "";
+      b.innerHTML = `<small>${HARI[d.getDay()].slice(0, 3)}</small><b>${d.getDate()}</b><em class="${c}">${t}</em>`;
+      b.disabled = d.getMonth() !== sel.getMonth();
+      b.onclick = () => { const cell = [...grid.children].find((x) => parseInt(x.textContent, 10) === d.getDate()); if (cell) cell.click(); };
+      strip.append(b);
+    }
+    const k = kunci(sel), [t, c] = nilai(k);
+    const info = $("jamKerjaSummaryBadge").textContent.replace(/[()]/g, "").split("•").slice(1).join(" ·").trim();
+    hariIni.innerHTML = `<div class="baris"><div><b>${HARI[sel.getDay()]}, ${sel.getDate()} ${MONTHS[sel.getMonth()].slice(0, 3)}</b><small>${info}</small></div><strong class="${c}">${/^[+-]/.test(t) ? t + " jam" : t}</strong></div><button type="button">Isi jam kerja</button>`;
+    hariIni.lastChild.onclick = (e) => { e.stopPropagation(); $("toggleJamKerjaBtn").click(); };
+  }
+  [["toggleCalEditBtn", "Edit tanggal", "M4 20h4L19 9l-4-4L4 16z"], ["toggleCalShiftBtn", "Atur shift", "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"], ["toggleCalCutiBtn", "Cuti", "M12 3v2M12 19v2M3 12h2M19 12h2M12 8a4 4 0 100 8 4 4 0 000-8z"]].forEach(([id, nama, path]) => {
+    const u = el("ubin");
+    u.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="${path}"/></svg><span>${nama}</span>`;
+    $(id).append(u);
+  });
+  let antre = 0;
+  const jadwal = () => { cancelAnimationFrame(antre); antre = requestAnimationFrame(gambar); };
+  new MutationObserver(jadwal).observe(grid, { childList: true, subtree: true });
+  new MutationObserver(jadwal).observe($("jamKerjaSummaryBadge"), { childList: true, characterData: true, subtree: true });
+  gambar();
 })();

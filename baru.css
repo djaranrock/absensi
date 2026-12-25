@@ -56,3 +56,25 @@
 #view-kpi .kpi-grid-table td:nth-child(7) { grid-area:2 / 3; text-align:right; }
 #job434List > * { border-radius:20px; }
 .job434-btn { border-radius:24px; min-height:44px; }
+/* Absensi sesuai konsep */
+body:has(#view-calendar.active) header { display:none; }
+#view-calendar .alih, #toggleJamKerjaBtn { display:none !important; }
+.judul small { color:var(--muted); } .judul h1 { margin:0 0 14px; font-size:28px; }
+.atas { display:flex; justify-content:space-between; align-items:center; margin:6px 0 10px; }
+.atas button { background:none; border:0; color:var(--accent); font-weight:700; min-height:40px; }
+.strip { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-bottom:12px; }
+.strip button { border:0; padding:10px 0; border-radius:22px; background:#131c30; color:#eef2fa; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.strip button.on { background:#eef2fa; color:#0a0f1c; }
+.strip button:disabled { opacity:.35; }
+.strip b { font-size:19px; } .strip em { font-style:normal; font-size:11px; font-weight:800; }
+.plus { color:#4ade80; } .minus { color:#fb7185; } .info { color:#7dd3fc; }
+.strip .on .plus { color:#2453d6; }
+.harini { background:#131c30; border-radius:24px; padding:16px; margin-bottom:10px; }
+.harini .baris { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+.harini small { display:block; color:var(--muted); } .harini strong { font-size:23px; }
+.harini > button { width:100%; min-height:52px; border:0; border-radius:26px; background:var(--accent); color:#06101f; font-weight:800; font-size:15px; }
+#tombol4 { grid-template-columns:repeat(3,1fr) !important; }
+#tombol4 > button { grid-column:auto !important; justify-content:center; font-size:0; min-height:84px; }
+#tombol4 > button > :not(.ubin), #tombol4 > button::after, #tombol4 > button::before { display:none !important; }
+.ubin { display:flex; flex-direction:column; align-items:center; gap:8px; font-size:12px; color:var(--accent); }
+.ubin span { color:#eef2fa; }
