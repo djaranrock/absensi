@@ -5,7 +5,7 @@
   const view = $("view-calendar"), grid = $("calGrid"), kartu = grid.closest(".card");
   const hero = el("div", "hero");
   view.prepend(hero);
-  let sebulan = false;
+  let sebulan = true;
   const alih = el("button", "alih");
   alih.type = "button";
   alih.onclick = () => { sebulan = !sebulan; strip(); };
