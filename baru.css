@@ -184,3 +184,7 @@ body:has(#view-kpi.active) header { display:none; }
 .jobs dl { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 8px; padding:10px; border-radius:12px; background:#0e1526; }
 .jobs dt { color:var(--muted); font-size:11px; } .jobs dd { margin:0; overflow-wrap:anywhere; }
 .jobs .ke { border:0; background:none; color:var(--accent); font-weight:700; min-height:36px; padding:0; }
+.rinci { background:#0e1526; border-radius:12px; padding:8px 10px; margin-bottom:8px; }
+.rinci p { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; margin:2px 0; }
+.rinci p:not(.r1) { justify-content:flex-start; gap:4px 24px; }
+.rinci span { overflow-wrap:anywhere; } .rinci i { font-style:normal; color:var(--muted); margin-right:3px; }
