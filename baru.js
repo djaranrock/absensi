@@ -86,19 +86,6 @@ function minggu(k) {
   new MutationObserver(isiDuo).observe(body, { childList: true, subtree: true, characterData: true });
   isiDuo();
 
-  const list = $("job434List");
-  const bar = buat("hero jobhero");
-  $("view-job").prepend(bar);
-  const isiJob = () => {
-    const k = appState.jobSelectedDate || appState.selectedDate;
-    const it = getKpiPeriodData("W", k).items.find((x) => x.dateKey === k) || {};
-    const act = Number(it.jobAct) || 0, jam = Number(it.aktual) || 0;
-    bar.innerHTML = `<div><small>Total jam job</small><p><b>${angka(act)}</b> / ${angka(jam)} jam</p><div class="bar"><i style="width:${jam ? Math.min(100, (act / jam) * 100) : 0}%"></i></div></div>`;
-  };
-  new MutationObserver(isiJob).observe(list, { childList: true, subtree: true });
-  list.addEventListener("change", () => setTimeout(isiJob, 0));
-  document.querySelector('.nav-btn[data-target="view-job"]').addEventListener("click", () => setTimeout(isiJob, 0));
-  isiJob();
 })();
 
 // Layar Absensi sesuai konsep
@@ -376,4 +363,88 @@ function minggu(k) {
   new MutationObserver(gambar).observe(body, { childList: true });
   document.querySelector('.nav-btn[data-target="view-kpi"]').addEventListener("click", () => setTimeout(() => { gambar(); window.pasangLonceng(); }, 0));
   gambar();
+})();
+
+// Tab Job baru
+(() => {
+  const view = $("view-job"), list = $("job434List"), lama = $("job434BtnInput").closest(".card");
+  const el = (c, h) => { const n = document.createElement("div"); n.className = c; n.innerHTML = h || ""; return n; };
+  const angka = (v) => String(Math.round((v || 0) * 100) / 100).replace(".", ",");
+  const nilai = (v) => parseFloat(String(v || "").replace(",", ".")) || 0;
+  const aman = (v) => String(v).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const ikon = (p) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+  const tanya = "M8 8.5a4 4 0 117 2.6c-1.500 1.100-3 1.900-3 3.900M12 20h.01";
+  const judul = el("judul", `<div><small></small><h1>Job</h1></div><span class="ikon"><button type="button" aria-label="Notifikasi">${ikon("M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4")}</button><button type="button" class="cari" aria-label="Cari job">${ikon("M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5")}</button></span>`);
+  const geser = el("geser tgl"), total = el("total");
+  const help = lama.querySelector(".help-q-btn");
+  judul.querySelector(".ikon").append(help);
+  [help, document.querySelector("#kpiBaru .help-q-btn")].forEach((h) => { h.innerHTML = ikon(tanya); });
+  const dock = $("jobSearchDock"), cari = $("jobSearchInput");
+  judul.querySelector(".cari").onclick = () => {
+    const buka = view.classList.toggle("mencari");
+    if (buka) cari.focus();
+    else { cari.value = ""; cari.dispatchEvent(new Event("input", { bubbles: true })); $("jobSearchBtn").click(); renderJobView(); }
+  };
+  const pilih = $("job434DateNative");
+  geser.innerHTML = `<button type="button" class="bulat" aria-label="Tanggal sebelumnya">${ikon("M15 5l-7 7 7 7")}</button><span class="redup"></span><label><b></b></label><span class="redup"></span><button type="button" class="bulat" aria-label="Tanggal berikutnya">${ikon("M9 5l7 7-7 7")}</button>`;
+  geser.querySelector("label").append(pilih);
+  const hari = () => new Date((appState.jobSelectedDate || getTodayDateKey()) + "T00:00:00");
+  geser.querySelectorAll(".bulat").forEach((t, i) => { t.onclick = () => {
+    const d = hari(); d.setDate(d.getDate() + (i ? 1 : -1));
+    appState.jobSelectedDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    saveState(); renderJobView();
+  }; });
+  pilih.onclick = () => { try { pilih.showPicker(); } catch (err) {} };
+  view.prepend(judul, geser, total);
+  list.closest(".card").after($("job434BtnInput"));
+  lama.style.display = "none";
+  function isi() {
+    const k = appState.jobSelectedDate || getTodayDateKey(), d = hari(), now = new Date();
+    const rows = (appState.jobEntries || {})[k] || [];
+    let act = 0; const bagian = {};
+    rows.forEach((r) => { const v = nilai(r.act); act += v; if (v) bagian[r.section || "Lainnya"] = (bagian[r.section || "Lainnya"] || 0) + v; });
+    const maks = nilai(($("jobMaxHoursBox").textContent.match(/[\d.,]+/) || [0])[0]);
+    const p = maks ? (act / maks) * 100 : 0, w = p >= 80 ? "hijau" : p > 0 ? "kuning" : "merah";
+    judul.querySelector("small").textContent = `${["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"][now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}`;
+    const [lalu, depan] = geser.querySelectorAll("span.redup");
+    const x = new Date(d); x.setDate(d.getDate() - 1); lalu.textContent = x.getDate(); x.setDate(x.getDate() + 2); depan.textContent = x.getDate();
+    geser.querySelector("b").textContent = `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ▾`;
+    const urut = Object.entries(bagian).sort((m, n) => n[1] - m[1]);
+    total.innerHTML = `<div class="atasT"><span class="redup">Total jam</span><span class="redup">${$("jobQuotaBadge").textContent} job</span></div><strong class="t-${w}">${angka(act)} <small>/ ${angka(maks)} jam</small></strong><span class="bar"><i class="${w}" style="width:${Math.min(100, p)}%"></i></span>` +
+      urut.map(([n, v]) => `<div class="sek"><span>${aman(n)}</span><span class="bar"><i style="width:${(v / urut[0][1]) * 100}%"></i></span><span>${angka(v)} jam</span></div>`).join("");
+  }
+  function rapikan() {
+    list.querySelectorAll(".job434-body:not(.rapi)").forEach((body) => {
+      body.classList.add("rapi");
+      const f = {};
+      body.querySelectorAll("[data-field]").forEach((inp) => {
+        const l = document.createElement("label"), t = inp.previousElementSibling;
+        l.className = "f-" + inp.dataset.field;
+        if (t) l.append(t);
+        l.append(inp);
+        f[inp.dataset.field] = l;
+      });
+      body.textContent = "";
+      ["section", "partId", "pcs", "est", "next", "ket", "act"].forEach((n) => f[n] && body.append(f[n]));
+      const kartu = body.closest("[data-job-id]"), hapus = document.createElement("button");
+      hapus.type = "button"; hapus.className = "hapusJob"; hapus.textContent = "Hapus job";
+      hapus.onclick = (ev) => {
+        ev.stopPropagation();
+        if (!hapus.dataset.yakin) { hapus.dataset.yakin = "1"; hapus.textContent = "Pencet lagi buat hapus"; return; }
+        const k = kartu.dataset.jobDate || appState.jobSelectedDate || getTodayDateKey();
+        appState.jobEntries[k] = (appState.jobEntries[k] || []).filter((r) => String(r.id) !== kartu.dataset.jobId);
+        saveState(); renderJobView();
+      };
+      body.append(hapus);
+    });
+    isi();
+  }
+  new MutationObserver(rapikan).observe(list, { childList: true });
+  new MutationObserver(isi).observe($("jobMaxHoursBox"), { childList: true, characterData: true, subtree: true });
+  list.addEventListener("input", (e) => {
+    if (e.target.dataset.field === "act") { const b = e.target.closest(".job434-body"); const n = b && b.parentElement.querySelector(".job434-jam"); if (n) n.textContent = (e.target.value || "0") + " jam"; }
+    setTimeout(isi, 0);
+  });
+  document.querySelector('.nav-btn[data-target="view-job"]').addEventListener("click", () => setTimeout(() => { rapikan(); window.pasangLonceng(); }, 0));
+  rapikan();
 })();

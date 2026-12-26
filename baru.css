@@ -211,3 +211,26 @@ body:has(#view-kpi.active) header { display:none; }
 .rinci{display:grid;grid-template-columns:max-content minmax(0,1fr) auto auto;gap:4px 8px;align-items:start}.rinci span{min-width:0;overflow-wrap:anywhere}.rinci .kt{grid-column:2 / -1}.rinci .sc::after{content:"Sect Cylindrical Grinding";display:block;height:0;overflow:hidden;visibility:hidden}
 .rinci span{display:flex;gap:4px}.rinci .sc{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:4px}.rinci .sc::after{grid-column:1 / -1}
 .rinci i{flex:none}.rinci .sc{display:block;white-space:nowrap}.rinci .sc i{margin-right:4px}
+/* Tab Job */
+body:has(#view-job.active) header { display:none; }
+#view-job .judul .help-q-btn { width:44px; height:44px; margin:0; padding:0; border-radius:15px; background:#151d30; border:1px solid #263250; color:#4ade80; display:grid; place-items:center; }
+.judul .ikon .cari { color:#7dd3fc; }
+.judul .ikon svg, #kpiDl svg, #kpiBaru .help-q-btn svg { width:23px; height:23px; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+.tgl label { position:relative; } .tgl label input { position:absolute; inset:0; opacity:0; width:100%; }
+.total { background:#131c30; border-radius:20px; padding:12px 14px; margin-bottom:10px; }
+.atasT { display:flex; justify-content:space-between; } .total strong { display:block; font-size:28px; } .total strong small { font-size:14px; color:var(--muted); font-weight:400; }
+.sek { display:grid; grid-template-columns:110px 1fr 56px; gap:8px; align-items:center; margin-top:8px; font-size:12px; } .sek > span:last-child { text-align:right; } .sek .bar { height:4px; } .sek i { background:var(--accent); }
+#view-job:not(.mencari) #jobSearchDock, #view-job .job434-tick-slot input, #job434DelBanner { display:none !important; }
+#jobCardsCard { background:none; border:0; box-shadow:none; padding:0; }
+#view-job .job434-card, #job434List > * { background:#131c30; border-radius:16px; margin-bottom:6px; }
+#view-job .job434-hdr { display:grid; grid-template-columns:22px 62px minmax(0,1fr) auto 14px; gap:6px; align-items:center; padding:8px 10px; }
+#view-job .job434-num { background:none; border:0; min-width:0; width:auto; height:auto; padding:0; color:var(--accent); }
+#view-job .job434-hdr-inp { background:none; border:0; padding:4px 0; width:100%; min-width:0; font-size:13px; }
+.job434-jam { font-size:12px; white-space:nowrap; }
+#view-job .job434-body.rapi:not([hidden]) { grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; }
+#view-job .job434-card.expanded .job434-body.rapi, #view-job .expanded > .job434-body, #view-job .open > .job434-body { display:grid; }
+.rapi label { display:block; min-width:0; } .rapi .job434-lbl { display:block; font-size:10px; } .rapi .job434-inp { width:100%; min-width:0; }
+.f-section { grid-column:span 2; } .f-partId { grid-column:span 4; } .f-pcs, .f-est { grid-column:span 3; } .f-next, .f-act { grid-column:span 3; } .f-ket { grid-column:span 6; order:1; }
+.job434-part-id-inp { text-transform:uppercase; font-size:12px; }
+.hapusJob { grid-column:span 6; order:2; justify-self:end; border:0; background:none; color:#fb7185; font-weight:700; min-height:36px; }
+#job434BtnInput { width:100%; min-height:50px; border-radius:26px; margin:4px 0 12px; }

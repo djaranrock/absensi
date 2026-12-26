@@ -18,7 +18,7 @@
                   r.item = r.item.toUpperCase();
                 }
                 if (typeof r.partId === "string") {
-                  r.partId = r.partId.slice(0, 20);
+                  r.partId = r.partId.slice(0, 25);
                 }
                 if (Object.prototype.hasOwnProperty.call(r, "proses")) {
                   delete r.proses;
@@ -535,7 +535,7 @@
             const ro = globalSearch ? "readonly" : "";
             const itemUpper = String(row.item || "").toUpperCase();
             if (row.item !== itemUpper) row.item = itemUpper;
-            const partIdStr = String(row.partId || "").slice(0, 20);
+            const partIdStr = String(row.partId || "").slice(0, 25);
             if (row.partId !== partIdStr) row.partId = partIdStr;
             if (Object.prototype.hasOwnProperty.call(row, "proses")) {
               delete row.proses;
@@ -550,6 +550,7 @@
                   <div class="job434-num${globalSearch ? " job434-date-badge" : ""}">${globalSearch ? escapeAttr(formatReadableDateStr(dKey, true, false)) : (idx + 1)}</div>
                   <input type="text" class="job434-hdr-inp" data-job-id="${escapeAttr(rid)}" data-field="wo" value="${escapeAttr(row.wo || "")}" placeholder="WO" inputmode="numeric" ${isExp ? "" : "readonly"} />
                   <input type="text" class="job434-hdr-inp" style="text-transform:uppercase;" data-job-id="${escapeAttr(rid)}" data-field="item" value="${escapeAttr(itemUpper)}" placeholder="ITEM DESC" ${isExp ? "" : "readonly"} />
+                  <b class="job434-jam">${escapeAttr(actStr || "0")} jam</b>
                   <div class="job434-tick-slot">
                     ${globalSearch ? "" : `<input type="checkbox" class="job434-tick-box" data-job-tick="${escapeAttr(rid)}" ${isMarked ? "checked" : ""} aria-label="Pilih job ${idx + 1}" />`}
                     <span class="job434-chev">▾</span>
@@ -560,7 +561,7 @@
                     <span class="job434-lbl">Sect</span>
                     <input type="text" class="job434-inp" data-job-id="${escapeAttr(rid)}" data-field="section" value="${escapeAttr(row.section || "")}" placeholder="Sect" ${ro} />
                     <span class="job434-lbl">ID</span>
-                    <input type="text" class="job434-inp job434-part-id-inp" data-job-id="${escapeAttr(rid)}" data-field="partId" value="${escapeAttr(partIdStr)}" placeholder="Part ID" maxlength="20" ${ro} />
+                    <input type="text" class="job434-inp job434-part-id-inp" data-job-id="${escapeAttr(rid)}" data-field="partId" value="${escapeAttr(partIdStr)}" placeholder="Part ID" maxlength="25" autocapitalize="characters" ${ro} />
                   </div>
                   <div class="job434-row-3col">
                     <span class="job434-lbl">Est</span>
@@ -808,7 +809,7 @@
             targetRow[field] = inp.value;
             updateJobTotalsDom(rows, dKey);
           } else if (field === "partId") {
-            const clipped = String(inp.value || "").slice(0, 20);
+            const clipped = String(inp.value || "").toUpperCase().replace(/\s+/g, "").slice(0, 25);
             if (inp.value !== clipped) {
               inp.value = clipped;
             }
@@ -861,7 +862,7 @@
             saveState();
             renderJobView();
           } else if (field === "partId") {
-            targetRow.partId = String(inp.value || "").trim().slice(0, 20);
+            targetRow.partId = String(inp.value || "").toUpperCase().replace(/\s+/g, "").slice(0, 25);
             inp.value = targetRow.partId;
             saveState();
           }
