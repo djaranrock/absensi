@@ -188,3 +188,11 @@ body:has(#view-kpi.active) header { display:none; }
 .rinci p { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; margin:2px 0; }
 .rinci p:not(.r1) { justify-content:flex-start; gap:4px 24px; }
 .rinci span { overflow-wrap:anywhere; } .rinci i { font-style:normal; color:var(--muted); margin-right:3px; }
+/* WO dan nama job sebaris */
+.jobs summary { padding:9px 0; }
+.jobs summary .nm { overflow-wrap:anywhere; }
+.jobs summary .nm small { display:inline-block; min-width:48px; margin-right:6px; }
+/* ikon atas lebih tebal dan terang */
+.judul .ikon button, #kpiBaru .judul .ikon button, #view-calendar .judul .ikon button, #kpiDl, #kpiBaru .help-q-btn { background:#2b3b60; color:#fff; border:1px solid #4a5d8a; }
+.judul .ikon svg, #kpiDl svg { width:24px; height:24px; stroke-width:2.8; }
+#kpiBaru .help-q-btn { font-size:22px; font-weight:900; }

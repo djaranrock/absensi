@@ -299,7 +299,7 @@ function minggu(k) {
   const baris = (nama, a, b) => { const p = persen(a, b); return `<span class="l"><span class="redup">${nama}</span><b>${angka(a)}/${angka(b)}</b>${bar(p)}<span class="t-${warna(p)}">${tulis(p)}</span></span>`; };
   const hero = (nama, a, b) => { const p = persen(a, b); return `<div><span class="redup">${nama}</span><strong class="t-${warna(p)}">${tulis(p)}</strong>${bar(p)}<small>${angka(a)} / ${angka(b)} jam</small></div>`; };
   const daftarJob = (k) => ((appState.jobEntries || {})[k] || []).map((r, i) =>
-    `<details><summary><em>${i + 1}</em><span>${aman(String(r.item || "").toUpperCase())}<small>${aman(r.wo)}</small></span><b>${aman(r.act)} jam</b></summary><div class="rinci"><p class="r1">${[["Sect", r.section], ["ID", r.partId], ["Pcs", r.pcs], ["Est", r.est]].map(([n, v]) => `<span><i>${n}</i> ${aman(v)}</span>`).join("")}</p><p>${[["Next", r.next], ["Ket", r.ket]].map(([n, v]) => `<span><i>${n}</i> ${aman(v)}</span>`).join("")}</p></div></details>`).join("") || '<p class="redup">Belum ada job.</p>';
+    `<details><summary><em>${i + 1}</em><span class="nm"><small>${aman(r.wo)}</small>${aman(String(r.item || "").toUpperCase())}</span><b>${aman(r.act)} jam</b></summary><div class="rinci"><p class="r1">${[["Sect", r.section], ["ID", r.partId], ["Pcs", r.pcs], ["Est", r.est]].map(([n, v]) => `<span><i>${n}</i> ${aman(v)}</span>`).join("")}</p><p>${[["Next", r.next], ["Ket", r.ket]].map(([n, v]) => `<span><i>${n}</i> ${aman(v)}</span>`).join("")}</p></div></details>`).join("") || '<p class="redup">Belum ada job.</p>';
   function gambar() {
     const bulan = appState.kpiView.mode === "M";
     const jangkar = appState.kpiView.anchorDate || appState.selectedDate || getTodayDateKey();
