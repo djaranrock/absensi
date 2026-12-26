@@ -196,3 +196,4 @@ body:has(#view-kpi.active) header { display:none; }
 .judul .ikon button, #kpiBaru .judul .ikon button, #view-calendar .judul .ikon button, #kpiDl, #kpiBaru .help-q-btn { background:#2b3b60; color:#fff; border:1px solid #4a5d8a; }
 .judul .ikon svg, #kpiDl svg { width:24px; height:24px; stroke-width:2.8; }
 #kpiBaru .help-q-btn { font-size:22px; font-weight:900; }
+#pwaBannerBaru { display:none !important; } /* update lewat lonceng */
