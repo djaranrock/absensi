@@ -152,3 +152,35 @@ body:has(#view-calendar.active) header { display:none; }
 .pesan { background:#172036; border-radius:16px; padding:12px; margin-top:8px; }
 .pesan small { display:block; color:var(--muted); margin:2px 0 8px; }
 .pesan button { border:0; border-radius:99px; padding:8px 14px; background:var(--accent); color:#06101f; font-weight:800; }
+body:has(#view-kpi.active) header { display:none; }
+#kpiBaru .judul .ikon button, #kpiDl, #kpiBaru .help-q-btn { width:42px; height:42px; margin:0; padding:0; border:0; border-radius:50%; background:#131c30; color:#eef2fa; display:grid; place-items:center; }
+.mode { display:grid; grid-template-columns:1fr 1fr; background:#131c30; border-radius:99px; padding:4px; margin-bottom:10px; }
+.mode button { border:0; border-radius:99px; min-height:36px; background:none; color:var(--muted); font-weight:700; }
+.mode button.on { background:var(--accent); color:#06101f; }
+.geser { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:10px; }
+.geser .bulat { width:44px; height:44px; border:0; border-radius:50%; background:var(--accent); color:#06101f; display:grid; place-items:center; }
+.geser b { background:#131c30; border-radius:99px; padding:11px 18px; }
+.redup { color:var(--muted); }
+.duo2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+.duo2 > div { background:#131c30; border-radius:20px; padding:12px; }
+.duo2 span, .duo2 small { display:block; } .duo2 strong { display:block; font-size:25px; }
+.duo2 .bar { margin:6px 0; }
+.bar { display:block; height:6px; border-radius:3px; background:#ffffff1a; overflow:hidden; }
+.bar i { display:block; height:100%; }
+.bar i.hijau { background:#4ade80; } .bar i.kuning { background:#fbbf24; } .bar i.merah { background:#fb7185; }
+.t-hijau { color:#4ade80; } .t-kuning { color:#fbbf24; } .t-merah { color:#fb7185; }
+.hari { background:#131c30; border-radius:18px; margin-bottom:6px; border:1px solid transparent; }
+.hari.terbuka { border-color:var(--accent); }
+.hari > button { display:grid; grid-template-columns:36px 1fr; gap:8px; width:100%; border:0; background:none; color:#eef2fa; padding:9px 10px; text-align:left; align-items:center; }
+.tg { font-size:20px; font-weight:800; text-align:center; } .tg small { display:block; font-size:11px; font-weight:400; color:var(--muted); }
+.l { display:grid; grid-template-columns:48px 62px 1fr 50px; gap:6px; align-items:center; font-size:12px; line-height:1.8; }
+.l > span:last-child { text-align:right; }
+.tipis { display:flex; justify-content:space-between; padding:9px 14px; margin-bottom:6px; border-radius:14px; background:#131c30; color:var(--muted); font-size:13px; }
+.tipis.libur { background:#fb718522; color:#ff94a4; }
+.jobs { padding:0 10px 10px; font-size:12px; }
+.jobs details { border-top:1px solid #2a3654; }
+.jobs summary { display:grid; grid-template-columns:20px 1fr auto; gap:8px; align-items:center; padding:8px 0; list-style:none; }
+.jobs summary em { font-style:normal; font-weight:800; color:var(--accent); } .jobs summary small { display:block; color:var(--muted); }
+.jobs dl { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 8px; padding:10px; border-radius:12px; background:#0e1526; }
+.jobs dt { color:var(--muted); font-size:11px; } .jobs dd { margin:0; overflow-wrap:anywhere; }
+.jobs .ke { border:0; background:none; color:var(--accent); font-weight:700; min-height:36px; padding:0; }
