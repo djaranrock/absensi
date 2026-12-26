@@ -204,3 +204,6 @@ body:has(#view-kpi.active) header { display:none; }
 #kpiBaru .help-q-btn { color:#4ade80 !important; font-size:21px; font-weight:600; }
 /* nomor WO seukuran nama job */
 .jobs summary .nm small { font-size:inherit; color:var(--muted); min-width:56px; }
+.halaman { display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; }
+.halaman button { width:64px; height:38px; border:0; border-radius:99px; background:var(--accent); color:#06101f; display:grid; place-items:center; }
+.halaman button:disabled { opacity:.3; }

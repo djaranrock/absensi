@@ -299,7 +299,7 @@ function minggu(k) {
   akar.querySelector(".ikon").append($("kpiDl"), lama.querySelector(".card-title .help-q-btn"));
   lama.style.display = "none";
   const isi = akar.querySelector(".isi");
-  let buka = null, jumlah = 7;
+  let buka = null, hal = 0;
   const PANJANG = { CT: "Cuti Tahunan", CB: "Cuti Besar", BC: "Bon Cuti Tahunan", S: "Sakit", PM: "Permisi", MK: "Mangkir" };
   const angka = (v) => String(Math.round((Number(v) || 0) * 100) / 100).replace(".", ",");
   const persen = (a, b) => (b ? (a / b) * 100 : 0);
@@ -325,7 +325,8 @@ function minggu(k) {
       return geser ? MONTHS[x.getMonth()].slice(0, 3) : `${MONTHS[x.getMonth()]} ${x.getFullYear()}`;
     };
     akar.querySelector(".judul small").textContent = `${["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"][now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}`;
-    const tampil = bulan ? items.slice(0, jumlah) : items;
+    const tampil = bulan ? items.slice(hal * 7, hal * 7 + 7) : items;
+    const akhir = Math.ceil(items.length / 7) - 1;
     isi.innerHTML = `<div class="mode"><button type="button" data-m="W" class="${bulan ? "" : "on"}">Minggu</button><button type="button" data-m="M" class="${bulan ? "on" : ""}">Bulan</button></div>
       <div class="geser"><button type="button" class="bulat" data-g="Prev" aria-label="Sebelumnya">${ikonSvg("M15 5l-7 7 7 7", 3.5)}</button><span class="redup">${label(-1)}</span><b>${label(0)}</b><span class="redup">${label(1)}</span><button type="button" class="bulat" data-g="Next" aria-label="Berikutnya">${ikonSvg("M9 5l7 7-7 7", 3.5)}</button></div>
       <div class="duo2">${hero("Absensi", a, t)}${hero("Job", j, a)}</div>` +
@@ -339,17 +340,38 @@ function minggu(k) {
         }
         return `<div class="hari ${buka === k ? "terbuka" : ""}"><button type="button" data-k="${k}"><span class="tg">${hari.getDate()}<small>${nama}</small></span><span>${baris("Absensi", Number(it.aktual) || 0, Number(it.target) || 0)}${baris("Job", Number(it.jobAct) || 0, Number(it.aktual) || 0)}</span></button>${buka === k ? `<div class="jobs">${daftarJob(k)}</div>` : ""}</div>`;
       }).join("") +
-      (bulan ? `<button type="button" class="buka" aria-label="${jumlah >= items.length ? "Ringkas" : "Tampilkan 7 hari lagi"}">${ikonSvg(jumlah >= items.length ? "M5 15l7-7 7 7" : "M5 9l7 7 7-7", 3.5)}</button>` : "");
+      (bulan ? `<div class="halaman"><button type="button" data-h="-1" aria-label="7 hari sebelumnya" ${hal ? "" : "disabled"}>${ikonSvg("M5 15l7-7 7 7", 3.5)}</button><b>${tgl(tampil[0].dateKey).getDate()} – ${tgl(tampil[tampil.length - 1].dateKey).getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}</b><button type="button" data-h="1" aria-label="7 hari berikutnya" ${hal < akhir ? "" : "disabled"}>${ikonSvg("M5 9l7 7 7-7", 3.5)}</button></div>` : "");
   }
+  window.buildStandaloneKpiHtml = (mode) => {
+    const data = getKpiPeriodData(mode, appState.kpiView.anchorDate || appState.selectedDate || getTodayDateKey());
+    const items = data.items;
+    let t = 0, a = 0, j = 0;
+    items.forEach((it) => { t += Number(it.target) || 0; a += Number(it.aktual) || 0; j += Number(it.jobAct) || 0; });
+    const awal = tgl(items[0].dateKey), ujung = tgl(items[items.length - 1].dateKey);
+    const pendek = (x) => `${x.getDate()} ${MONTHS[x.getMonth()].slice(0, 3)}`;
+    const periode = mode === "M" ? `${MONTHS[awal.getMonth()]} ${awal.getFullYear()}` : `W${minggu(items[0].dateKey)} · ${pendek(awal)} – ${pendek(ujung)} ${ujung.getFullYear()}`;
+    const kartu = items.map((it) => {
+      const k = it.dateKey, x = tgl(k), st = statCell(k).replace(/<[^>]+>/g, ""), e = appState.entries[k];
+      if (!(Number(it.aktual) || Number(it.jobAct))) {
+        const teks = st === "-" ? "Belum diisi" : PANJANG[e && e.leaveType === "BC" ? "BC" : st] || st;
+        return `<div class="h tipis ${st === "OFF" ? "libur" : ""}"><span>${x.getDate()} ${HARI3[x.getDay()]}</span><span>${teks}</span></div>`;
+      }
+      return `<details class="h hari"><summary><span class="tg">${x.getDate()}<small>${HARI3[x.getDay()]}</small></span><span>${baris("Absensi", Number(it.aktual) || 0, Number(it.target) || 0)}${baris("Job", Number(it.jobAct) || 0, Number(it.aktual) || 0)}</span></summary><div class="jobs">${daftarJob(k)}</div></details>`;
+    }).join("");
+    const css = `*{box-sizing:border-box}body{margin:0 auto;max-width:480px;padding:20px 12px;background:#080c16;color:#eef2fa;font-family:system-ui,sans-serif}h1{margin:0;font-size:26px}p{margin:4px 0}small{display:block}.redup{color:#9aa8c0}.duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.duo2>div,.hari,.tipis{background:#131c30;border-radius:18px}.duo2>div{padding:12px}.duo2 span,.duo2 strong{display:block}.duo2 strong{font-size:25px}.bar{display:block;height:6px;border-radius:3px;background:#ffffff1a;overflow:hidden;margin:2px 0}.bar i{display:block;height:100%}.hijau{background:#4ade80}.kuning{background:#fbbf24}.merah{background:#fb7185}.t-hijau{color:#4ade80}.t-kuning{color:#fbbf24}.t-merah{color:#fb7185}.h{margin-bottom:6px}summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}.hari>summary{display:grid;grid-template-columns:36px 1fr;gap:8px;padding:9px 10px;align-items:center}.hari[open]{outline:1px solid #38bdf8}.tg{font-size:20px;font-weight:800;text-align:center}.tg small{font-size:11px;font-weight:400;color:#9aa8c0}.l{display:grid;grid-template-columns:48px 62px 1fr 50px;gap:6px;align-items:center;font-size:12px;line-height:1.8}.l>span:last-child{text-align:right}.tipis{display:flex;justify-content:space-between;padding:10px 14px;color:#9aa8c0;font-size:13px}.libur{background:#fb718522;color:#ff94a4}.jobs{padding:0 10px 8px;font-size:12px}.jobs details{border-top:1px solid #2a3654}.jobs summary{display:grid;grid-template-columns:20px 1fr auto;gap:8px;padding:9px 0;align-items:center}.jobs em{font-style:normal;font-weight:800;color:#38bdf8}.nm small{display:inline-block;min-width:56px;margin-right:6px;color:#9aa8c0}.rinci{background:#0e1526;border-radius:12px;padding:8px 10px;margin-bottom:8px}.rinci p{display:flex;flex-wrap:wrap;gap:4px 18px;margin:2px 0}.rinci span{overflow-wrap:anywhere}.rinci i{font-style:normal;color:#9aa8c0;margin-right:3px}.pg{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px}.pg button{width:64px;height:38px;border:0;border-radius:99px;background:#38bdf8;color:#06101f;font-size:20px;font-weight:800}.pg button:disabled{opacity:.3}`;
+    // per bulan: tampil 7 hari per halaman; tanpa JavaScript semua tetap terlihat
+    const pager = mode === "M" ? `<div class="pg"><button id="n" aria-label="Sebelumnya">⌃</button><b id="l"></b><button id="m" aria-label="Berikutnya">⌄</button></div><script>var c=document.querySelectorAll(".h"),p=0,z=Math.ceil(c.length/7)-1;function g(){c.forEach(function(x,i){x.style.display=Math.floor(i/7)===p?"":"none"});l.textContent=(p*7+1)+" – "+Math.min(c.length,p*7+7);n.disabled=!p;m.disabled=p===z}n.onclick=function(){p--;g()};m.onclick=function(){p++;g()};g()<\/script>` : "";
+    return `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rekap KPI ${periode}</title><style>${css}</style></head><body><h1>Rekap KPI</h1><p class="redup">${periode}</p><div class="duo2">${hero("Absensi", a, t)}${hero("Job", j, a)}</div>${kartu}${pager}</body></html>`;
+  };
   const HARI3 = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
   isi.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.dataset.m) { jumlah = 7; $(`kpiMode${b.dataset.m}Btn`).click(); gambar(); }
-    else if (b.dataset.g) { jumlah = 7; $(`kpi${b.dataset.g}Btn`).click(); gambar(); }
+    if (b.dataset.m) { hal = 0; $(`kpiMode${b.dataset.m}Btn`).click(); gambar(); }
+    else if (b.dataset.g) { hal = 0; $(`kpi${b.dataset.g}Btn`).click(); gambar(); }
     else if (b.dataset.k) { buka = buka === b.dataset.k ? null : b.dataset.k; gambar(); }
     else if (b.dataset.ke) { window.keTanggal(tgl(b.dataset.ke)); document.querySelector('.nav-btn[data-target="view-job"]').click(); }
-    else if (b.classList.contains("buka")) { jumlah = b.getAttribute("aria-label") === "Ringkas" ? 7 : jumlah + 7; gambar(); }
+    else if (b.dataset.h) { hal += Number(b.dataset.h); buka = null; gambar(); }
   });
   new MutationObserver(gambar).observe(body, { childList: true });
   document.querySelector('.nav-btn[data-target="view-kpi"]').addEventListener("click", () => setTimeout(() => { gambar(); window.pasangLonceng(); }, 0));
