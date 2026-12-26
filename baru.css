@@ -197,3 +197,5 @@ body:has(#view-kpi.active) header { display:none; }
 .judul .ikon svg, #kpiDl svg { width:24px; height:24px; stroke-width:2.8; }
 #kpiBaru .help-q-btn { font-size:22px; font-weight:900; }
 #pwaBannerBaru { display:none !important; } /* update lewat lonceng */
+.pesan { position:relative; padding-right:48px; }
+.pesan .x { position:absolute; top:6px; right:6px; width:36px; height:36px; display:grid; place-items:center; font-style:normal; font-size:18px; font-weight:800; color:var(--muted); cursor:pointer; }

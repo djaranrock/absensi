@@ -214,7 +214,12 @@ function minggu(k) {
   document.body.append(panel);
   let dilihat = "";
   const kunci = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  function daftar() {
+  // notif yang dihapus: disimpan, kecuali "Update" yang muncul lagi saat app dibuka ulang
+  let hapus = [];
+  try { hapus = JSON.parse(localStorage.getItem("notifHapus")) || []; } catch (err) {}
+  const idNotif = (x) => `${x[0]}|${x[1]}`;
+  const daftar = () => semuaNotif().filter((x) => !hapus.includes(idNotif(x)));
+  function semuaNotif() {
     const hasil = [], now = new Date();
     const banner = $("pwaBannerBaru");
     if (banner) hasil.push(["Update tersedia", "Versi baru app udah siap.", "Update sekarang", () => banner.querySelector("button").click()]);
@@ -262,8 +267,15 @@ function minggu(k) {
   }
   function tampil() {
     const n = daftar();
-    panel.innerHTML = `<b>Notifikasi</b>` + (n.length ? n.map((x, i) => `<div class="pesan"><b>${x[0]}</b><small>${x[1]}</small><button type="button" data-i="${i}">${x[2]}</button></div>`).join("") : "<p>Semua beres.</p>");
+    panel.innerHTML = `<b>Notifikasi</b>` + (n.length ? n.map((x, i) => `<div class="pesan"><i class="x" role="button" aria-label="Hapus notifikasi" data-x="${i}">✕</i><b>${x[0]}</b><small>${x[1]}</small><button type="button" data-i="${i}">${x[2]}</button></div>`).join("") : "<p>Semua beres.</p>");
     panel.querySelectorAll("button").forEach((t) => { t.onclick = () => { panel.hidden = true; n[t.dataset.i][3](); }; });
+    panel.querySelectorAll(".x").forEach((t) => { t.onclick = (ev) => {
+      ev.stopPropagation();
+      const x = n[t.dataset.x];
+      hapus = [...hapus, idNotif(x)].slice(-30);
+      try { localStorage.setItem("notifHapus", JSON.stringify(hapus.filter((h) => !h.startsWith("Update")))); } catch (err) {}
+      tampil();
+    }; });
     dilihat = n.map((x) => x[0]).join();
     lonceng();
   }
