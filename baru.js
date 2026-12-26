@@ -137,6 +137,7 @@ function minggu(k) {
     if (cell) cell.click();
     jadwal();
   }
+  window.keTanggal = ke;
   const geser = (arah) => {
     const d = new Date(appState.selectedDate + "T00:00:00");
     if (sebulan) { const t = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + arah); d.setDate(Math.min(t, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); }
@@ -200,4 +201,75 @@ function minggu(k) {
   new MutationObserver(jadwal).observe(grid, { childList: true, subtree: true });
   new MutationObserver(jadwal).observe($("jamKerjaSummaryBadge"), { childList: true, characterData: true, subtree: true });
   gambar();
+})();
+
+// Lonceng notifikasi
+(() => {
+  const view = $("view-calendar"), judul = view.querySelector(".judul");
+  const panel = document.createElement("div");
+  panel.id = "notif";
+  panel.hidden = true;
+  panel.addEventListener("touchstart", (e) => e.stopPropagation());
+  document.body.append(panel);
+  let dilihat = "";
+  const kunci = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  function daftar() {
+    const hasil = [], now = new Date();
+    const banner = $("pwaBannerBaru");
+    if (banner) hasil.push(["Update tersedia", "Versi baru app udah siap.", "Update sekarang", () => banner.querySelector("button").click()]);
+    const adaData = Object.keys(appState.entries || {}).length > 0;
+    if (!adaData) return hasil;
+    // jadwal backup terakhir yang sudah lewat: tanggal 15 atau akhir bulan
+    const akhir = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    const jadwal = now.getDate() === akhir ? new Date(now)
+      : now.getDate() >= 15 ? new Date(now.getFullYear(), now.getMonth(), 15)
+      : new Date(now.getFullYear(), now.getMonth(), 0);
+    const info = (typeof ambilInfo === "function" && ambilInfo()) || {};
+    if (!info.backupTanggal || info.backupTanggal < kunci(jadwal)) {
+      hasil.push(["Waktunya backup", `Jadwal ${jadwal.getDate()} ${MONTHS[jadwal.getMonth()]}.`, "Backup", async () => { await unduhBackup(); tampil(); }]);
+    }
+    // hari kerja terakhir sebelum hari ini
+    for (let i = 1; i <= 7; i++) {
+      const d = new Date(now);
+      d.setDate(now.getDate() - i);
+      const k = kunci(d), e = appState.entries[k];
+      if (isCalendarOffDate(k)) continue;
+      const cuti = e && (e.presetId === "cuti_sakit" || e.presetId === "permisi_mangkir");
+      const job = ((appState.jobEntries || {})[k] || []).length;
+      if (!cuti && (!e || !job)) {
+        const apa = !e && !job ? "Jam kerja & job" : !e ? "Jam kerja" : "Job";
+        hasil.push([`${apa} belum diisi`, formatReadableDateStr(k, true, true), "Isi sekarang", () => {
+          window.keTanggal(d);
+          if (e) document.querySelector('.nav-btn[data-target="view-job"]').click();
+        }]);
+      }
+      break;
+    }
+    return hasil;
+  }
+  function lonceng() {
+    const b = judul.querySelector(".ikon button");
+    if (!b) return;
+    const n = daftar(), tanda = n.map((x) => x[0]).join();
+    let titik = b.querySelector(".titik");
+    if (!titik) { titik = document.createElement("span"); titik.className = "titik"; b.append(titik); }
+    titik.textContent = n.length;
+    titik.hidden = !n.length;
+    b.classList.toggle("goyang", Boolean(n.length) && tanda !== dilihat);
+    b.setAttribute("aria-label", `Notifikasi, ${n.length}`);
+  }
+  function tampil() {
+    const n = daftar();
+    panel.innerHTML = `<b>Notifikasi</b>` + (n.length ? n.map((x, i) => `<div class="pesan"><b>${x[0]}</b><small>${x[1]}</small><button type="button" data-i="${i}">${x[2]}</button></div>`).join("") : "<p>Semua beres.</p>");
+    panel.querySelectorAll("button").forEach((t) => { t.onclick = () => { panel.hidden = true; n[t.dataset.i][3](); }; });
+    dilihat = n.map((x) => x[0]).join();
+    lonceng();
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#view-calendar .ikon button:first-child")) { panel.hidden = !panel.hidden; if (!panel.hidden) tampil(); }
+    else if (!e.target.closest("#notif")) panel.hidden = true;
+  }, true);
+  new MutationObserver(lonceng).observe(judul, { childList: true });
+  new MutationObserver(lonceng).observe(document.body, { childList: true });
+  setTimeout(lonceng, 800);
 })();
