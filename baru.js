@@ -143,6 +143,7 @@ function minggu(k) {
     else d.setDate(d.getDate() + 7 * arah);
     ke(d);
   };
+  const merah = (k) => isCalendarOffDate(k) && !(isSaturdayNightOff(k) && !HOLIDAYS_ID[k] && !(appState.dateMeta[k] && appState.dateMeta[k].color === "red"));
   function gambar() {
     const now = new Date(), sel = new Date((appState.selectedDate || kunci(now)) + "T00:00:00");
     judul.innerHTML = `<div><small>${HARI[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}</small><h1>Absensi</h1></div><span class="ikon"><button type="button" aria-label="Notifikasi (segera)">${svg("M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4")}</button><button type="button" aria-label="Ganti tema (segera)">${svg("M20 14A8 8 0 1110 4a7 7 0 0010 10z")}</button></span>`;
@@ -176,7 +177,7 @@ function minggu(k) {
       b.type = "button";
       b.className = k === kunci(sel) ? "on" : isNightWeekForDateKey(k) ? "malam" : "pagi";
       if (k === getTodayDateKey()) b.classList.add("kini");
-      b.innerHTML = `${sebulan ? "" : `<small>${HARI[d.getDay()].slice(0, 3)}</small>`}<b${isCalendarOffDate(k) ? ' class="minus"' : ""}>${d.getDate()}</b><em class="${c}">${t}</em>`;
+      b.innerHTML = `${sebulan ? "" : `<small>${HARI[d.getDay()].slice(0, 3)}</small>`}<b${merah(k) ? ' class="minus"' : ""}>${d.getDate()}</b><em class="st-${nilai(k)[2]}">${t}</em>`;
       b.onclick = () => ke(d);
       strip.append(b);
     }

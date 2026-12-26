@@ -124,3 +124,20 @@ body:has(#view-calendar.active) header { display:none; }
 .strip button.on em { background:#0a0f1c17; }
 .strip button.on .info { color:#1d63a8; } .strip button.on .minus { color:#d4314a; }
 .strip button.kini { box-shadow:0 0 0 2px var(--accent); }
+/* angka tanggal 3/4 atas, status 1/4 bawah selebar kotak */
+.strip button, .strip.bulan button { padding:0; gap:0; overflow:hidden; justify-content:flex-start; align-items:stretch; }
+.strip button small { padding-top:6px; }
+.strip b, .strip.bulan b { flex:3; display:grid; place-items:center; font-size:23px; }
+.strip.bulan b { font-size:21px; padding-top:3px; }
+.strip.bulan button { aspect-ratio:1 / 1.08; }
+.strip em, .strip.bulan em, .strip button.on em { flex:none; height:26%; min-height:15px; display:grid; place-items:center; width:100%; padding:0; border-radius:0; font-size:11px; background:#94a3b826; color:#9aa8c0; }
+.strip button em { height:19px; }
+.strip.bulan button em { height:26%; }
+.strip button em.st-OT { background:#4ade8038; color:#4ade80; }
+.strip button em.st-OFF { background:#fb718538; color:#ff94a4; }
+.strip button em:is(.st-OW,.st-S,.st-CT,.st-CB) { background:#7dd3fc38; color:#7dd3fc; }
+.strip button em.st-PA { background:#fbbf2438; color:#fbbf24; }
+.strip button em:is(.st-PM,.st-MK) { background:#fb923c38; color:#fb923c; }
+.strip button.on em.st-OT { color:#15803d; } .strip button.on em.st-OFF { color:#be123c; }
+.strip button.on em:is(.st-OW,.st-S,.st-CT,.st-CB) { color:#0369a1; }
+.strip button.on em:is(.st-PA,.st-PM,.st-MK) { color:#b45309; }
