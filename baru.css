@@ -207,3 +207,7 @@ body:has(#view-kpi.active) header { display:none; }
 .halaman { display:flex; justify-content:center; align-items:center; gap:14px; margin-top:10px; }
 .halaman button { width:64px; height:38px; border:0; border-radius:99px; background:var(--accent); color:#06101f; display:grid; place-items:center; }
 .halaman button:disabled { opacity:.3; }
+/* detail job: lebar Sect tetap, Ket lurus di bawah ID */
+.rinci{display:grid;grid-template-columns:max-content minmax(0,1fr) auto auto;gap:4px 8px;align-items:start}.rinci span{min-width:0;overflow-wrap:anywhere}.rinci .kt{grid-column:2 / -1}.rinci .sc::after{content:"Sect Cylindrical Grinding";display:block;height:0;overflow:hidden;visibility:hidden}
+.rinci span{display:flex;gap:4px}.rinci .sc{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:4px}.rinci .sc::after{grid-column:1 / -1}
+.rinci i{flex:none}.rinci .sc{display:block;white-space:nowrap}.rinci .sc i{margin-right:4px}
