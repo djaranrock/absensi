@@ -297,3 +297,15 @@ body:has(#view-slip.active) header { display:none; }
 .kartuPin input::placeholder { font-size:13px; letter-spacing:0; }
 .kartuPin { margin-bottom:12px; padding:14px; } .kartuPin p { user-select:none; -webkit-user-select:none; touch-action:none; padding:6px 0; }
 .kartuPin .hapusPin { background:none; color:#fb7185; padding-left:0; } .kartuPin [hidden] { display:none; }
+/* slip lebih terang, garis jelas */
+.slip-grid-2col .slip-subbox { background:#1b2540; border:1px solid #4a5d8a; }
+.slip-grid-2col .slip-subbox > * { border-color:#5a6fa0; }
+.slip-grid-2col .slip-subbox div:has(> span + span) { border-bottom:1px solid #2f3d63; padding-top:3px; padding-bottom:3px; }
+.slip-grid-2col .slip-subbox [class*="zero"], .slip-grid-2col .slip-subbox [class*="zero"] * { color:#a9b6d0 !important; opacity:1; }
+/* kartu Set PIN */
+.kartuPin > summary { display:flex; justify-content:space-between; align-items:center; min-height:32px; cursor:pointer; list-style:none; }
+.kartuPin > summary::after { content:"▾"; } .kartuPin[open] > summary::after { content:"▴"; }
+.kartuPin .baris { display:flex; gap:8px; align-items:center; margin-top:10px; }
+.kartuPin .baris input { flex:1; width:auto; min-width:0; }
+.kartuPin .intip { width:44px; height:44px; margin:0; padding:0; border-radius:14px; display:grid; place-items:center; color:#7dd3fc; }
+.kartuPin p { padding:0; margin:6px 0 0; color:#fb7185; }

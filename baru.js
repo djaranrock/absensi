@@ -515,7 +515,7 @@ function minggu(k) {
     if (!pin()) {
       const n = kotak(`<p>Set PIN dulu?</p><button type="button" class="utama">Set PIN</button><button type="button">Nanti aja</button>`);
       const [ya, nanti] = n.querySelectorAll("button");
-      ya.onclick = () => { n.remove(); balik = true; document.querySelector('.nav-btn[data-target="view-info"]').click(); setTimeout(() => { isian.focus(); kartuPin.scrollIntoView({ block: "center" }); }, 100); };
+      ya.onclick = () => { n.remove(); balik = true; document.querySelector('.nav-btn[data-target="view-info"]').click(); setTimeout(() => { kartuPin.open = true; isian.focus(); kartuPin.scrollIntoView({ block: "center" }); }, 100); };
       nanti.onclick = () => { n.remove(); aksi(); };
       return;
     }
@@ -536,25 +536,26 @@ function minggu(k) {
 
   // Kartu PIN di tab Info
   let balik = false;
-  const kartuPin = el("card kartuPin", `<b>PIN tab Upah</b><p class="redup"></p><div><input type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 angka" aria-label="PIN baru"><button type="button" class="utama">Simpan</button></div><button type="button" class="hapusPin">Matiin PIN</button>`);
+  const kartuPin = document.createElement("details");
+  kartuPin.className = "card kartuPin";
+  kartuPin.innerHTML = `<summary><b>Set PIN</b></summary><div class="baris"><input type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="PIN"><button type="button" class="intip" aria-label="Lihat PIN">${ikon(mataPath)}</button><button type="button" class="utama">Simpan</button></div><p role="status"></p><button type="button" class="hapusPin">Matiin PIN</button>`;
   info.prepend(kartuPin);
   const isian = kartuPin.querySelector("input"), status = kartuPin.querySelector("p"), mati = kartuPin.querySelector(".hapusPin");
-  const tulisPin = () => { status.textContent = pin() ? "••••  (tekan tahan 3 detik buat liat)" : "Belum ada PIN"; mati.hidden = !pin(); };
-  let timer = 0;
-  status.addEventListener("pointerdown", () => { if (pin()) timer = setTimeout(() => { status.textContent = `PIN: ${pin()}`; }, 3000); });
-  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => status.addEventListener(ev, () => { clearTimeout(timer); tulisPin(); }));
-  status.addEventListener("contextmenu", (e) => e.preventDefault());
+  const tulisPin = () => { isian.value = pin(); isian.type = "password"; status.textContent = ""; mati.hidden = !pin(); };
+  kartuPin.querySelector(".intip").onclick = () => { isian.type = isian.type === "password" ? "text" : "password"; };
+  isian.onfocus = () => isian.select();
   kartuPin.querySelector(".utama").onclick = () => {
     if (!/^\d{4}$/.test(isian.value)) { status.textContent = "PIN harus 4 angka"; return; }
     try { localStorage.setItem("pinUpah", isian.value); } catch (err) { status.textContent = "PIN gagal disimpan"; return; }
-    isian.value = ""; tulisPin(); window.pesanSimpan();
+    tulisPin(); window.pesanSimpan();
     if (balik) { balik = false; document.querySelector('.nav-btn[data-target="view-slip"]').click(); }
   };
   mati.onclick = () => { try { localStorage.removeItem("pinUpah"); } catch (err) {} tulisPin(); };
+  kartuPin.ontoggle = () => { if (!kartuPin.open) tulisPin(); };
   tulisPin();
 
   document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
-    kunci();
+    kunci(); tulisPin();
     if (b.dataset.target === "view-slip") setTimeout(() => { bulan(); window.pasangLonceng(); }, 0);
     if (b.dataset.target !== "view-info") balik = false;
   }));
