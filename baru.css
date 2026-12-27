@@ -310,3 +310,5 @@ body:has(#view-slip.active) header { display:none; }
 .kartuPin .intip { width:44px; height:44px; margin:0; padding:0; border-radius:14px; display:grid; place-items:center; color:#7dd3fc; }
 .kartuPin p { padding:0; margin:6px 0 0; color:#fb7185; }
 .kartuPin .intip { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+#view-calendar .st-BC, .strip button em.st-BC { background:#7dd3fc38; color:#7dd3fc; }
+.strip button.on em.st-BC { color:#0369a1; }

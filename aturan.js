@@ -293,7 +293,7 @@
       const regShiftHrs = getShiftRegularHours(shift, dateKey) || 7;
       const commonTail = [
         { id: "pulang_awal", label: "Pulang awal (PA)", pureHours: null, wageHours: null },
-        { id: "cuti_sakit", label: "CT/CB/Sakit", pureHours: 0, wageHours: 0 },
+        { id: "cuti_sakit", label: "CT/BC/CB/Sakit", pureHours: 0, wageHours: 0 },
         { id: "permisi_mangkir", label: "Permisi (PM) / Mangkir (MK)", pureHours: -regShiftHrs, wageHours: -regShiftHrs }
       ];
 

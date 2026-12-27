@@ -11,7 +11,7 @@ function statCell(k) {
     const h = evaluateEntry(e, k).pureHours;
     if (e.presetId === "cuti_sakit") {
       const t = normalizeLeaveSubType(e.leaveType);
-      [s, c] = t === "S" ? ["S", "badge-sakit"] : t === "CB" ? ["CB", "badge-cb"] : ["CT", "badge-ct"];
+      [s, c] = t === "BC" ? ["BC", "badge-ct"] : t === "S" ? ["S", "badge-sakit"] : t === "CB" ? ["CB", "badge-cb"] : ["CT", "badge-ct"];
     } else if (e.presetId === "permisi_mangkir") [s, c] = [e.permitType === "MANGKIR" ? "MK" : "PM", "badge-pmmk"];
     else if (e.presetId === "pulang_awal" || h < 0) [s, c] = ["PA", "badge-pa"];
     else [s, c] = h > 0 ? ["OT", "badge-ot-pos"] : ["OW", "badge-cbs"];

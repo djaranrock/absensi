@@ -155,7 +155,10 @@
             topRight = "0";
             topCls = isNightWeek ? "badge-s" : "badge-ns";
             const lType = normalizeLeaveSubType(entry.leaveType);
-            if (lType === "S") {
+            if (lType === "BC") {
+              statusLabel = "BC";
+              statusCls = "badge-ct";
+            } else if (lType === "S") {
               statusLabel = "S";
               statusCls = "badge-sakit";
             } else if (lType === "CB") {
@@ -453,6 +456,7 @@
       const cd = ensureCutiData();
       const normLt = normalizeLeaveSubType(leaveType);
       appState.entries[key].leaveType = normLt;
+      if (presetId === "cuti_sakit" && normLt === "BC") appState.entries[key].bcYear = Number(document.getElementById("bcYearSelect").value);
       if (presetId === "cuti_sakit" && normLt === "CT") {
         cd.markedDates[key] = true;
       } else if (cd.markedDates[key]) {

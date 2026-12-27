@@ -54,6 +54,7 @@
         const lt = normalizeLeaveSubType((existingEntry && existingEntry.leaveType) || (document.getElementById("leaveSubTypeSelect") && document.getElementById("leaveSubTypeSelect").value) || "CT");
         if (lt === "S") return "Sakit (S)";
         if (lt === "CB") return "Cuti Besar (CB)";
+        if (lt === "BC") return "Bon Cuti (BC)";
         return "Cuti Tahunan (CT)";
       }
       if (pid === "permisi_mangkir") {
@@ -380,7 +381,7 @@
         const cd = ensureCutiData();
         const val = cutiTurunEl.value || "";
         cd.turunDate = val;
-        cd.masaBerlakuDate = val ? addMonthsToDateStr(val, 11) : "";
+        cd.masaBerlakuDate = val ? akhirBerlaku(val, 11) : "";
         if (val && (cd.hakCuti === undefined || cd.hakCuti === null || cd.hakCuti === "")) {
           cd.hakCuti = 12;
         }

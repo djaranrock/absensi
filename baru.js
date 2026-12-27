@@ -263,7 +263,7 @@ function minggu(k) {
   lama.style.display = "none";
   const isi = akar.querySelector(".isi");
   let buka = null, hal = 0;
-  const PANJANG = { CT: "Cuti Tahunan", CB: "Cuti Besar", BC: "Bon Cuti Tahunan", S: "Sakit", PM: "Permisi", MK: "Mangkir" };
+  const PANJANG = { CT: "Cuti Tahunan", CB: "Cuti Besar", BC: "Bon Cuti", S: "Sakit", PM: "Permisi", MK: "Mangkir" };
   const angka = (v) => String(Math.round((Number(v) || 0) * 100) / 100).replace(".", ",");
   const persen = (a, b) => (b ? (a / b) * 100 : 0);
   const warna = (p) => (p >= 80 ? "hijau" : p > 0 ? "kuning" : "merah");
@@ -386,7 +386,7 @@ function minggu(k) {
     const maks = Number(calcAttendanceKpiForDate(k).aktual) || 0, bebas = getJobSectionsSummaryForDate(k).isUnlocked;
     // hari cuti/izin/libur tanpa jam kerja: daftar job dikunci
     const st = statCell(k).replace(/<[^>]+>/g, ""), e = appState.entries[k];
-    const nama = { CT: "Cuti Tahunan", CB: "Cuti Besar", S: "Sakit", PM: "Permisi", MK: "Mangkir", OFF: "OFF" };
+    const nama = { BC: "Bon Cuti", CT: "Cuti Tahunan", CB: "Cuti Besar", S: "Sakit", PM: "Permisi", MK: "Mangkir", OFF: "OFF" };
     const kunciHari = maks <= 0 && Boolean(nama[st]);
     view.classList.toggle("terkunci", kunciHari);
     blok.innerHTML = kunciHari ? `<b>${e && e.leaveType === "BC" ? "Bon Cuti Tahunan" : nama[st]}</b><span>${aman(HOLIDAYS_ID[k] || "")}</span><small>Job dikunci${rows.length ? ` · ${rows.length} job tersimpan` : ""}</small>` : "";
@@ -565,4 +565,49 @@ function minggu(k) {
   }));
   document.addEventListener("visibilitychange", () => { if (document.hidden) kunci(); });
   bulan();
+})();
+
+// Bon Cuti: pilih jatah tahun + peringatan Cuti Tahunan habis
+(() => {
+  const jenis = $("leaveSubTypeSelect"), status = $("outPresetSelect"), bungkus = $("bcYearWrapper"), pilih = $("bcYearSelect"), panel = $("jamKerjaPanel");
+  const turun = () => ensureCutiData().turunDate || "";
+  const tahunSiklus = (k) => getCutiCycleYearForDateKey(k, turun());
+  const sisa = (tahun) => {
+    const t = turun();
+    const acuan = t ? buildAnchorDateForYear(tahun, Number(t.split("-")[1]) - 1, Number(t.split("-")[2])) : `${tahun}-06-01`;
+    return computeCutiCycleTimeline(acuan).cycleRemaining;
+  };
+  let tanggal = "";
+  function isi() {
+    const tampil = status.value === "cuti_sakit" && jenis.value === "BC";
+    bungkus.style.display = tampil ? "flex" : "none";
+    if (!tampil) { tanggal = ""; return; }
+    const k = appState.selectedDate, awal = tahunSiklus(k), e = appState.entries[k];
+    const tersimpan = e && e.leaveType === "BC" ? Number(e.bcYear) : 0;
+    const dipilih = tanggal === k && pilih.value ? Number(pilih.value) : tersimpan || awal + 1;
+    tanggal = k;
+    const daftar = [awal, awal + 1, awal + 2];
+    if (!daftar.includes(dipilih)) daftar.unshift(dipilih);
+    pilih.innerHTML = daftar.map((y) => `<option value="${y}" ${y === dipilih ? "selected" : ""}>${y} · sisa ${sisa(y)}</option>`).join("");
+  }
+  [jenis, status].forEach((s) => s.addEventListener("change", isi));
+  new MutationObserver(() => { if (panel.classList.contains("open")) isi(); }).observe(panel, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(isi).observe($("jamKerjaSummaryBadge"), { childList: true, characterData: true, subtree: true });
+  document.addEventListener("click", (ev) => {
+    const simpan = ev.target.closest("#saveDayBtn");
+    if (!simpan || status.value !== "cuti_sakit" || jenis.value !== "CT") return;
+    const k = appState.selectedDate, e = appState.entries[k];
+    const sudah = e && e.presetId === "cuti_sakit" && e.leaveType === "CT";
+    if (sudah || computeCutiCycleTimeline(k).cycleRemaining > 0) return;
+    ev.stopPropagation();
+    if (panel.querySelector(".yakin")) return;
+    const y = document.createElement("div");
+    y.className = "yakin sheet-aman";
+    y.innerHTML = `<p>Cuti Tahunan ${tahunSiklus(k)} Habis<br><small>Silahkan cek</small></p><button type="button">Ganti ke BC</button><button type="button">Batal</button>`;
+    const [ganti, batal] = y.querySelectorAll("button");
+    ganti.onclick = (x) => { x.stopPropagation(); y.remove(); jenis.value = "BC"; jenis.dispatchEvent(new Event("change", { bubbles: true })); };
+    batal.onclick = (x) => { x.stopPropagation(); y.remove(); };
+    panel.append(y);
+  }, true);
+  isi();
 })();

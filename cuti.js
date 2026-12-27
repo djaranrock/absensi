@@ -37,8 +37,22 @@
 
     function normalizeLeaveSubType(rawVal) {
       if (rawVal === "S" || rawVal === "SAKIT") return "S";
-      if (rawVal === "CB" || rawVal === "BC") return "CB";
+      if (rawVal === "BC") return "BC";
+      if (rawVal === "CB") return "CB";
       return "CT";
+    }
+
+    function akhirBerlaku(mulai, bulan) {
+      const x = addMonthsToDateStr(mulai, bulan);
+      if (!x) return "";
+      const [y, m, d] = x.split("-").map(Number);
+      const t = new Date(Date.UTC(y, m - 1, d - 1));
+      return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
+    }
+
+    // Bon Cuti yang memotong jatah tahun tertentu
+    function jumlahBon(tahun) {
+      return Object.values(appState.entries || {}).filter(e => e && e.presetId === "cuti_sakit" && e.leaveType === "BC" && Number(e.bcYear) === Number(tahun)).length;
     }
 
     function addYearsToDateStr(dateStr, yearsToAdd) {
@@ -243,11 +257,11 @@
         sortedCutiDates.forEach(k => {
           runningUsed += 1;
           const e = appState.entries && appState.entries[k];
-          const explicitBc = e && e.presetId === "cuti_sakit" && e.leaveType === "BC";
-          dateStatusMap[k] = (explicitBc || runningUsed > curYrHak) ? "BC" : "C";
+          dateStatusMap[k] = "C";
         });
+        runningUsed += jumlahBon(refYear);
         const sisa = curYrHak - runningUsed;
-        const nextYrHak = getEffectiveHakCutiForCycleYear(refYear + 1);
+        const nextYrHak = getEffectiveHakCutiForCycleYear(refYear + 1) - jumlahBon(refYear + 1);
         return {
           hasCycle: false,
           cycleIndex: refYear,
@@ -283,25 +297,23 @@
         ...sortedCutiDates.map(k => getLeaveCycleYearForDate(k))
       );
 
-      let carryOverBon = 0;
       const yearStats = {};
 
       for (let cy = minCycleYear; cy <= maxCycleYear; cy++) {
         const cStart = buildAnchorDateForYear(cy, anchorMonthIdx, anchorDay);
-        const cEnd = addMonthsToDateStr(cStart, cycleLenMonths);
+        const cEnd = akhirBerlaku(cStart, cycleLenMonths);
         const baseHakForYear = getEffectiveHakCutiForCycleYear(cy);
-        const effectiveQuota = baseHakForYear - carryOverBon;
+        const effectiveQuota = baseHakForYear;
         let usedInCycle = 0;
 
         sortedCutiDates.forEach(k => {
           if (getLeaveCycleYearForDate(k) === cy) {
             usedInCycle += 1;
-            const e = appState.entries && appState.entries[k];
-            const explicitBc = e && e.presetId === "cuti_sakit" && e.leaveType === "BC";
-            dateStatusMap[k] = (explicitBc || usedInCycle > effectiveQuota) ? "BC" : "C";
+            dateStatusMap[k] = "C";
           }
         });
 
+        usedInCycle += jumlahBon(cy);
         const remInCycle = effectiveQuota - usedInCycle;
         yearStats[cy] = {
           cycleYear: cy,
@@ -311,14 +323,12 @@
           cycleUsed: usedInCycle,
           cycleRemaining: remInCycle
         };
-
-        carryOverBon = remInCycle < 0 ? Math.abs(remInCycle) : 0;
       }
 
       const activeStat = yearStats[activeCycleYear] || {
         cycleYear: activeCycleYear,
         cycleStart: buildAnchorDateForYear(activeCycleYear, anchorMonthIdx, anchorDay),
-        cycleEnd: addMonthsToDateStr(buildAnchorDateForYear(activeCycleYear, anchorMonthIdx, anchorDay), cycleLenMonths),
+        cycleEnd: akhirBerlaku(buildAnchorDateForYear(activeCycleYear, anchorMonthIdx, anchorDay), cycleLenMonths),
         cycleQuota: getEffectiveHakCutiForCycleYear(activeCycleYear),
         cycleUsed: 0,
         cycleRemaining: getEffectiveHakCutiForCycleYear(activeCycleYear)
@@ -328,7 +338,7 @@
       const nextStat = yearStats[nextCycleYear] || {
         cycleYear: nextCycleYear,
         cycleQuota: getEffectiveHakCutiForCycleYear(nextCycleYear),
-        cycleRemaining: getEffectiveHakCutiForCycleYear(nextCycleYear)
+        cycleRemaining: getEffectiveHakCutiForCycleYear(nextCycleYear) - jumlahBon(nextCycleYear)
       };
 
       return {
@@ -338,7 +348,7 @@
         leftVisualYear: String(activeCycleYear),
         leftVisualVal: activeStat.cycleRemaining,
         rightVisualYear: String(nextCycleYear),
-        rightVisualVal: nextStat.cycleQuota,
+        rightVisualVal: nextStat.cycleRemaining,
         dateStatusMap
       };
     }
@@ -405,7 +415,7 @@
 
       if (turunVal) {
         const activeStart = tl.hasCycle ? tl.cycleStart : turunVal;
-        const exp11 = tl.hasCycle ? tl.cycleEnd : addMonthsToDateStr(turunVal, 11);
+        const exp11 = tl.hasCycle ? tl.cycleEnd : akhirBerlaku(turunVal, 11);
         if (turunDisplay) {
           turunDisplay.textContent = formatReadableDateStr(activeStart, false, false);
           turunDisplay.classList.remove("is-placeholder");
