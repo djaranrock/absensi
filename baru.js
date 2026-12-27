@@ -586,7 +586,7 @@ function minggu(k) {
     const tersimpan = e && e.leaveType === "BC" ? Number(e.bcYear) : 0;
     const dipilih = tanggal === k && pilih.value ? Number(pilih.value) : tersimpan || awal + 1;
     tanggal = k;
-    const daftar = [awal, awal + 1, awal + 2];
+    const daftar = [awal + 1, awal + 2, awal + 3];
     if (!daftar.includes(dipilih)) daftar.unshift(dipilih);
     pilih.innerHTML = daftar.map((y) => `<option value="${y}" ${y === dipilih ? "selected" : ""}>${y} · sisa ${sisa(y)}</option>`).join("");
   }
