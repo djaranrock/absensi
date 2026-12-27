@@ -397,7 +397,10 @@ function minggu(k) {
   pilih.onclick = () => { try { pilih.showPicker(); } catch (err) {} };
   const blok = el("blok");
   view.prepend(judul, geser, total, blok);
-  list.closest(".card").after($("job434BtnInput"));
+  const tambah = $("job434BtnInput");
+  tambah.innerHTML = ikon("M12 5v14M5 12h14");
+  tambah.setAttribute("aria-label", "Tambah job");
+  help.before(tambah);
   lama.style.display = "none";
   function isi() {
     const k = appState.jobSelectedDate || getTodayDateKey(), d = hari(), now = new Date();
@@ -417,7 +420,7 @@ function minggu(k) {
     const x = new Date(d); x.setDate(d.getDate() - 1); lalu.textContent = x.getDate(); x.setDate(x.getDate() + 2); depan.textContent = x.getDate();
     geser.querySelector("b").textContent = `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ▾`;
     const urut = Object.entries(bagian).sort((m, n) => n[1] - m[1]);
-    total.innerHTML = `<div class="atasT"><span class="redup">Total jam</span><span class="redup">${$("jobQuotaBadge").textContent} job</span></div><strong class="${bebas ? "" : "t-" + w}">${angka(act)} <small>/ ${bebas ? '<span class="takhingga">∞</span>' : angka(maks) + " jam"}</small></strong>${bebas ? "" : `<span class="bar"><i class="${w}" style="width:${Math.min(100, p)}%"></i></span>`}` +
+    total.innerHTML = `<div class="atasT"><span class="redup">Total jam</span><span class="redup">${$("jobQuotaBadge").textContent} job</span></div><strong class="${bebas ? "" : "t-" + w}">${angka(act)} <small>/ ${bebas ? '<span class="takhingga">∞</span>' : angka(maks) + " jam"}</small></strong><span class="bar"><i class="${bebas ? "biru" : w}" style="width:${bebas ? (act ? 100 : 0) : Math.min(100, p)}%"></i></span>` +
       urut.map(([n, v]) => `<div class="sek"><span>${aman(n)}</span><span class="bar"><i style="width:${(v / urut[0][1]) * 100}%"></i></span><span>${angka(v)} jam</span></div>`).join("");
   }
   window.pesanSimpan = () => {
