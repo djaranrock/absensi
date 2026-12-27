@@ -611,3 +611,68 @@ function minggu(k) {
   }, true);
   isi();
 })();
+
+// Halaman Cuti penuh
+(() => {
+  const tahunan = $("cutiTahunanPanel"), besar = $("cutiBesarPanel"), sheet = tahunan.parentElement, tombol = $("toggleCalCutiBtn");
+  const el = (c, h) => { const n = document.createElement("div"); n.className = c; n.innerHTML = h || ""; return n; };
+  sheet.classList.add("cutiPenuh", "tabT");
+  const atas = el("cutiAtas"), atur = document.createElement("details");
+  atur.className = "lipat aturCuti";
+  atur.innerHTML = "<summary><b>Pengaturan</b></summary>";
+  atur.append(tahunan, besar);
+  // konfirmasi Reset ikut dibawa ke halaman ini
+  sheet.append(atas, atur, $("cutiCardConfirmOverlay"));
+  const tutup = sheet.querySelector(".sheet-head button:last-child");
+  tutup.textContent = "‹";
+  tutup.setAttribute("aria-label", "Kembali");
+  sheet.querySelector(".sheet-head").prepend(tutup);
+  let tab = "T", pilih = 0;
+  const t = () => ensureCutiData().turunDate || "";
+  const acuan = (y) => (t() ? buildAnchorDateForYear(y, Number(t().split("-")[1]) - 1, Number(t().split("-")[2])) : `${y}-06-01`);
+  const tgl = (k) => formatReadableDateStr(k, true, true);
+  const cutiEntri = () => Object.entries(appState.entries || {}).filter(([, e]) => e && e.presetId === "cuti_sakit").sort((a, b) => (a[0] < b[0] ? 1 : -1));
+  const baris = (daftar) => daftar.map(([k, e]) => `<div class="pakai"><span>${tgl(k)} · ${e.leaveType}</span><button type="button" data-ke="${k}">Liat ›</button></div>`).join("") || '<p class="redup">Belum ada pemakaian.</p>';
+  const kartu = (sisa, dari, judul, label, ket) => `<div class="heroCuti"><div class="hr"><div><b>${sisa}</b> / ${dari} hari tersisa</div><span>${label}</span></div><small>${judul}${ket}</small><span class="bar"><i style="width:${Math.max(0, Math.min(100, (sisa / dari) * 100))}%"></i></span></div>`;
+  function gambar() {
+    const hari = getTodayDateKey(), aktif = getCutiCycleYearForDateKey(hari, t());
+    if (!pilih) pilih = aktif;
+    let isi = `<div class="mode"><button type="button" data-tab="T" class="${tab === "T" ? "on" : ""}">Tahunan</button><button type="button" data-tab="B" class="${tab === "B" ? "on" : ""}">Besar</button></div>`;
+    if (tab === "T") {
+      const info = (y) => computeCutiCycleTimeline(acuan(y));
+      const sisa = info(pilih).cycleRemaining, akhir = t() ? info(pilih).cycleEnd : "";
+      const dari = Math.max(12, getEffectiveHakCutiForCycleYear(pilih));
+      isi += kartu(sisa, dari, `CT ${pilih}`, pilih === aktif ? "Aktif" : pilih < aktif ? "Lewat" : "Belum turun", akhir ? ` · s.d. ${tgl(akhir)}` : "");
+      isi += `<div class="tahun">${[-2, -1, 0, 1, 2, 3].map((g) => { const y = aktif + g, s = info(y).cycleRemaining; return `<button type="button" data-th="${y}" class="${y === pilih ? "on" : ""}">${y} <b>${s > 0 ? "+" : ""}${s}</b></button>`; }).join("")}</div>`;
+      const pakai = cutiEntri().filter(([k, e]) => (e.leaveType === "BC" ? Number(e.bcYear) === pilih : e.leaveType === "CT" && getCutiCycleYearForDateKey(k, t()) === pilih));
+      isi += `<div class="riwayat"><b>Riwayat ${pilih}</b>${baris(pakai)}</div>`;
+    } else {
+      const cb = computeCutiBesarStatus(hari);
+      const label = { not_set: "Belum diisi", before_start: "Belum masuk", expired: "Lewat", exhausted: "Habis", active: "Aktif" }[cb.statusReason];
+      isi += kartu(cb.turun ? cb.sisa : 0, cb.hak, "Cuti Besar", label, cb.berlaku ? ` · s.d. ${tgl(cb.berlaku)}` : "");
+      isi += `<div class="riwayat"><b>Riwayat</b>${baris(cutiEntri().filter(([, e]) => e.leaveType === "CB"))}</div>`;
+    }
+    atas.innerHTML = isi;
+    const posisi = atas.querySelector(".tahun button.on");
+    if (posisi) posisi.parentElement.scrollLeft = posisi.offsetLeft - 100;
+    sheet.classList.toggle("tabT", tab === "T");
+    sheet.classList.toggle("tabB", tab === "B");
+  }
+  atas.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    ev.stopPropagation();
+    if (b.dataset.tab) { tab = b.dataset.tab; gambar(); }
+    else if (b.dataset.th) { pilih = Number(b.dataset.th); gambar(); }
+    else if (b.dataset.ke) { const d = new Date(b.dataset.ke + "T00:00:00"); tombol.click(); setTimeout(() => window.keTanggal(d), 150); }
+  });
+  atur.addEventListener("click", () => setTimeout(gambar, 100));
+  atur.addEventListener("change", () => setTimeout(gambar, 100));
+  $("confirmResetCutiYesBtn").addEventListener("click", () => setTimeout(gambar, 100));
+  let terbuka = false;
+  new MutationObserver(() => {
+    const buka = sheet.classList.contains("open");
+    if (buka && !terbuka) { pilih = 0; gambar(); }
+    terbuka = buka;
+  }).observe(sheet, { attributes: true, attributeFilter: ["class"] });
+})();
