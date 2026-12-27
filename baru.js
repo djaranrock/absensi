@@ -407,7 +407,7 @@ function minggu(k) {
     const rows = (appState.jobEntries || {})[k] || [];
     let act = 0; const bagian = {};
     rows.forEach((r) => { const v = nilai(r.act); act += v; if (v) bagian[r.section || "Lainnya"] = (bagian[r.section || "Lainnya"] || 0) + v; });
-    const maks = Number(getMaxJobActAllowedForDate(k)) || 0, bebas = getJobSectionsSummaryForDate(k).isUnlocked;
+    const maks = Number(calcAttendanceKpiForDate(k).aktual) || 0, bebas = getJobSectionsSummaryForDate(k).isUnlocked;
     // hari cuti/izin/libur tanpa jam kerja: daftar job dikunci
     const st = statCell(k).replace(/<[^>]+>/g, ""), e = appState.entries[k];
     const nama = { CT: "Cuti Tahunan", CB: "Cuti Besar", S: "Sakit", PM: "Permisi", MK: "Mangkir", OFF: "OFF" };
@@ -420,7 +420,7 @@ function minggu(k) {
     const x = new Date(d); x.setDate(d.getDate() - 1); lalu.textContent = x.getDate(); x.setDate(x.getDate() + 2); depan.textContent = x.getDate();
     geser.querySelector("b").textContent = `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ▾`;
     const urut = Object.entries(bagian).sort((m, n) => n[1] - m[1]);
-    total.innerHTML = `<div class="atasT"><span class="redup">Total jam</span><span class="redup">${$("jobQuotaBadge").textContent} job</span></div><strong class="${bebas ? "" : "t-" + w}">${angka(act)} <small>/ ${bebas ? '<span class="takhingga">∞</span>' : angka(maks) + " jam"}</small></strong><span class="bar"><i class="${bebas ? "biru" : w}" style="width:${bebas ? (act ? 100 : 0) : Math.min(100, p)}%"></i></span>` +
+    total.innerHTML = `<div class="atasT"><span class="redup">Total jam</span><span class="redup">${$("jobQuotaBadge").textContent} job</span></div><strong class="t-${w}">${angka(act)} <small>/ ${angka(maks)} jam${bebas ? ' <span class="takhingga">∞</span>' : ""}</small></strong><span class="bar"><i class="${w}" style="width:${Math.min(100, p)}%"></i></span>` +
       urut.map(([n, v]) => `<div class="sek"><span>${aman(n)}</span><span class="bar"><i style="width:${(v / urut[0][1]) * 100}%"></i></span><span>${angka(v)} jam</span></div>`).join("");
   }
   window.pesanSimpan = () => {
