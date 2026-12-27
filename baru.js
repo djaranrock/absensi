@@ -395,7 +395,8 @@ function minggu(k) {
     saveState(); renderJobView();
   }; });
   pilih.onclick = () => { try { pilih.showPicker(); } catch (err) {} };
-  view.prepend(judul, geser, total);
+  const blok = el("blok");
+  view.prepend(judul, geser, total, blok);
   list.closest(".card").after($("job434BtnInput"));
   lama.style.display = "none";
   function isi() {
@@ -403,16 +404,27 @@ function minggu(k) {
     const rows = (appState.jobEntries || {})[k] || [];
     let act = 0; const bagian = {};
     rows.forEach((r) => { const v = nilai(r.act); act += v; if (v) bagian[r.section || "Lainnya"] = (bagian[r.section || "Lainnya"] || 0) + v; });
-    const maks = nilai(($("jobMaxHoursBox").textContent.match(/[\d.,]+/) || [0])[0]);
+    const maks = Number(getMaxJobActAllowedForDate(k)) || 0, bebas = getJobSectionsSummaryForDate(k).isUnlocked;
+    // hari cuti/izin/libur tanpa jam kerja: daftar job dikunci
+    const st = statCell(k).replace(/<[^>]+>/g, ""), e = appState.entries[k];
+    const nama = { CT: "Cuti Tahunan", CB: "Cuti Besar", S: "Sakit", PM: "Permisi", MK: "Mangkir", OFF: "OFF" };
+    const kunciHari = maks <= 0 && Boolean(nama[st]);
+    view.classList.toggle("terkunci", kunciHari);
+    blok.innerHTML = kunciHari ? `<b>${e && e.leaveType === "BC" ? "Bon Cuti Tahunan" : nama[st]}</b><span>${aman(HOLIDAYS_ID[k] || "")}</span><small>Job dikunci${rows.length ? ` · ${rows.length} job tersimpan` : ""}</small>` : "";
     const p = maks ? (act / maks) * 100 : 0, w = p >= 80 ? "hijau" : p > 0 ? "kuning" : "merah";
     judul.querySelector("small").textContent = `${["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"][now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}`;
     const [lalu, depan] = geser.querySelectorAll("span.redup");
     const x = new Date(d); x.setDate(d.getDate() - 1); lalu.textContent = x.getDate(); x.setDate(x.getDate() + 2); depan.textContent = x.getDate();
     geser.querySelector("b").textContent = `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ▾`;
     const urut = Object.entries(bagian).sort((m, n) => n[1] - m[1]);
-    total.innerHTML = `<div class="atasT"><span class="redup">Total jam</span><span class="redup">${$("jobQuotaBadge").textContent} job</span></div><strong class="t-${w}">${angka(act)} <small>/ ${angka(maks)} jam</small></strong><span class="bar"><i class="${w}" style="width:${Math.min(100, p)}%"></i></span>` +
+    total.innerHTML = `<div class="atasT"><span class="redup">Total jam</span><span class="redup">${$("jobQuotaBadge").textContent} job</span></div><strong class="${bebas ? "" : "t-" + w}">${angka(act)} <small>/ ${bebas ? '<span class="takhingga">∞</span>' : angka(maks) + " jam"}</small></strong>${bebas ? "" : `<span class="bar"><i class="${w}" style="width:${Math.min(100, p)}%"></i></span>`}` +
       urut.map(([n, v]) => `<div class="sek"><span>${aman(n)}</span><span class="bar"><i style="width:${(v / urut[0][1]) * 100}%"></i></span><span>${angka(v)} jam</span></div>`).join("");
   }
+  window.pesanSimpan = () => {
+    const n = el("tersimpan", "✓ Tersimpan");
+    document.body.append(n);
+    setTimeout(() => n.remove(), 1500);
+  };
   function rapikan() {
     list.querySelectorAll(".job434-body:not(.rapi)").forEach((body) => {
       body.classList.add("rapi");
@@ -420,22 +432,37 @@ function minggu(k) {
       body.querySelectorAll("[data-field]").forEach((inp) => {
         const l = document.createElement("label"), t = inp.previousElementSibling;
         l.className = "f-" + inp.dataset.field;
-        if (t) l.append(t);
+        if (t) { if (inp.dataset.field === "partId") t.textContent = "Part ID"; l.append(t); }
         l.append(inp);
         f[inp.dataset.field] = l;
       });
       body.textContent = "";
-      ["section", "partId", "pcs", "est", "next", "ket", "act"].forEach((n) => f[n] && body.append(f[n]));
-      const kartu = body.closest("[data-job-id]"), hapus = document.createElement("button");
-      hapus.type = "button"; hapus.className = "hapusJob"; hapus.textContent = "Hapus job";
-      hapus.onclick = (ev) => {
-        ev.stopPropagation();
-        if (!hapus.dataset.yakin) { hapus.dataset.yakin = "1"; hapus.textContent = "Pencet lagi buat hapus"; return; }
-        const k = kartu.dataset.jobDate || appState.jobSelectedDate || getTodayDateKey();
-        appState.jobEntries[k] = (appState.jobEntries[k] || []).filter((r) => String(r.id) !== kartu.dataset.jobId);
-        saveState(); renderJobView();
+      ["section", "pcs", "est", "act", "partId", "next", "ket"].forEach((n) => f[n] && body.append(f[n]));
+      const kartu = body.closest(".job434-card"), chev = kartu.querySelector(".job434-chev");
+      const tombol = (cls, label, path, aksi) => {
+        const t = document.createElement("button");
+        t.type = "button"; t.className = "aksi " + cls; t.setAttribute("aria-label", label); t.innerHTML = ikon(path);
+        t.onclick = (ev) => { ev.stopPropagation(); aksi(t); };
+        chev.before(t);
       };
-      body.append(hapus);
+      tombol("ok", "Simpan", "M5 12l5 5 9-10", (t) => {
+        if (document.activeElement) document.activeElement.blur();
+        saveState(); isi(); window.pesanSimpan();
+      });
+      tombol("buang", "Hapus job", "M6 6l12 12M18 6L6 18", () => {
+        if (body.querySelector(".yakin")) return;
+        const y = document.createElement("div");
+        y.className = "yakin";
+        y.innerHTML = `<p>Hapus job ini?</p><button type="button">Ya</button><button type="button">Tidak</button>`;
+        const [ya, tidak] = y.querySelectorAll("button");
+        tidak.onclick = () => y.remove();
+        ya.onclick = () => {
+          const k = kartu.dataset.jobDate || appState.jobSelectedDate || getTodayDateKey();
+          appState.jobEntries[k] = (appState.jobEntries[k] || []).filter((r) => String(r.id) !== kartu.dataset.jobId);
+          saveState(); renderJobView();
+        };
+        body.append(y);
+      });
     });
     isi();
   }
