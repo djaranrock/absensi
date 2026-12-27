@@ -1,7 +1,7 @@
     function formatSlipNum(num) {
       const val = Math.round(Math.abs(Number(num) || 0));
       if (val === 0) return "0";
-      return val.toLocaleString("en-US");
+      return val.toLocaleString("id-ID");
     }
 
     function formatSlipHourShort(h) {

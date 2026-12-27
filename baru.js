@@ -43,30 +43,6 @@ function minggu(k) {
   // observer di atas juga melihat class "luar"; toggle yang tidak berubah tidak memicu lagi
   strip(); ringkas();
 
-  // Upah
-  const slip = $("view-slip");
-  const lipat = (judul, isi, totalEl) => {
-    const d = el("details", "lipat"), s = el("summary", "", `<b>${judul}</b>`);
-    if (totalEl) { const t = el("span", "uang"); const salin = () => { t.textContent = totalEl.textContent; }; salin(); new MutationObserver(salin).observe(totalEl, { childList: true, characterData: true, subtree: true }); s.append(t); }
-    d.append(s, isi);
-    return d;
-  };
-  const atur = $("saveCfgBtn").closest(".card");
-  const tabs = slip.querySelector(".period-tabs");
-  const ringkasan = slip.querySelector(".slip-summary-box");
-  const rincian = ringkasan.closest(".card");
-  const [masuk, potong, hadir] = [...slip.querySelectorAll(".slip-subbox")];
-  const mata = el("button", "mata", "👁 Lihat");
-  mata.type = "button";
-  mata.onclick = () => { const tutup = slip.classList.toggle("sembunyi"); mata.textContent = tutup ? "👁 Lihat" : "👁 Tutup"; };
-  ringkasan.prepend(mata);
-  slip.classList.add("sembunyi");
-  slip.prepend(tabs, ringkasan,
-    lipat("Pendapatan", masuk, $("slipGrossTotal")),
-    lipat("Potongan", potong, $("slipDeductTotal")),
-    lipat("Kehadiran", hadir));
-  rincian.querySelector(".slip-grid-2col").style.display = "none";
-  rincian.after(lipat("Atur nominal", atur));
 })();
 
 // KPI dan Job
@@ -477,4 +453,111 @@ function minggu(k) {
   });
   document.querySelector('.nav-btn[data-target="view-job"]').addEventListener("click", () => setTimeout(() => { rapikan(); window.pasangLonceng(); }, 0));
   rapikan();
+})();
+
+// Tab Upah baru + PIN
+(() => {
+  const view = $("view-slip"), info = $("view-info");
+  const el = (c, h) => { const n = document.createElement("div"); n.className = c; n.innerHTML = h || ""; return n; };
+  const pin = () => { try { return localStorage.getItem("pinUpah") || ""; } catch (err) { return ""; } };
+  const ikon = (p) => window.ikonSvg(p);
+  const mataPath = "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z";
+  const judul = el("judul", `<div><small></small><h1>Upah</h1></div><span class="ikon"><button type="button" aria-label="Notifikasi">${ikon("M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4")}</button><button type="button" class="mata2" aria-label="Lihat gaji">${ikon(mataPath)}</button><button type="button" class="atur2" aria-label="Atur nominal">${ikon("M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4")}</button></span>`);
+  const tabs = view.querySelector(".period-tabs"), ringkasan = view.querySelector(".slip-summary-box");
+  const kolom = view.querySelector(".slip-grid-2col"), rincian = kolom.closest(".card");
+  const atur = $("saveCfgBtn").closest(".card"), logKartu = $("periodLogList").closest(".card");
+  const help = atur.querySelector(".help-q-btn") || rincian.querySelector(".help-q-btn");
+  if (help) { help.innerHTML = ikon("M8 8.5a4 4 0 117 2.6c-1.5 1.1-3 1.9-3 3.9M12 20h.01"); judul.querySelector(".ikon").append(help); }
+  tabs.querySelectorAll(".period-tab").forEach((t) => { t.textContent = t.textContent.replace("Periode ", ""); });
+  const geser = el("geser bln");
+  const log = document.createElement("details");
+  log.className = "lipat";
+  log.innerHTML = "<summary><b>Log harian</b></summary>";
+  log.append(logKartu);
+  const pop = el("nominal");
+  pop.hidden = true;
+  const tutupPop = document.createElement("button");
+  tutupPop.type = "button"; tutupPop.className = "tutupPop"; tutupPop.textContent = "✕ Tutup";
+  tutupPop.onclick = () => { pop.hidden = true; };
+  pop.append(tutupPop, atur);
+  view.prepend(judul, geser, tabs, ringkasan, rincian, log);
+  view.append(pop);
+  view.classList.add("sembunyi");
+
+  function bulan() {
+    const bln = $("monthSelect"), thn = $("yearSelect"), m = appState.month, y = appState.year, now = new Date();
+    judul.querySelector("small").textContent = `${["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"][now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}`;
+    const singkat = (i) => MONTHS[(m + i + 12) % 12].slice(0, 3);
+    geser.innerHTML = `<button type="button" class="bulat" aria-label="Bulan sebelumnya">${ikon("M15 5l-7 7 7 7")}</button><span class="redup">${singkat(-1)}</span><label><b>${MONTHS[m].slice(0, 3)} ${y} ▾</b><select aria-label="Pilih bulan">${[...thn.options].map((o) => MONTHS.map((n, i) => `<option value="${o.value}-${i}" ${Number(o.value) === y && i === m ? "selected" : ""}>${n} ${o.value}</option>`).join("")).join("")}</select></label><span class="redup">${singkat(1)}</span><button type="button" class="bulat" aria-label="Bulan berikutnya">${ikon("M9 5l7 7-7 7")}</button>`;
+    const ke = (yy, mm) => {
+      const d = new Date(yy, mm, 1);
+      if (![...thn.options].some((o) => Number(o.value) === d.getFullYear())) return;
+      thn.value = String(d.getFullYear()); thn.dispatchEvent(new Event("change", { bubbles: true }));
+      bln.selectedIndex = d.getMonth(); bln.dispatchEvent(new Event("change", { bubbles: true }));
+      bulan();
+    };
+    const [kiri, kanan] = geser.querySelectorAll(".bulat");
+    kiri.onclick = () => ke(y, m - 1);
+    kanan.onclick = () => ke(y, m + 1);
+    geser.querySelector("select").onchange = (e) => { const [yy, mm] = e.target.value.split("-").map(Number); ke(yy, mm); };
+  }
+
+  const kunci = () => { view.classList.add("sembunyi"); pop.hidden = true; document.querySelectorAll(".tanyaPin").forEach((n) => n.remove()); };
+  function kotak(html) {
+    const n = el("tanyaPin", `<div>${html}</div>`);
+    document.body.append(n);
+    n.addEventListener("click", (e) => { if (e.target === n) n.remove(); });
+    n.addEventListener("touchstart", (e) => e.stopPropagation());
+    return n;
+  }
+  // jalankan aksi setelah PIN benar; belum ada PIN = tawarkan bikin dulu
+  function denganPin(aksi) {
+    if (!pin()) {
+      const n = kotak(`<p>Set PIN dulu?</p><button type="button" class="utama">Set PIN</button><button type="button">Nanti aja</button>`);
+      const [ya, nanti] = n.querySelectorAll("button");
+      ya.onclick = () => { n.remove(); balik = true; document.querySelector('.nav-btn[data-target="view-info"]').click(); setTimeout(() => { isian.focus(); kartuPin.scrollIntoView({ block: "center" }); }, 100); };
+      nanti.onclick = () => { n.remove(); aksi(); };
+      return;
+    }
+    const n = kotak(`<p>Masukin PIN</p><input type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN"><small></small>`);
+    const inp = n.querySelector("input");
+    inp.focus();
+    inp.oninput = () => {
+      if (inp.value.length < 4) return;
+      if (inp.value === pin()) { n.remove(); aksi(); }
+      else { inp.value = ""; n.querySelector("small").textContent = "PIN salah"; }
+    };
+  }
+  judul.querySelector(".mata2").onclick = () => {
+    if (!view.classList.contains("sembunyi")) { view.classList.add("sembunyi"); return; }
+    denganPin(() => view.classList.remove("sembunyi"));
+  };
+  judul.querySelector(".atur2").onclick = () => denganPin(() => { pop.hidden = false; });
+
+  // Kartu PIN di tab Info
+  let balik = false;
+  const kartuPin = el("card kartuPin", `<b>PIN tab Upah</b><p class="redup"></p><div><input type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 angka" aria-label="PIN baru"><button type="button" class="utama">Simpan</button></div><button type="button" class="hapusPin">Matiin PIN</button>`);
+  info.prepend(kartuPin);
+  const isian = kartuPin.querySelector("input"), status = kartuPin.querySelector("p"), mati = kartuPin.querySelector(".hapusPin");
+  const tulisPin = () => { status.textContent = pin() ? "••••  (tekan tahan 3 detik buat liat)" : "Belum ada PIN"; mati.hidden = !pin(); };
+  let timer = 0;
+  status.addEventListener("pointerdown", () => { if (pin()) timer = setTimeout(() => { status.textContent = `PIN: ${pin()}`; }, 3000); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => status.addEventListener(ev, () => { clearTimeout(timer); tulisPin(); }));
+  status.addEventListener("contextmenu", (e) => e.preventDefault());
+  kartuPin.querySelector(".utama").onclick = () => {
+    if (!/^\d{4}$/.test(isian.value)) { status.textContent = "PIN harus 4 angka"; return; }
+    try { localStorage.setItem("pinUpah", isian.value); } catch (err) { status.textContent = "PIN gagal disimpan"; return; }
+    isian.value = ""; tulisPin(); window.pesanSimpan();
+    if (balik) { balik = false; document.querySelector('.nav-btn[data-target="view-slip"]').click(); }
+  };
+  mati.onclick = () => { try { localStorage.removeItem("pinUpah"); } catch (err) {} tulisPin(); };
+  tulisPin();
+
+  document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
+    kunci();
+    if (b.dataset.target === "view-slip") setTimeout(() => { bulan(); window.pasangLonceng(); }, 0);
+    if (b.dataset.target !== "view-info") balik = false;
+  }));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) kunci(); });
+  bulan();
 })();

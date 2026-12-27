@@ -269,3 +269,31 @@ body:has(#view-job.active) header { display:none; }
 #view-job .judul #job434BtnInput:disabled { opacity:.35; }
 #view-job.terkunci .judul #job434BtnInput { display:none !important; }
 #view-job .job434-tick-slot { align-self:center; } #view-job .job434-chev { margin:0; padding:0; align-self:center; position:static; }
+/* Tab Upah */
+body:has(#view-slip.active) header { display:none; }
+#view-slip .judul .ikon button { width:44px; height:44px; margin:0; padding:0; border-radius:15px; background:#151d30; border:1px solid #263250; display:grid; place-items:center; }
+.judul .ikon .mata2 { color:#7dd3fc; } #view-slip:not(.sembunyi) .mata2 { background:#38bdf833 !important; }
+.judul .ikon .atur2 { color:#c084fc; } #view-slip .help-q-btn { color:#4ade80; }
+.bln label { position:relative; } .bln select { position:absolute; inset:0; opacity:0; width:100%; }
+#view-slip .period-tabs { display:grid; grid-template-columns:1fr 1fr; background:#131c30; border-radius:99px; padding:4px; gap:0; margin:0 0 10px; }
+#view-slip .period-tab { border:0; border-radius:99px; min-height:36px; background:none; }
+#view-slip .period-tab.active { background:var(--accent); color:#06101f; box-shadow:none; }
+.mata { display:none; }
+.card:has(> .slip-grid-2col) { display:block !important; background:none; border:0; box-shadow:none; padding:0; }
+.card:has(> .slip-grid-2col) > :not(.slip-grid-2col) { display:none !important; }
+.slip-grid-2col { display:grid !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; gap:6px; align-items:start; }
+.slip-grid-2col .slip-subbox { padding:8px; font-size:11px; }
+.slip-grid-2col .slip-subbox * { font-size:11px; letter-spacing:-.01em; }
+#view-slip.sembunyi .slip-grid-2col > :first-child, #view-slip.sembunyi .slip-grid-2col .slip-subbox:not(:last-child):not(:only-child) { filter:blur(6px); user-select:none; }
+#view-slip .lipat { margin-top:10px; }
+.nominal { position:fixed; inset:0; z-index:940; overflow:auto; padding:calc(16px + env(safe-area-inset-top)) 12px 100px; background:#080c16f7; }
+.nominal[hidden] { display:none; }
+.tutupPop { display:block; margin:0 0 10px auto; border:0; border-radius:99px; padding:10px 16px; background:#263250; color:#eef2fa; font-weight:800; }
+.tanyaPin { position:fixed; inset:0; z-index:970; display:grid; place-items:center; background:#000b; }
+.tanyaPin > div { width:min(300px,88vw); padding:20px; border-radius:22px; background:#131c30; border:1px solid var(--accent); text-align:center; }
+.tanyaPin button, .kartuPin button { border:0; border-radius:99px; padding:10px 18px; margin:4px; background:#263250; color:#eef2fa; font-weight:800; }
+.tanyaPin .utama, .kartuPin .utama { background:var(--accent); color:#06101f; }
+.tanyaPin input, .kartuPin input { width:130px; min-height:44px; text-align:center; font-size:22px; letter-spacing:8px; border-radius:14px; border:1px solid #263250; background:#0e1526; color:#eef2fa; }
+.kartuPin input::placeholder { font-size:13px; letter-spacing:0; }
+.kartuPin { margin-bottom:12px; padding:14px; } .kartuPin p { user-select:none; -webkit-user-select:none; touch-action:none; padding:6px 0; }
+.kartuPin .hapusPin { background:none; color:#fb7185; padding-left:0; } .kartuPin [hidden] { display:none; }
