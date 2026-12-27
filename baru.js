@@ -542,7 +542,11 @@ function minggu(k) {
   info.prepend(kartuPin);
   const isian = kartuPin.querySelector("input"), status = kartuPin.querySelector("p"), mati = kartuPin.querySelector(".hapusPin");
   const tulisPin = () => { isian.value = pin(); isian.type = "password"; status.textContent = ""; mati.hidden = !pin(); };
-  kartuPin.querySelector(".intip").onclick = () => { isian.type = isian.type === "password" ? "text" : "password"; };
+  // PIN keliatan cuma selama tombol mata dipencet
+  const intip = kartuPin.querySelector(".intip");
+  intip.addEventListener("pointerdown", () => { isian.type = "text"; });
+  ["pointerup", "pointerleave", "pointercancel", "blur"].forEach((ev) => intip.addEventListener(ev, () => { isian.type = "password"; }));
+  intip.addEventListener("contextmenu", (e) => e.preventDefault());
   isian.onfocus = () => isian.select();
   kartuPin.querySelector(".utama").onclick = () => {
     if (!/^\d{4}$/.test(isian.value)) { status.textContent = "PIN harus 4 angka"; return; }
