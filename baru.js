@@ -177,6 +177,10 @@ function minggu(k) {
       <div class="info"><small>Info shift</small><b>${shift || "–"}</b><span>Jadwal ${jam}</span></div>
       <div class="info"><small>Info cuti</small><b>CT ${getCutiCycleYearForDateKey(k, turun)}: sisa ${ct} hari</b><span>Cuti Besar: ${cb.turun ? `sisa ${cb.sisa} hari` : "belum diisi"}</span></div>`;
     const nav = document.querySelector('.nav-btn[data-target="view-calendar"]').getBoundingClientRect();
+    if (nav.width) {
+      const bawah = document.querySelector(".bottom-nav").getBoundingClientRect().top;
+      dua.style.height = `${Math.max(250, bawah - (dua.getBoundingClientRect().top + scrollY) - 8)}px`;
+    }
     if (nav.width) { dua.style.gridTemplateColumns = `${nav.width}px minmax(0,1fr)`; dua.style.marginLeft = "0"; dua.style.marginLeft = `${nav.left - dua.getBoundingClientRect().left}px`; }
   }
   [["toggleCalEditBtn", "Edit tanggal", "M4 20h4L19 9l-4-4L4 16z"], ["toggleCalShiftBtn", "Atur shift", "M4 8h13l-3-3M20 16H7l3 3"], ["toggleCalCutiBtn", "Cuti", "M3 11a9 9 0 0118 0zM12 11v9M7 20h10"]].forEach(([id, nama, path]) => {
@@ -187,6 +191,8 @@ function minggu(k) {
   let antre = 0;
   const jadwal = () => { cancelAnimationFrame(antre); antre = requestAnimationFrame(gambar); };
   new MutationObserver(jadwal).observe(grid, { childList: true, subtree: true });
+  // ukuran layar berubah: hitung ulang (kecuali karena keyboard muncul)
+  addEventListener("resize", () => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) jadwal(); });
   new MutationObserver(jadwal).observe($("jamKerjaSummaryBadge"), { childList: true, characterData: true, subtree: true });
   gambar();
 })();
@@ -707,7 +713,7 @@ function minggu(k) {
   let terbuka = false;
   new MutationObserver(() => {
     const buka = sheet.classList.contains("open");
-    if (buka && !terbuka) { pilih = 0; posisi = -1; gambar(); }
+    if (buka && !terbuka) { pilih = 0; posisi = -1; atur.open = false; sheet.classList.remove("diatur"); gambar(); }
     terbuka = buka;
   }).observe(sheet, { attributes: true, attributeFilter: ["class"] });
 })();

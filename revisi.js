@@ -45,7 +45,7 @@ function showKpiJobs(k) {
     const kartu = document.querySelector(".harini");
     if (!terbuka || !kartu) return;
     document.body.style.paddingBottom = "";
-    Object.assign(terbuka.style, { left: "", right: "", zoom: "" });
+    Object.assign(terbuka.style, { left: "", right: "", zoom: "", height: "" });
     back.style.bottom = "";
     terbuka.classList.remove("kananSaja");
     scrollTo({ top: 0, behavior: "instant" });
@@ -56,11 +56,11 @@ function showKpiJobs(k) {
       terbuka.classList.add("kananSaja");
       terbuka.style.maxHeight = "none";
       terbuka.style.left = r.left + "px"; terbuka.style.right = (innerWidth - r.right) + "px"; terbuka.style.top = r.top + "px";
-      const ruang = bawah - r.top - 6, z = Math.max(0.75, Math.min(1, ruang / (terbuka.scrollHeight + 2)));
-      // kalau masih kepanjangan, dikecilkan sedikit supaya tidak perlu scroll
+      const ruang = bawah - r.top - 8, z = Math.max(0.75, Math.min(1.15, r.width / 250, ruang / (terbuka.scrollHeight + 2)));
+      // isi dibesarkan / dikecilkan sedikit mengikuti tinggi space
       terbuka.style.zoom = z;
       terbuka.style.left = r.left / z + "px"; terbuka.style.right = (innerWidth - r.right) / z + "px"; terbuka.style.top = r.top / z + "px";
-      terbuka.style.maxHeight = ruang / z + "px";
+      terbuka.style.height = terbuka.style.maxHeight = ruang / z + "px";
       back.style.bottom = (innerHeight - bawah) + "px";
       back.style.background = "transparent";
       return;

@@ -336,11 +336,12 @@ body:has(#view-slip.active) header { display:none; }
 .duaKolom .kiri { display:flex; flex-direction:column; gap:8px; }
 .duaKolom .kiri > button { flex:1; width:100%; min-height:54px; margin:0; padding:6px 0; border:1px solid #263250; border-radius:15px; background:#151d30; color:#eef2fa; display:flex; align-items:center; justify-content:center; font-size:0; }
 .duaKolom .kiri > button > :not(.ubin), .duaKolom .kiri > button::before, .duaKolom .kiri > button::after { display:none !important; }
-.duaKolom .ubin { gap:3px; font-size:10px; }
+.duaKolom .ubin { gap:8px; font-size:12px; }
+.duaKolom .ubin svg { width:32px; height:32px; }
 #tombolJam .ubin svg { color:#4ade80; }
 .duaKolom .kanan { display:flex; flex-direction:column; gap:8px; min-width:0; }
-.duaKolom .info { flex:1; background:#131c30; border-radius:15px; padding:5px 12px; display:flex; flex-direction:column; justify-content:center; gap:1px; font-size:12px; }
-.duaKolom .info small { color:var(--muted); } .duaKolom .info b { font-size:14px; } .duaKolom .info .pil { font-size:11px; padding:1px 7px; font-style:normal; } .duaKolom .info .minus { color:#ff94a4; }
+.duaKolom .info { flex:1; background:#131c30; border-radius:15px; min-height:0; overflow:hidden; padding:4px 12px; display:flex; flex-direction:column; justify-content:center; gap:2px; font-size:13px; }
+.duaKolom .info small { color:var(--muted); } .duaKolom .info b { font-size:16px; } .duaKolom .info .pil { font-size:11px; padding:1px 7px; font-style:normal; } .duaKolom .info .minus { color:#ff94a4; }
 /* ikon ? dan tutup di pop-up, serasi dengan ikon atas */
 body > .sheet .sheet-head .help-q-btn { width:34px; height:34px; min-height:0; margin:0; padding:0; border-radius:12px; background:#151d30; border:1px solid #263250; color:#eef2fa; display:grid; place-items:center; }
 body > .sheet .sheet-head .help-q-btn:first-of-type { color:#4ade80; }
@@ -375,3 +376,12 @@ body > .sheet.kananSaja.open { padding:8px; border-radius:15px; font-size:12px; 
 .kananSaja.diatur .cuti-split-panel, .kananSaja.diatur .cb-panel-box { padding:6px !important; margin:0 !important; gap:4px !important; }
 .kananSaja.diatur .cuti-split-panel div { row-gap:4px !important; margin-top:0 !important; margin-bottom:0 !important; }
 .kananSaja.diatur .cuti-quota-box { min-height:0 !important; padding:4px 6px !important; font-size:11px !important; }
+
+/* pop-up mengisi space: tombol aksi turun ke bawah */
+body > .sheet.kananSaja.open { display:flex; flex-direction:column; }
+.kananSaja > * { flex:none; }
+.kananSaja > :last-child:not(.sheet-head):not(.aturCuti) { margin-top:auto; }
+.kananSaja > .aturCuti:not([open]) { margin-top:auto; }
+.duaKolom .kiri, .duaKolom .kanan { min-height:0; }
+#view-calendar.mingguan .duaKolom { grid-template-rows:minmax(0,1fr); }
+@media (max-height:780px) { .duaKolom .ubin { gap:2px; font-size:11px; } .duaKolom .ubin svg { width:24px; height:24px; } }
