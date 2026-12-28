@@ -385,3 +385,20 @@ body > .sheet.kananSaja.open { display:flex; flex-direction:column; }
 .duaKolom .kiri, .duaKolom .kanan { min-height:0; }
 #view-calendar.mingguan .duaKolom { grid-template-rows:minmax(0,1fr); }
 @media (max-height:780px) { .duaKolom .ubin { gap:2px; font-size:11px; } .duaKolom .ubin svg { width:24px; height:24px; } }
+
+/* R5: bulanan hanya info */
+#view-calendar .harini, body:has(#view-calendar) #tombol4 { display:none !important; }
+#view-calendar.bulanan .duaKolom { display:grid; grid-template-columns:minmax(0,1fr); }
+.bulanan .duaKolom .kiri { display:none; }
+.bulanan .duaKolom .kanan { background:#131c30; border-radius:15px; padding:6px 12px; gap:2px; justify-content:space-evenly; }
+.bulanan .duaKolom .info { flex:none; flex-direction:row; flex-wrap:wrap; justify-content:flex-start; align-items:baseline; gap:0 6px; padding:0; background:none; border-radius:0; font-size:12px; line-height:1.5; overflow:visible; }
+.bulanan .duaKolom .info small { width:66px; }
+.bulanan .duaKolom .info b { font-size:13px; }
+/* R4: pengaturan cuti langsung di pop-up */
+.kananSaja .aturCuti { padding:0; }
+.kananSaja .cuti-split-panel, .kananSaja .cb-panel-box { padding:4px !important; margin:0 !important; gap:3px !important; }
+.kananSaja .cuti-split-panel div { row-gap:3px !important; margin-top:0 !important; margin-bottom:0 !important; }
+.kananSaja .cuti-split-panel label { margin:0 !important; font-size:10px; }
+.kananSaja .cuti-quota-box, .kananSaja .aturCuti input { min-height:0 !important; height:26px !important; padding:2px 6px !important; font-size:11px !important; white-space:nowrap; overflow:hidden; }
+.kananSaja .aturCuti .btn { min-height:28px !important; padding:3px 6px !important; }
+.kananSaja .cuti-panel-title, .kananSaja .cb-panel-title { display:none; }

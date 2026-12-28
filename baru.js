@@ -167,7 +167,7 @@ function minggu(k) {
   function tata(k, sel, rentang, shift, stat) {
     const minggu = !sebulan, grid4 = $("tombol4"), tombol = ["toggleCalShiftBtn", "toggleCalEditBtn", "toggleCalCutiBtn"].map($);
     view.classList.toggle("mingguan", minggu);
-    if (!minggu) { if (tombol[0].parentElement !== grid4) ["toggleCalEditBtn", "toggleCalShiftBtn", "toggleCalCutiBtn"].forEach((id) => grid4.append($(id))); return; }
+    view.classList.toggle("bulanan", !minggu);
     if (tombol[0].parentElement !== kiri) kiri.append(tJam, ...tombol);
     const e = appState.entries[k], turun = ensureCutiData().turunDate || "";
     const aman = (v) => String(v).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
@@ -177,11 +177,13 @@ function minggu(k) {
       <div class="info"><small>Info shift</small><b>${shift || "–"}</b><span>Jadwal ${jam}</span></div>
       <div class="info"><small>Info cuti</small><b>CT ${getCutiCycleYearForDateKey(k, turun)}: sisa ${ct} hari</b><span>Cuti Besar: ${cb.turun ? `sisa ${cb.sisa} hari` : "belum diisi"}</span></div>`;
     const nav = document.querySelector('.nav-btn[data-target="view-calendar"]').getBoundingClientRect();
-    if (nav.width) {
-      const bawah = document.querySelector(".bottom-nav").getBoundingClientRect().top;
-      dua.style.height = `${Math.max(250, bawah - (dua.getBoundingClientRect().top + scrollY) - 8)}px`;
-    }
-    if (nav.width) { dua.style.gridTemplateColumns = `${nav.width}px minmax(0,1fr)`; dua.style.marginLeft = "0"; dua.style.marginLeft = `${nav.left - dua.getBoundingClientRect().left}px`; }
+    if (!nav.width) return;
+    const sisa = document.querySelector(".bottom-nav").getBoundingClientRect().top - (dua.getBoundingClientRect().top + scrollY) - 8;
+    dua.style.marginLeft = "0";
+    if (!minggu) { dua.style.gridTemplateColumns = ""; dua.style.height = sisa >= 90 ? `${Math.min(sisa, 130)}px` : ""; return; }
+    dua.style.height = `${Math.max(250, sisa)}px`;
+    dua.style.gridTemplateColumns = `${nav.width}px minmax(0,1fr)`;
+    dua.style.marginLeft = `${nav.left - dua.getBoundingClientRect().left}px`;
   }
   [["toggleCalEditBtn", "Edit tanggal", "M4 20h4L19 9l-4-4L4 16z"], ["toggleCalShiftBtn", "Atur shift", "M4 8h13l-3-3M20 16H7l3 3"], ["toggleCalCutiBtn", "Cuti", "M3 11a9 9 0 0118 0zM12 11v9M7 20h10"]].forEach(([id, nama, path]) => {
     const u = el("ubin");
@@ -647,13 +649,10 @@ function minggu(k) {
   const tahunan = $("cutiTahunanPanel"), besar = $("cutiBesarPanel"), sheet = tahunan.parentElement, tombol = $("toggleCalCutiBtn");
   const el = (c, h) => { const n = document.createElement("div"); n.className = c; n.innerHTML = h || ""; return n; };
   sheet.classList.add("cutiPenuh", "tabT");
-  const atas = el("cutiAtas"), atur = document.createElement("details");
-  atur.className = "lipat aturCuti";
-  atur.innerHTML = "<summary><b>Pengaturan</b></summary>";
+  const atas = el("cutiAtas"), atur = el("aturCuti");
   atur.append(tahunan, besar);
   // konfirmasi Reset ikut dibawa ke halaman ini
   sheet.append(atas, atur, $("cutiCardConfirmOverlay"));
-  atur.addEventListener("toggle", () => sheet.classList.toggle("diatur", atur.open));
   let tab = "T", pilih = 0, posisi = -1;
   const t = () => ensureCutiData().turunDate || "";
   const acuan = (y) => (t() ? buildAnchorDateForYear(y, Number(t().split("-")[1]) - 1, Number(t().split("-")[2])) : `${y}-06-01`);
@@ -713,7 +712,7 @@ function minggu(k) {
   let terbuka = false;
   new MutationObserver(() => {
     const buka = sheet.classList.contains("open");
-    if (buka && !terbuka) { pilih = 0; posisi = -1; atur.open = false; sheet.classList.remove("diatur"); gambar(); }
+    if (buka && !terbuka) { pilih = 0; posisi = -1; gambar(); }
     terbuka = buka;
   }).observe(sheet, { attributes: true, attributeFilter: ["class"] });
 })();
