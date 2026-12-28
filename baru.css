@@ -313,20 +313,18 @@ body:has(#view-slip.active) header { display:none; }
 #view-calendar .st-BC, .strip button em.st-BC { background:#7dd3fc38; color:#7dd3fc; }
 .strip button.on em.st-BC { color:#0369a1; }
 /* Halaman Cuti penuh */
-body > .sheet.cutiPenuh.open { top:0 !important; bottom:0; left:0; right:0; max-height:none !important; border:0; border-radius:0; background:#080c16; padding:calc(14px + env(safe-area-inset-top)) 12px 40px; }
-.cutiPenuh .sheet-head b { text-align:center; font-size:22px; }
-.cutiPenuh .sheet-head button { width:44px; height:44px; border-radius:15px; font-size:22px; }
-.heroCuti { padding:16px; border-radius:22px; color:#fff; background:linear-gradient(135deg,#0a84c6,#33277f); }
-.heroCuti .hr b { font-size:40px; } .heroCuti .hr > span { padding:6px 14px; border-radius:99px; background:#ffffff26; font-weight:800; }
+.heroCuti { margin-top:10px; padding:12px; border-radius:22px; color:#fff; background:linear-gradient(135deg,#0a84c6,#33277f); }
+.heroCuti .hr b { font-size:30px; } .heroCuti .hr > span { padding:6px 14px; border-radius:99px; background:#ffffff26; font-weight:800; }
 .heroCuti small { display:block; opacity:.85; margin:2px 0 10px; }
 .heroCuti .bar { height:8px; background:#ffffff55; } .heroCuti .bar i { background:#38bdf8; }
-.tahun { display:flex; gap:8px; overflow-x:auto; margin:10px 0; position:relative; }
-.tahun button { flex:0 0 100px; padding:10px 0; border-radius:14px; border:1px solid #263250; background:#131c30; color:#eef2fa; }
+.tahun { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:10px 0; }
+.tahun button { padding:8px 0; border-radius:12px; border:1px solid #263250; background:#131c30; color:#eef2fa; }
 .tahun button.on { border-color:var(--accent); background:#38bdf826; } .tahun b { color:#4ade80; }
 .riwayat { background:#131c30; border-radius:16px; padding:12px; margin-bottom:10px; }
-.pakai { display:flex; justify-content:space-between; align-items:center; border-top:1px solid #2a3654; margin-top:6px; padding-top:6px; }
-.pakai button { border:0; background:none; color:var(--accent); font-weight:800; min-height:36px; }
 .aturCuti { padding:0 10px; }
+.cariCuti { display:flex; align-items:center; gap:8px; margin-top:8px; text-align:center; }
+.cariCuti > div { flex:1; } .cariCuti b, .cariCuti small { display:block; }
+.cariCuti button { width:48px; height:44px; border:0; border-radius:14px; background:#38bdf8; color:#06101f; } .cariCuti button:disabled { opacity:.3; }
 .cutiPenuh.tabT #cutiBesarPanel, .cutiPenuh.tabB #cutiTahunanPanel { display:none !important; }
 .cutiPenuh .cuti-search-pill, .cutiPenuh .cuti-history-pair { display:none !important; }
 .cutiPenuh .field:has(.cuti-history-pair), .cutiPenuh div:has(> .cuti-history-pair) > label { display:none; }

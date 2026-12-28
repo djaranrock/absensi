@@ -39,7 +39,27 @@ function showKpiJobs(k) {
   const back = document.createElement("div");
   back.id = "tirai";
   document.body.append(back);
-  let aktif = null;
+  let aktif = null, terbuka = null;
+  // R1: pop-up mulai dari kartu "Isi jam kerja", kalender tidak tertutup
+  function atur() {
+    const kartu = document.querySelector(".harini");
+    if (!terbuka || !kartu) return;
+    document.body.style.paddingBottom = "";
+    scrollTo({ top: 0, behavior: "instant" });
+    const ruang = innerHeight - kartu.getBoundingClientRect().top - 10, butuh = terbuka.scrollHeight + 2;
+    if (butuh > ruang) {
+      // layar sempit: geser halaman sedikit, paling jauh sampai tombol bulan di atas kalender
+      const atas = document.querySelector("#view-calendar .atas").getBoundingClientRect().top;
+      const geser = Math.max(0, Math.min(butuh - ruang, atas - 8));
+      document.body.style.paddingBottom = geser + "px";
+      scrollTo({ top: geser, behavior: "instant" });
+    }
+    const top = kartu.getBoundingClientRect().top;
+    terbuka.style.top = top + "px";
+    terbuka.style.maxHeight = (innerHeight - top - 10) + "px";
+    back.style.background = `linear-gradient(transparent ${top}px, rgba(0,0,0,.65) ${top}px)`;
+  }
+  new ResizeObserver(() => requestAnimationFrame(atur)).observe($("view-calendar"));
   [["toggleCalEditBtn", "Edit Tanggal"], ["toggleCalShiftBtn", "Atur Shift"], ["toggleJamKerjaBtn", "Jam Kerja"], ["toggleCalCutiBtn", "Cuti"]].forEach(([id, judul]) => {
     const btn = $(id), wrap = btn.closest(".cal-edit-wrap, .cal-shift-wrap, .card");
     let panel = wrap.querySelector(".cal-edit-panel, .cal-shift-panel, .section-expand-panel");
@@ -65,8 +85,8 @@ function showKpiJobs(k) {
     wrap.style.display = "none";
     new MutationObserver(() => {
       const buka = panel.classList.contains("open");
-      if (buka && aktif !== btn) { aktif = btn; scrollTo({ top: 0, behavior: "instant" }); panel.style.top = Math.min((document.querySelector(".harini") || grid).getBoundingClientRect().top, innerHeight * 0.4) + "px"; panel.style.maxHeight = (innerHeight - Math.min((document.querySelector(".harini") || grid).getBoundingClientRect().top, innerHeight * 0.4) - 10) + "px"; back.classList.add("on"); history.pushState({ sheet: 1 }, ""); }
-      else if (!buka && aktif === btn) { aktif = null; back.classList.remove("on"); if (history.state && history.state.sheet) history.back(); }
+      if (buka && aktif !== btn) { aktif = btn; terbuka = panel; back.classList.add("on"); history.pushState({ sheet: 1 }, ""); requestAnimationFrame(atur); }
+      else if (!buka && aktif === btn) { aktif = null; terbuka = null; document.body.style.paddingBottom = ""; back.classList.remove("on"); if (history.state && history.state.sheet) history.back(); }
     }).observe(panel, { attributes: true, attributeFilter: ["class"] });
   });
   back.onclick = () => aktif && aktif.click();
