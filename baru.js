@@ -177,7 +177,7 @@ function minggu(k) {
       <div class="info"><small>Info shift</small><b>${shift || "–"}</b><span>Jadwal ${jam}</span></div>
       <div class="info"><small>Info cuti</small><b>CT ${getCutiCycleYearForDateKey(k, turun)}: sisa ${ct} hari</b><span>Cuti Besar: ${cb.turun ? `sisa ${cb.sisa} hari` : "belum diisi"}</span></div>`;
     const nav = document.querySelector('.nav-btn[data-target="view-calendar"]').getBoundingClientRect();
-    if (!nav.width) return;
+    if (!nav.width || !view.offsetWidth) return; // tab lain sedang dibuka: jangan diukur
     const sisa = document.querySelector(".bottom-nav").getBoundingClientRect().top - (dua.getBoundingClientRect().top + scrollY) - 8;
     dua.style.marginLeft = "0";
     if (!minggu) { dua.style.gridTemplateColumns = ""; dua.style.height = sisa >= 90 ? `${Math.min(sisa, 130)}px` : ""; return; }
@@ -196,6 +196,9 @@ function minggu(k) {
   // ukuran layar berubah: hitung ulang (kecuali karena keyboard muncul)
   addEventListener("resize", () => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) jadwal(); });
   new MutationObserver(jadwal).observe($("jamKerjaSummaryBadge"), { childList: true, characterData: true, subtree: true });
+  // balik ke tab Absensi: ukur ulang
+  let lebar = 0;
+  new ResizeObserver(([x]) => { if (x.contentRect.width !== lebar) { lebar = x.contentRect.width; jadwal(); } }).observe(view);
   gambar();
 })();
 
