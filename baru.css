@@ -328,3 +328,50 @@ body:has(#view-slip.active) header { display:none; }
 .cutiPenuh.tabT #cutiBesarPanel, .cutiPenuh.tabB #cutiTahunanPanel { display:none !important; }
 .cutiPenuh .cuti-search-pill, .cutiPenuh .cuti-history-pair { display:none !important; }
 .cutiPenuh .field:has(.cuti-history-pair), .cutiPenuh div:has(> .cuti-history-pair) > label { display:none; }
+
+/* R3: mingguan */
+.duaKolom { display:none; }
+#view-calendar.mingguan .duaKolom { display:grid; gap:8px; }
+#view-calendar.mingguan .harini, #view-calendar.mingguan ~ #tombol4, body:has(#view-calendar.mingguan) #tombol4 { display:none !important; }
+.duaKolom .kiri { display:flex; flex-direction:column; gap:8px; }
+.duaKolom .kiri > button { flex:1; width:100%; min-height:54px; margin:0; padding:6px 0; border:1px solid #263250; border-radius:15px; background:#151d30; color:#eef2fa; display:flex; align-items:center; justify-content:center; font-size:0; }
+.duaKolom .kiri > button > :not(.ubin), .duaKolom .kiri > button::before, .duaKolom .kiri > button::after { display:none !important; }
+.duaKolom .ubin { gap:3px; font-size:10px; }
+#tombolJam .ubin svg { color:#4ade80; }
+.duaKolom .kanan { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.duaKolom .info { flex:1; background:#131c30; border-radius:15px; padding:5px 12px; display:flex; flex-direction:column; justify-content:center; gap:1px; font-size:12px; }
+.duaKolom .info small { color:var(--muted); } .duaKolom .info b { font-size:14px; } .duaKolom .info .pil { font-size:11px; padding:1px 7px; font-style:normal; } .duaKolom .info .minus { color:#ff94a4; }
+/* ikon ? dan tutup di pop-up, serasi dengan ikon atas */
+body > .sheet .sheet-head .help-q-btn { width:34px; height:34px; min-height:0; margin:0; padding:0; border-radius:12px; background:#151d30; border:1px solid #263250; color:#eef2fa; display:grid; place-items:center; }
+body > .sheet .sheet-head .help-q-btn:first-of-type { color:#4ade80; }
+/* pop-up di space kanan: dipadatkan */
+body > .sheet.kananSaja.open { padding:8px; border-radius:15px; font-size:12px; overflow-x:hidden; }
+.kananSaja .sheet-head { margin-bottom:6px; gap:6px; } .kananSaja .sheet-head b { font-size:15px; }
+.kananSaja .sheet-head .help-q-btn { width:30px !important; height:30px !important; }
+.kananSaja * { min-width:0; }
+.kananSaja select, .kananSaja input:not([type="checkbox"]):not([type="radio"]) { min-height:0 !important; height:32px !important; padding:2px 8px !important; font-size:12px !important; max-width:100%; }
+.kananSaja label { font-size:11px; margin-bottom:2px !important; }
+.kananSaja .field, .kananSaja .form-group { margin-bottom:6px !important; }
+.kananSaja .btn { min-height:34px !important; padding:6px 8px !important; font-size:12px !important; }
+.kananSaja .mode { margin:0 0 6px; } .kananSaja .mode button { min-height:30px; padding:4px; }
+.kananSaja .heroCuti { margin-top:0; padding:8px 10px; border-radius:14px; }
+.kananSaja .heroCuti .hr b { font-size:22px; } .kananSaja .heroCuti .hr > span { padding:3px 8px; } .kananSaja .heroCuti small { margin:0 0 5px; }
+.kananSaja .tahun { gap:4px; margin:6px 0; } .kananSaja .tahun button { padding:5px 0; min-height:0; font-size:11px; }
+.kananSaja .riwayat { padding:8px; margin-bottom:6px; } .kananSaja .cariCuti { margin-top:4px; gap:4px; } .kananSaja .cariCuti button { width:34px; height:36px; flex:none; border-radius:10px; }
+.kananSaja .aturCuti { padding:0 4px; }
+.kananSaja.diatur #cutiCardConfirmOverlay ~ *, .kananSaja.diatur > div:has(> .mode) > :not(.mode) { display:none; }
+/* pop-up kanan: padatkan Cuti dan pilihan */
+.kananSaja select { padding:0 2px !important; font-size:11px !important; text-overflow:clip; }
+.kananSaja .mode button { min-height:26px; padding:2px; }
+.kananSaja .sheet-head { margin-bottom:4px; }
+.kananSaja .mode { margin-bottom:4px; }
+.kananSaja .heroCuti { padding:5px 10px; }
+.kananSaja .heroCuti .hr b { font-size:19px; } .kananSaja .heroCuti small { font-size:10px; margin-bottom:3px; } .kananSaja .heroCuti .bar { height:6px; }
+.kananSaja .tahun { margin:4px 0; } .kananSaja .tahun button { padding:2px 0; line-height:16px; }
+.kananSaja .riwayat { padding:2px 4px; margin-bottom:2px; } .kananSaja .riwayat > b { display:none; }
+.kananSaja .cariCuti { margin-top:0; line-height:1.25; } .kananSaja .cariCuti button { height:30px; min-height:0; }
+.kananSaja .aturCuti { margin:0; } .kananSaja .aturCuti > summary { min-height:0; padding:3px 0; margin:0; }
+.kananSaja.diatur > div > .mode { display:none; }
+.kananSaja.diatur .cuti-split-panel, .kananSaja.diatur .cb-panel-box { padding:6px !important; margin:0 !important; gap:4px !important; }
+.kananSaja.diatur .cuti-split-panel div { row-gap:4px !important; margin-top:0 !important; margin-bottom:0 !important; }
+.kananSaja.diatur .cuti-quota-box { min-height:0 !important; padding:4px 6px !important; font-size:11px !important; }

@@ -154,8 +154,32 @@ function minggu(k) {
     if (e && m && ["OT", "OW", "PA"].includes(stat)) rentang = `${m[1]} – ${/^\d{2}:\d{2}$/.test(e.presetId) ? e.presetId : e.earlyOutTime || m[2]}`;
     hariIni.innerHTML = `<div class="baris"><div><b>${HARI[sel.getDay()]}, ${sel.getDate()} ${MONTHS[sel.getMonth()].slice(0, 3)}</b><small>${rentang}</small></div><span class="pils">${shift ? `<span class="pil ${shift}">${shift}</span>` : ""}${stat === "-" ? "" : `<span class="pil ${stat}">${stat}</span>`}</span></div><button type="button">Isi jam kerja</button>`;
     hariIni.lastChild.onclick = (ev) => { ev.stopPropagation(); $("toggleJamKerjaBtn").click(); };
+    tata(k, sel, rentang, shift, stat);
   }
-  [["toggleCalEditBtn", "Edit tanggal", "M4 20h4L19 9l-4-4L4 16z"], ["toggleCalShiftBtn", "Atur shift", "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z"], ["toggleCalCutiBtn", "Cuti", "M3 11a9 9 0 0118 0zM12 11v9M7 20h10"]].forEach(([id, nama, path]) => {
+  // R3: kalender mingguan = tombol input di kiri, info di kanan
+  const dua = el("duaKolom"), kiri = el("kiri"), kanan = el("kanan");
+  const tJam = document.createElement("button");
+  tJam.type = "button"; tJam.id = "tombolJam";
+  tJam.innerHTML = `<div class="ubin">${svg("M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z")}<span>Jam kerja</span></div>`;
+  tJam.onclick = (ev) => { ev.stopPropagation(); $("toggleJamKerjaBtn").click(); };
+  dua.append(kiri, kanan);
+  hariIni.before(dua);
+  function tata(k, sel, rentang, shift, stat) {
+    const minggu = !sebulan, grid4 = $("tombol4"), tombol = ["toggleCalShiftBtn", "toggleCalEditBtn", "toggleCalCutiBtn"].map($);
+    view.classList.toggle("mingguan", minggu);
+    if (!minggu) { if (tombol[0].parentElement !== grid4) ["toggleCalEditBtn", "toggleCalShiftBtn", "toggleCalCutiBtn"].forEach((id) => grid4.append($(id))); return; }
+    if (tombol[0].parentElement !== kiri) kiri.append(tJam, ...tombol);
+    const e = appState.entries[k], turun = ensureCutiData().turunDate || "";
+    const aman = (v) => String(v).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
+    const jam = ($("jamKerjaScheduleInfo").textContent.match(/\d{2}:\d{2}\s*[–-]\s*\d{2}:\d{2}/) || ["–"])[0];
+    const ct = computeCutiCycleTimeline(k).cycleRemaining, cb = computeCutiBesarStatus(k);
+    kanan.innerHTML = `<div class="info"><small>Info harian</small><b>${HARI[sel.getDay()]}, ${sel.getDate()} ${MONTHS[sel.getMonth()].slice(0, 3)}</b><span>${rentang === "–" ? "Belum diisi" : rentang} ${stat === "-" ? "" : `<i class="pil ${stat}">${stat}</i>`}</span>${HOLIDAYS_ID[k] ? `<span class="minus">${aman(HOLIDAYS_ID[k])}</span>` : ""}${e && e.note ? `<span>${aman(e.note)}</span>` : ""}</div>
+      <div class="info"><small>Info shift</small><b>${shift || "–"}</b><span>Jadwal ${jam}</span></div>
+      <div class="info"><small>Info cuti</small><b>CT ${getCutiCycleYearForDateKey(k, turun)}: sisa ${ct} hari</b><span>Cuti Besar: ${cb.turun ? `sisa ${cb.sisa} hari` : "belum diisi"}</span></div>`;
+    const nav = document.querySelector('.nav-btn[data-target="view-calendar"]').getBoundingClientRect();
+    if (nav.width) { dua.style.gridTemplateColumns = `${nav.width}px minmax(0,1fr)`; dua.style.marginLeft = "0"; dua.style.marginLeft = `${nav.left - dua.getBoundingClientRect().left}px`; }
+  }
+  [["toggleCalEditBtn", "Edit tanggal", "M4 20h4L19 9l-4-4L4 16z"], ["toggleCalShiftBtn", "Atur shift", "M4 8h13l-3-3M20 16H7l3 3"], ["toggleCalCutiBtn", "Cuti", "M3 11a9 9 0 0118 0zM12 11v9M7 20h10"]].forEach(([id, nama, path]) => {
     const u = el("ubin");
     u.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="${path}"/></svg><span>${nama}</span>`;
     $(id).append(u);
@@ -623,6 +647,7 @@ function minggu(k) {
   atur.append(tahunan, besar);
   // konfirmasi Reset ikut dibawa ke halaman ini
   sheet.append(atas, atur, $("cutiCardConfirmOverlay"));
+  atur.addEventListener("toggle", () => sheet.classList.toggle("diatur", atur.open));
   let tab = "T", pilih = 0, posisi = -1;
   const t = () => ensureCutiData().turunDate || "";
   const acuan = (y) => (t() ? buildAnchorDateForYear(y, Number(t().split("-")[1]) - 1, Number(t().split("-")[2])) : `${y}-06-01`);

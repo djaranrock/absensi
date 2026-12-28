@@ -45,7 +45,26 @@ function showKpiJobs(k) {
     const kartu = document.querySelector(".harini");
     if (!terbuka || !kartu) return;
     document.body.style.paddingBottom = "";
+    Object.assign(terbuka.style, { left: "", right: "", zoom: "" });
+    back.style.bottom = "";
+    terbuka.classList.remove("kananSaja");
     scrollTo({ top: 0, behavior: "instant" });
+    const dua = document.querySelector("#view-calendar.mingguan .kanan");
+    if (dua) {
+      // mingguan: pop-up di space kanan, di atas bar bawah
+      const r = dua.getBoundingClientRect(), bawah = document.querySelector(".bottom-nav").getBoundingClientRect().top;
+      terbuka.classList.add("kananSaja");
+      terbuka.style.maxHeight = "none";
+      terbuka.style.left = r.left + "px"; terbuka.style.right = (innerWidth - r.right) + "px"; terbuka.style.top = r.top + "px";
+      const ruang = bawah - r.top - 6, z = Math.max(0.75, Math.min(1, ruang / (terbuka.scrollHeight + 2)));
+      // kalau masih kepanjangan, dikecilkan sedikit supaya tidak perlu scroll
+      terbuka.style.zoom = z;
+      terbuka.style.left = r.left / z + "px"; terbuka.style.right = (innerWidth - r.right) / z + "px"; terbuka.style.top = r.top / z + "px";
+      terbuka.style.maxHeight = ruang / z + "px";
+      back.style.bottom = (innerHeight - bawah) + "px";
+      back.style.background = "transparent";
+      return;
+    }
     const ruang = innerHeight - kartu.getBoundingClientRect().top - 10, butuh = terbuka.scrollHeight + 2;
     if (butuh > ruang) {
       // layar sempit: geser halaman sedikit, paling jauh sampai tombol bulan di atas kalender
@@ -60,6 +79,9 @@ function showKpiJobs(k) {
     back.style.background = `linear-gradient(transparent ${top}px, rgba(0,0,0,.65) ${top}px)`;
   }
   new ResizeObserver(() => requestAnimationFrame(atur)).observe($("view-calendar"));
+  // isi pop-up berubah (tab, pengaturan): ukur ulang
+  document.addEventListener("toggle", () => requestAnimationFrame(atur), true);
+  document.addEventListener("click", (e) => { if (e.target.closest(".sheet .mode")) requestAnimationFrame(atur); });
   [["toggleCalEditBtn", "Edit Tanggal"], ["toggleCalShiftBtn", "Atur Shift"], ["toggleJamKerjaBtn", "Jam Kerja"], ["toggleCalCutiBtn", "Cuti"]].forEach(([id, judul]) => {
     const btn = $(id), wrap = btn.closest(".cal-edit-wrap, .cal-shift-wrap, .card");
     let panel = wrap.querySelector(".cal-edit-panel, .cal-shift-panel, .section-expand-panel");
@@ -74,7 +96,10 @@ function showKpiJobs(k) {
     head.className = "sheet-head";
     head.innerHTML = `<b>${judul}</b>`;
     const x = document.createElement("button");
-    x.type = "button"; x.textContent = "✕"; x.className = "help-q-btn";
+    x.type = "button"; x.className = "help-q-btn"; x.setAttribute("aria-label", "Tutup");
+    const garis = (d) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+    x.innerHTML = garis("M6 6l12 12M18 6L6 18");
+    help.innerHTML = garis("M8 8.5a4 4 0 117 2.6c-1.5 1.1-3 1.9-3 3.9M12 20h.01");
     x.onclick = () => btn.click();
     head.append(help, x);
     help.addEventListener("click", () => btn.click());
@@ -90,6 +115,7 @@ function showKpiJobs(k) {
     }).observe(panel, { attributes: true, attributeFilter: ["class"] });
   });
   back.onclick = () => aktif && aktif.click();
+  document.querySelector(".bottom-nav").addEventListener("click", () => aktif && aktif.click(), true);
   addEventListener("popstate", () => aktif && aktif.click());
   const ring = $("jamKerjaSummaryBadge");
   const bersih = () => { const t = ring.textContent.replace(/ \([+-][\d.,]+ jam\)/, ""); if (t !== ring.textContent) ring.textContent = t; };
