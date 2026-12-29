@@ -410,3 +410,45 @@ body:has(#view-calendar.active.mingguan) { padding-bottom: calc(env(safe-area-in
 .duaKolom .kiri > button.dipilih { background:var(--accent); border-color:var(--accent); color:#06101f; }
 .duaKolom .kiri > button.dipilih .ubin svg, .duaKolom .kiri > button.dipilih .ubin span { color:#06101f !important; }
 .cariCuti button:disabled { background:#263250; color:#8b97b5; }
+
+/* pwa-54: 4 kotak info, sejajar 4 tombol */
+.duaKolom .info { justify-content:space-evenly; padding:4px 12px; }
+.duaKolom .info .br { display:flex; justify-content:space-between; align-items:center; gap:6px; white-space:nowrap; }
+.duaKolom .info .jdl { font-size:15px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.duaKolom .info .besar { font-size:21px; font-weight:700; color:#7dd3fc; text-align:center; white-space:nowrap; }
+.duaKolom .info .pil { font-size:12px; padding:1px 10px; }
+.duaKolom .info .kurang { font-size:14px; color:#fbbf24; } .duaKolom .info .lebih { font-size:14px; color:#4ade80; }
+.duaKolom .kTgl small { font-size:12px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.duaKolom .kCuti b { font-size:13px; } .duaKolom .kCuti b.angka { font-size:17px; color:#7dd3fc; }
+.duaKolom .btg { height:6px; border-radius:6px; background:#313c5c; overflow:hidden; } .duaKolom .btg i { display:block; height:100%; background:var(--accent); }
+.bulanan .duaKolom .kanan { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:8px; padding:0; background:none; }
+.bulanan .duaKolom .info { flex-direction:column; flex-wrap:nowrap; align-items:stretch; justify-content:space-evenly; gap:0; padding:4px 10px; background:#131c30; border-radius:15px; overflow:hidden; font-size:13px; }
+.bulanan .duaKolom .info b.jdl { font-size:14px; } .bulanan .duaKolom .info .besar { font-size:19px; }
+.bulanan .duaKolom .info small { width:auto; }
+.bulanan .duaKolom .kCuti b { font-size:12px; } .bulanan .duaKolom .kCuti b.angka { font-size:16px; }
+/* tombol yang sudah ditutup tidak boleh tetap berwarna */
+.duaKolom .kiri > button { -webkit-tap-highlight-color:transparent; }
+.duaKolom .kiri > button:not(.dipilih) { background:#151d30 !important; border-color:#263250 !important; }
+.duaKolom .info .jdl, .duaKolom .info .br > b { color:#eef2fa; }
+.duaKolom .info .br > b.kurang { color:#fbbf24; } .duaKolom .info .br > b.lebih { color:#4ade80; }
+@media (max-height:780px) {
+  .mingguan .duaKolom .info { padding:1px 10px; gap:0; font-size:11px; line-height:1.15; }
+  .mingguan .duaKolom .info .jdl { font-size:12px; } .mingguan .duaKolom .info .besar { font-size:16px; }
+  .mingguan .duaKolom .info .pil, .mingguan .duaKolom .info .kurang, .mingguan .duaKolom .info .lebih { font-size:11px; padding-top:0; padding-bottom:0; }
+  .mingguan .duaKolom .kCuti b.angka { font-size:13px; } .mingguan .duaKolom .btg { height:4px; }
+}
+@media (min-height:781px) {
+/* pwa-54: isi pop-up Jam kerja, Atur shift, Edit tanggal dibesarkan */
+.sheet.kananSaja:not(:has(.mode)) .sheet-head b { font-size:17px; }
+.sheet.kananSaja:not(:has(.mode)) label { font-size:12px; margin-bottom:4px !important; }
+.sheet.kananSaja:not(:has(.mode)) select, .sheet.kananSaja:not(:has(.mode)) input:not([type="checkbox"]):not([type="radio"]) { height:42px !important; font-size:13px !important; padding:4px 8px !important; }
+.sheet.kananSaja:not(:has(.mode)) .field, .sheet.kananSaja:not(:has(.mode)) .form-group { margin-bottom:12px !important; }
+.sheet.kananSaja:not(:has(.mode)) .btn { min-height:44px !important; font-size:14px !important; }
+.sheet.kananSaja .cal-shift-row3 { display:grid; grid-template-columns:minmax(0,1fr) !important; gap:0; }
+}
+@media (min-height:900px) {
+.sheet.kananSaja .tahun button { padding:7px 0; font-size:12px; }
+.sheet.kananSaja .cuti-split-panel label { font-size:11px; }
+.sheet.kananSaja .cuti-quota-box, .sheet.kananSaja .aturCuti input { height:36px !important; font-size:12px !important; }
+.sheet.kananSaja .aturCuti .btn { min-height:38px !important; font-size:13px !important; }
+}

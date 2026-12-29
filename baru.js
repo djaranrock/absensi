@@ -173,14 +173,21 @@ function minggu(k) {
     const aman = (v) => String(v).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
     const jam = ($("jamKerjaScheduleInfo").textContent.match(/\d{2}:\d{2}\s*[–-]\s*\d{2}:\d{2}/) || ["–"])[0];
     const ct = computeCutiCycleTimeline(k).cycleRemaining, cb = computeCutiBesarStatus(k);
-    kanan.innerHTML = `<div class="info"><small>Info harian</small><b>${HARI[sel.getDay()]}, ${sel.getDate()} ${MONTHS[sel.getMonth()].slice(0, 3)}</b><span>${rentang === "–" ? "Belum diisi" : rentang} ${stat === "-" ? "" : `<i class="pil ${stat}">${stat}</i>`}</span>${HOLIDAYS_ID[k] ? `<span class="minus">${aman(HOLIDAYS_ID[k])}</span>` : ""}${e && e.note ? `<span>${aman(e.note)}</span>` : ""}</div>
-      <div class="info"><small>Info shift</small><b>${shift || "–"}</b><span>Jadwal ${jam}</span></div>
-      <div class="info"><small>Info cuti</small><b>CT ${getCutiCycleYearForDateKey(k, turun)}: sisa ${ct} hari</b><span>Cuti Besar: ${cb.turun ? `sisa ${cb.sisa} hari` : "belum diisi"}</span></div>`;
+    const tgl = `${(sebulan ? HARI[sel.getDay()].slice(0, 3) : HARI[sel.getDay()])}, ${sel.getDate()} ${MONTHS[sel.getMonth()].slice(0, 3)}`;
+    const angkaJam = nilai(k)[0], regu = { SHIFT_A: "Shift A", SHIFT_B: "Shift B" }[(appState.shiftPlanner || {}).appliedLabel] || "Non Shift";
+    const meta = (appState.dateMeta || {})[k] || {};
+    const hari = { OFF: "OFF", CT: "Cuti Tahunan", CB: "Cuti Besar", BC: "Bon Cuti", S: "Sakit", PM: "Permisi", MK: "Mangkir" }[stat] || "Workday";
+    const batang = (nama, sisa, jatah, ada) => `<div><div class="br"><b>${nama}</b><span>${ada ? `<b class="angka">${sisa}</b> hari` : "belum diisi"}</span></div><div class="btg"><i style="width:${ada && jatah > 0 ? Math.max(0, Math.min(100, (sisa / jatah) * 100)) : 0}%"></i></div></div>`;
+    const siklus = computeCutiCycleTimeline(k);
+    kanan.innerHTML = `<div class="info kJam"><b class="jdl">${tgl}</b><div class="besar">${rentang === "–" ? "Belum diisi" : rentang}</div><div class="br">${stat === "-" ? "<span></span>" : `<i class="pil ${stat}">${stat}</i>`}${/^[+-]\d/.test(angkaJam) ? `<b class="${angkaJam[0] === "-" ? "kurang" : "lebih"}">${angkaJam} jam</b>` : ""}</div></div>
+      <div class="info kShift"><div class="br"><b class="jdl">${regu}</b>${shift ? `<i class="pil ${shift}">${shift}</i>` : ""}</div><div class="besar">${jam}</div><div></div></div>
+      <div class="info kTgl"><b class="jdl">${meta.note ? aman(meta.note) : HOLIDAYS_ID[k] ? aman(HOLIDAYS_ID[k]) : hari}</b><small>${meta.note || HOLIDAYS_ID[k] ? hari : e && e.note ? aman(e.note) : "Belum ada catatan"}</small></div>
+      <div class="info kCuti">${batang(`CT ${getCutiCycleYearForDateKey(k, turun)}`, ct, siklus.cycleQuota, true)}${batang("CB", cb.sisa, 15, Boolean(cb.turun))}</div>`;
     const nav = document.querySelector('.nav-btn[data-target="view-calendar"]').getBoundingClientRect();
     if (!nav.width || !view.offsetWidth) return; // tab lain sedang dibuka: jangan diukur
     const sisa = document.querySelector(".bottom-nav").getBoundingClientRect().top - (dua.getBoundingClientRect().top + scrollY) - 8;
     dua.style.marginLeft = "0";
-    if (!minggu) { dua.style.gridTemplateColumns = ""; dua.style.height = sisa >= 90 ? `${Math.min(sisa, 130)}px` : ""; return; }
+    if (!minggu) { dua.style.gridTemplateColumns = ""; dua.style.height = `${Math.max(164, Math.min(sisa, 200))}px`; return; }
     dua.style.height = `${Math.max(250, sisa)}px`;
     dua.style.gridTemplateColumns = `${nav.width}px minmax(0,1fr)`;
     dua.style.marginLeft = `${nav.left - dua.getBoundingClientRect().left}px`;
