@@ -18,7 +18,7 @@ Wajar kalau kamu ragu memasang aplikasi dari link yang belum kamu kenal. Di bawa
 | | Penjelasan |
 |---|---|
 | **Tidak mengirim datamu ke mana pun** | Kode aplikasi tidak punya perintah untuk mengirim data ke internet. Datamu (absensi, gaji, cuti, job) hanya ada di hapemu. Pembuat aplikasi **tidak bisa melihat** datamu karena datanya memang tidak pernah sampai ke pembuat. |
-| **Bukan phishing** | Phishing adalah situs palsu yang meniru situs lain untuk mencuri password atau data. Aplikasi ini tidak meniru situs atau aplikasi apa pun, tidak punya halaman login, dan **tidak pernah meminta password, OTP, nomor rekening, KTP, email, atau nomor telepon**. Isiannya hanya tanggal, jam, angka, dan catatan. |
+| **Bukan phishing** | Phishing adalah situs palsu yang meniru situs lain untuk mencuri password atau data. Aplikasi ini tidak meniru situs atau aplikasi apa pun, tidak punya halaman login, dan **tidak pernah meminta password akun, OTP, nomor rekening, KTP, email, atau nomor telepon**. Satu-satunya kolom sandi adalah **PIN 4 angka buatanmu sendiri** (opsional) untuk menutup angka gaji. |
 | **Tanpa akun dan tanpa server** | Tidak perlu daftar atau masuk. Tidak ada server milik pembuat yang menyimpan data pengguna. |
 | **Tanpa iklan dan pelacak** | Tidak ada iklan, tidak ada analitik, dan tidak memuat skrip, gambar, atau huruf dari situs lain. Semua kode ada di repo ini dan bisa dibaca siapa saja. |
 | **Tidak meminta izin hape** | Lokasi, kamera, mikrofon, kontak, dan notifikasi tidak dipakai. Satu-satunya permintaan ke browser adalah **perlindungan penyimpanan**, supaya datamu tidak dihapus otomatis saat memori hape penuh. |
@@ -28,6 +28,7 @@ Wajar kalau kamu ragu memasang aplikasi dari link yang belum kamu kenal. Di bawa
 
 - Saat kamu membuka link atau saat ada update, browser mengunduh file aplikasi dari **GitHub** (tempat aplikasi ini dihosting). Seperti situs mana pun, GitHub bisa mencatat alamat IP dan waktu pengunduhan. Aplikasi ini tidak menambah pelacakan apa pun. Setelah terpasang, aplikasi bisa dipakai tanpa internet.
 - Data di hapemu **tidak dienkripsi oleh aplikasi**. Pakai kunci layar hape, supaya orang lain tidak bisa membuka aplikasinya.
+- **PIN bukan pengaman data.** Fungsinya cuma menutup angka gaji di layar. PIN disimpan di hape, tidak dikirim, dan tidak ikut di file backup. Jangan pakai PIN ATM.
 - File backup berisi **semua** datamu. Simpan di Drive atau email milikmu sendiri, jangan dikirim ke orang lain.
 - Hasil hitungan di aplikasi adalah alat bantu pribadi, **bukan slip gaji resmi**. Cocokkan dengan slip dari perusahaan.
 - Penjelasan di atas berlaku untuk versi sekarang. Kalau suatu hari aplikasi ditambah fitur yang memakai internet, bagian ini akan diperbarui.
@@ -44,8 +45,8 @@ Wajar kalau kamu ragu memasang aplikasi dari link yang belum kamu kenal. Di bawa
 
 #### Langkah 1: Berikan kodenya ke AI
 
-File yang perlu dicek: `index.html`, `sw.js`, `manifest.json`, `galat.js`, `data.js`, `backup.js`, `aturan.js`, `cuti.js`, `kalender.js`, `slip.js`, `job.js`, `kpi.js`, `app.js`.
-(`style.css` hanya tampilan, dan file `.png` hanya gambar ikon.)
+File yang perlu dicek: `index.html`, `sw.js`, `manifest.json`, `galat.js`, `data.js`, `backup.js`, `aturan.js`, `cuti.js`, `kalender.js`, `slip.js`, `job.js`, `kpi.js`, `app.js`, `baru.js`, `revisi.js`.
+(`style.css` dan `baru.css` hanya tampilan, dan file `.png` hanya gambar ikon.)
 
 **Cara A: kalau AI-mu bisa membuka link.** Berikan link mentah (raw) tiap file. Bentuknya:
 
@@ -83,7 +84,7 @@ katakan dengan jelas. Tutup dengan kesimpulan: aman atau tidak, beserta alasanny
 #### Langkah 3: Cocokkan jawaban AI dengan yang seharusnya
 
 - Tidak ada pengiriman data ke luar. Satu-satunya aktivitas jaringan ada di `sw.js`, yaitu mengambil file aplikasi dari situs ini sendiri supaya bisa dipakai offline.
-- Tidak ada permintaan izin perangkat, tidak ada kolom password atau login.
+- Tidak ada permintaan izin perangkat dan tidak ada login. Kolom `password` hanya untuk PIN lokal di `baru.js`.
 - Data hanya disimpan di hape (IndexedDB, dan `localStorage` untuk data versi lama dan mode darurat).
 
 Catatan: AI bisa keliru. Karena itu minta bukti nama file dan nomor baris, dan kalau mau lebih yakin, tanya **dua AI yang berbeda**.
@@ -95,13 +96,14 @@ Buka satu file di GitHub, lalu pakai **Cari di halaman** dari menu browser (titi
 | Kata yang dicari | Hasil yang seharusnya |
 |---|---|
 | `http` | Tidak ada sama sekali di semua file kode, artinya tidak ada alamat internet yang ditulis di kode |
-| `fetch` | Hanya ada di `sw.js` (3 kali), untuk mengambil file aplikasi dari situs sendiri |
+| `fetch` | Hanya ada di `sw.js`, untuk mengambil file aplikasi dari situs sendiri |
 | `XMLHttpRequest`, `WebSocket`, `sendBeacon` | Tidak ada |
 | `eval(` | Tidak ada |
-| `password`, `cookie`, `geolocation` | Tidak ada |
+| `password` | Hanya di `baru.js`, untuk kolom PIN |
+| `cookie`, `geolocation` | Tidak ada |
 | `indexedDB` | Hanya di `data.js`, tempat data disimpan di hape |
 
-Hasil di atas berlaku untuk versi sekarang (`pwa-15`). Kalau aplikasi diperbarui, angkanya bisa berubah.
+Hasil di atas berlaku untuk versi sekarang (`pwa-59`). Kalau aplikasi diperbarui, angkanya bisa berubah.
 
 </details>
 
@@ -121,11 +123,13 @@ Kalau ada yang bertanya, silakan hubungi lewat kontak di atas.
 
 | Tab | Fungsi |
 |---|---|
-| **Absensi** | Kalender bulanan, isi shift dan status per hari, jam pulang awal, izin keluar, catatan, cuti dan cuti besar |
-| **KPI** | KPI kehadiran mingguan dan bulanan, bisa diunduh sebagai rekap HTML |
-| **Job** | Catatan Job 434 per tanggal beserta pencarian |
-| **Upah** | Rincian slip per periode (1-15 dan 16-31) dan pengaturan gaji |
-| **Info** | Panduan, serta menu **Olah Data** (export, import, reset, backup) |
+| **Absensi** | Kalender mingguan dan bulanan, isi jam kerja, atur shift, edit tanggal, cuti, 4 kotak info |
+| **KPI** | Rekap absensi dan job per minggu atau bulan, bisa diunduh |
+| **Job** | Catatan WO per tanggal (maksimal 20 per hari) dan pencarian |
+| **Upah** | Rincian per periode (1-15 dan 16-31), atur nominal, bisa ditutup PIN |
+| **Info** | Panduan, Set PIN, dan menu **Olah Data** (export, import, reset, backup) |
+
+Lonceng di atas mengingatkan isian yang kosong, jadwal backup, versi baru, dan (mulai 15 September) libur nasional tahun depan yang belum diisi.
 
 ---
 
@@ -151,14 +155,14 @@ Catatan: iPhone belum diuji. Di Safari, pasangnya lewat tombol **Bagikan → Tam
 - **Jangan hapus "data situs" / "data browser" untuk aplikasi ini.** Kalau dihapus, datamu hilang.
 - Buat **backup** secara rutin: **Info → Olah Data → Export data**. File yang dihasilkan bernama `absensi_tahun-bulan-tanggal.json` dan berisi semua tahun.
 - Simpan salinan backup **di luar hape** (Google Drive atau email). Tombol **Kirim backup ke Drive / Email…** akan mengirim berkas `.txt` yang isinya sama persis dengan backup `.json`.
-- Aplikasi mengingatkan backup kalau sudah **14 hari** belum backup.
+- Aplikasi mengingatkan backup tiap **tanggal 15 dan akhir bulan**.
 - **Ganti hape atau data hilang:** pasang aplikasi lagi, lalu **Olah Data → Import data** dan pilih file backup (`.json` atau `.txt`).
 - Sebelum import menimpa data, aplikasi menyimpan salinan data yang lama. Kalau salah pilih file, tekan **Kembalikan data sebelum import**.
 - Tombol **Reset data** menghapus semua data di hape ini, termasuk salinan pengaman tadi. Lakukan backup dulu.
 
 ## Update aplikasi
 
-Kalau muncul tulisan **"Versi baru tersedia"**, tekan **Muat ulang**. Update tidak menyentuh datamu.
+Kalau ada versi baru, muncul pemberitahuan (juga di lonceng). Tekan **Update sekarang** atau **Muat ulang**. Update tidak menyentuh datamu.
 
 ## Kalau ada masalah
 
@@ -188,6 +192,8 @@ Semua file ada di satu folder (tanpa subfolder) supaya mudah diunggah dari hape.
 | `job.js` | Job 434 dan hitung KPI kehadiran |
 | `kpi.js` | Tampilan KPI dan rekap HTML untuk diunduh |
 | `app.js` | Pengontrol: navigasi, panduan, urutan start |
+| `revisi.js` | Tambahan tampilan dan pop-up |
+| `baru.js`, `baru.css` | Tampilan baru, kotak info, lonceng, PIN |
 | `sw.js` | Service worker (offline dan pemberitahuan versi baru) |
 | `manifest.json` | Nama dan ikon aplikasi |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | Ikon |
@@ -195,13 +201,13 @@ Semua file ada di satu folder (tanpa subfolder) supaya mudah diunggah dari hape.
 ### Cara update
 
 1. Di GitHub: **Add file → Upload files**, unggah file yang berubah (nama sama otomatis menimpa), lalu **Commit changes**.
-2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-15";` (jadi `pwa-16`, `pwa-17`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
+2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-59";` (jadi `pwa-60`, `pwa-61`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
 3. Kalau menambah file baru, tambahkan juga namanya ke daftar `FILE_APP` di `sw.js` dan ke `index.html`.
 4. Kalau suatu hari menambah fitur yang memakai internet atau meminta izin hape, **perbarui bagian "Apakah aplikasi ini aman?"** di README ini, supaya penjelasannya tetap jujur. Angka di tabel "Cara cek manual" juga ikut dicek ulang.
 
 ### Hari libur nasional
 
-Daftar hari libur ada di `aturan.js` (`HOLIDAYS_ID`) dan saat ini hanya mencakup **2026 dan 2027**. Tambahkan tahun berikutnya sebelum tahun itu tiba.
+Daftar hari libur ada di `aturan.js` (`HOLIDAYS_ID`) dan mencakup **2024 sampai 2027** (libur nasional sesuai SKB 3 Menteri, tanpa cuti bersama). SKB tahun depan biasanya terbit September atau Oktober. Pilihan tahun di aplikasi sampai tahun berjalan +5.
 
 ### Aturan perubahan data
 
