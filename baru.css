@@ -452,3 +452,8 @@ body:has(#view-calendar.active.mingguan) { padding-bottom: calc(env(safe-area-in
 .sheet.kananSaja .cuti-quota-box, .sheet.kananSaja .aturCuti input { height:36px !important; font-size:12px !important; }
 .sheet.kananSaja .aturCuti .btn { min-height:38px !important; font-size:13px !important; }
 }
+body:has(#view-info.active) header { display:none; }
+/* Info: satu bingkai saja per kartu, seperti tab lain */
+#view-info .section-expand-card { padding:0; margin-bottom:8px; background:#131c30; border:0; border-radius:15px; box-shadow:none; }
+#view-info .section-expand-card > .section-expand-toggle { background:none; border:0; margin:0; }
+#view-info .section-expand-panel { margin:0 8px 8px; }

@@ -750,3 +750,13 @@ function minggu(k) {
     terbuka = buka;
   }).observe(sheet, { attributes: true, attributeFilter: ["class"] });
 })();
+
+// Tab Info: kepala halaman sama seperti tab lain
+(() => {
+  const view = document.getElementById("view-info"), n = document.createElement("div");
+  n.className = "judul";
+  const d = new Date();
+  n.innerHTML = `<div><small>${d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" })}</small><h1>Info</h1></div><span class="ikon"><button type="button" aria-label="Notifikasi">${window.ikonSvg("M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4")}</button></span>`;
+  view.prepend(n);
+  window.pasangLonceng();
+})();

@@ -574,183 +574,244 @@
     <!-- TAB INFO: PANDUAN PENGGUNAAN -->
     <section id="view-info" class="view">
       <div class="guide-section-heading">1. Tab Absensi</div>
-
       <div class="card section-expand-card" id="guideCardCal">
         <button type="button" class="section-expand-toggle" data-guide-toggle="guideCalPanel" aria-expanded="false">
           <span class="section-expand-title-wrap">
-            <span>1.1 Kalender, Edit Tanggal &amp; Atur Shift</span>
-            <span class="section-expand-summary">Pilih tanggal, baca kode warna/badge, dan atur jadwal Pagi/Malam</span>
+            <span>1.1 Kalender & kotak info</span>
+            <span class="section-expand-summary">Pilih tanggal, baca kode, lihat ringkasan</span>
           </span>
           <span class="guide-chev">▾</span>
         </button>
-
         <div class="section-expand-panel" id="guideCalPanel">
           <ul class="guide-list">
             <li>
-              <span class="guide-item-title">Pilih Tanggal &amp; Pindah Bulan</span>
-              Ketuk kotak tanggal di kalender untuk memilih hari yang mau diisi atau dicek. Pakai tombol <span class="guide-chip">&lt;</span> / <span class="guide-chip">&gt;</span> untuk ganti bulan. Kolom kiri <span class="guide-chip">W...</span> menunjukkan urutan minggu ke berapa dalam setahun.
-              <div class="guide-example-box"><strong>Pintasan ke KPI:</strong> Ketuk nama bulan di atas untuk langsung buka rekap <strong>KPI bulanan (per M)</strong>, atau ketuk label <span class="guide-chip">W...</span> di kiri untuk buka <strong>KPI mingguan (per W)</strong>.</div>
+              <span class="guide-item-title">Pilih tanggal</span>
+              Ketuk tanggalnya. Panah kiri/kanan buat geser minggu atau bulan, tombol panah di bawah kalender buat buka/tutup sebulan penuh. Ketuk nama bulan buat loncat bulan/tahun.
             </li>
             <li>
-              <span class="guide-item-title">Arti Kode Badge di Kotak Tanggal</span>
-              • <strong>Baris atas (Shift &amp; jam wajib):</strong> <span class="guide-chip badge-ns">S1</span>, <span class="guide-chip badge-ss">S2</span>, <span class="guide-chip badge-s">S3</span>, atau <span class="guide-chip badge-s4">S4</span> di kiri, dan jam kerja regulernya di kanan.<br />
-              • <strong>Baris bawah (Status &amp; selisih jam):</strong> <span class="guide-chip badge-cbs">OW</span> normal, <span class="guide-chip badge-ot-pos">OT</span> lembur, <span class="guide-chip badge-pa">PA</span> pulang awal, <span class="guide-chip badge-ct">CT</span>/<span class="guide-chip badge-cb">CB</span> cuti, <span class="guide-chip badge-sakit">S</span> sakit, <span class="guide-chip badge-pmmk">PM</span>/<span class="guide-chip badge-pmmk">MK</span> izin/mangkir, atau <span class="guide-chip badge-off">OFF</span> libur.
+              <span class="guide-item-title">Arti kode</span>
+              Shift: <span class="guide-chip badge-ns">S1</span> <span class="guide-chip badge-ss">S2</span> <span class="guide-chip badge-s">S3</span> <span class="guide-chip badge-s4">S4</span><br /><span class="guide-chip badge-cbs">OW</span> kerja normal · <span class="guide-chip badge-ot-pos">OT</span> lembur · <span class="guide-chip badge-pa">PA</span> pulang awal<br /><span class="guide-chip badge-ct">CT</span> cuti tahunan · <span class="guide-chip badge-cb">CB</span> cuti besar · <span class="guide-chip badge-sakit">S</span> sakit<br /><span class="guide-chip badge-pmmk">PM</span> permisi · <span class="guide-chip badge-pmmk">MK</span> mangkir · <span class="guide-chip badge-off">OFF</span> libur
             </li>
             <li>
-              <span class="guide-item-title">Edit Tanggal &amp; Atur Shift</span>
-              • <strong>Edit Tanggal:</strong> ganti warna angka tanggal (Merah/Hitam) dan tambah catatan kecil di daftar bawah kalender.<br />
-              • <strong>Atur Shift:</strong> set jadwal minggu tertentu jadi <strong>Pagi</strong> atau <strong>Malam</strong> (bisa 1 minggu atau otomatis selang-seling 1 tahun). Di jadwal <strong>Malam</strong>, hari Sabtu otomatis jadi <span class="guide-chip badge-off">OFF</span>.
+              <span class="guide-item-title">4 kotak info</span>
+              Jam kerja hari itu, shift dan jadwalnya, keterangan tanggal, dan sisa cuti.
             </li>
           </ul>
         </div>
       </div>
-
       <div class="card section-expand-card" id="guideCardJamKerja">
         <button type="button" class="section-expand-toggle" data-guide-toggle="guideJamKerjaPanel" aria-expanded="false">
           <span class="section-expand-title-wrap">
-            <span>1.2 Jam Kerja</span>
-            <span class="section-expand-summary">Isi shift, lembur, pulang awal, cuti/sakit &amp; ijin keluar</span>
+            <span>1.2 Jam kerja</span>
+            <span class="section-expand-summary">Isi shift, status, ijin keluar</span>
           </span>
           <span class="guide-chev">▾</span>
         </button>
-
         <div class="section-expand-panel" id="guideJamKerjaPanel">
           <ul class="guide-list">
             <li>
-              <span class="guide-item-title">Pilih Shift &amp; Status Hari</span>
-              Pilih shift yang sesuai (<span class="guide-chip badge-ns">S1</span>/<span class="guide-chip badge-ss">S2</span> untuk minggu Pagi, <span class="guide-chip badge-s">S3</span>/<span class="guide-chip badge-s4">S4</span> untuk minggu Malam), lalu tentukan statusnya: masuk normal, lembur, pulang awal, cuti/sakit, atau permisi/mangkir.
+              <span class="guide-item-title">Cara isi</span>
+              Pilih tanggal → <strong>Jam kerja</strong> → pilih Shift dan Status → <strong>Simpan Tanggal</strong>.
             </li>
             <li>
-              <span class="guide-item-title">Ijin Keluar &amp; Simpan Tanggal</span>
-              Kalau ada izin keluar sebentar di jam kerja, isi kolom <strong>Ijin Keluar</strong> (maksimal 2 jam). Setelah beres, tekan <strong>Simpan Tanggal</strong>. Salah isi? Isi ulang lalu tekan <strong>Simpan Tanggal</strong> lagi, atau pakai <strong>Hapus</strong>.
+              <span class="guide-item-title">Ijin keluar</span>
+              Isi kalau keluar sebentar di jam kerja, maksimal 2 jam.
+            </li>
+            <li>
+              <span class="guide-item-title">Salah isi</span>
+              Isi ulang lalu simpan lagi, atau tekan <strong>Hapus</strong>.
             </li>
           </ul>
         </div>
       </div>
-
+      <div class="card section-expand-card" id="guideCardShift">
+        <button type="button" class="section-expand-toggle" data-guide-toggle="guideShiftPanel" aria-expanded="false">
+          <span class="section-expand-title-wrap">
+            <span>1.3 Atur shift</span>
+            <span class="section-expand-summary">Non Shift, Shift A/B, Pagi atau Malam</span>
+          </span>
+          <span class="guide-chev">▾</span>
+        </button>
+        <div class="section-expand-panel" id="guideShiftPanel">
+          <ul class="guide-list">
+            <li>
+              <span class="guide-item-title">Cara atur</span>
+              Pilih Shift (NS / A / B), Waktu (Pagi/Malam), dan Cakupan → <strong>Terapkan</strong>.
+            </li>
+            <li>
+              <span class="guide-item-title">Perlu tahu</span>
+              Pilihan NS / A / B berlaku buat semua tanggal. Minggu Pagi pakai S1/S2, Malam S3/S4. Di jadwal Malam, Sabtu jadi <span class="guide-chip badge-off">OFF</span>.
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="card section-expand-card" id="guideCardTanggal">
+        <button type="button" class="section-expand-toggle" data-guide-toggle="guideTanggalPanel" aria-expanded="false">
+          <span class="section-expand-title-wrap">
+            <span>1.4 Edit tanggal & libur</span>
+            <span class="section-expand-summary">Warna tanggal, catatan, libur nasional</span>
+          </span>
+          <span class="guide-chev">▾</span>
+        </button>
+        <div class="section-expand-panel" id="guideTanggalPanel">
+          <ul class="guide-list">
+            <li>
+              <span class="guide-item-title">Cara edit</span>
+              <strong>Edit tanggal</strong> → pilih warna Merah/Hitam, tulis keterangan → <strong>Simpan</strong>.
+            </li>
+            <li>
+              <span class="guide-item-title">Libur tambahan</span>
+              Libur di luar daftar (misal Pemilu atau libur pabrik): warnai Merah dan kasih keterangan.
+            </li>
+            <li>
+              <span class="guide-item-title">Libur nasional</span>
+              Kalau muncul “Libur nasional … belum ada”, hitungan tahun itu belum final.
+            </li>
+          </ul>
+        </div>
+      </div>
       <div class="card section-expand-card" id="guideCardCuti">
         <button type="button" class="section-expand-toggle" data-guide-toggle="guideCutiPanel" aria-expanded="false">
           <span class="section-expand-title-wrap">
-            <span>1.3 Cuti (Tahunan &amp; Cuti Besar)</span>
-            <span class="section-expand-summary">Atur tanggal turun cuti, masa berlaku 11 bulan &amp; sisa kuota</span>
+            <span>1.5 Cuti</span>
+            <span class="section-expand-summary">Cuti Tahunan, Cuti Besar, Bon Cuti</span>
           </span>
           <span class="guide-chev">▾</span>
         </button>
-
         <div class="section-expand-panel" id="guideCutiPanel">
           <ul class="guide-list">
             <li>
-              <span class="guide-item-title">Cuti Tahunan (CT)</span>
-              Masukkan <strong>Tanggal Turun Cuti</strong> dan <strong>Hak Cuti</strong> (bawaan 12 hari), lalu klik <strong>Simpan</strong>. Masa berlaku otomatis dihitung <strong>11 bulan</strong> ke depan. Setiap kali kamu isi status <span class="guide-chip badge-ct">CT</span> di Jam Kerja, kuotanya otomatis terpotong (kalau minus jadi <strong>Bon Cuti / BC</strong>).
+              <span class="guide-item-title">Cuti Tahunan</span>
+              Isi Tanggal Turun Cuti dan Hak Cuti → <strong>Simpan</strong>. Berlaku 11 bulan. Tiap status <span class="guide-chip badge-ct">CT</span> motong kuota; kalau habis jadi <strong>Bon Cuti (BC)</strong>.
             </li>
             <li>
-              <span class="guide-item-title">Cuti Besar (CB)</span>
-              Isi <strong>Tanggal Turun Cuti</strong> di panel Cuti Besar (kuota 15 hari, berlaku 10 tahun) lalu klik <strong>Simpan</strong> agar status <span class="guide-chip badge-cb">CB</span> bisa dipakai di Jam Kerja.
+              <span class="guide-item-title">Cuti Besar</span>
+              Buka tab Besar, isi tanggal turunnya → <strong>Simpan</strong>. Jatah 15 hari, baru status <span class="guide-chip badge-cb">CB</span> bisa dipakai.
             </li>
           </ul>
         </div>
       </div>
-
       <div class="guide-section-heading">2. Tab KPI</div>
-
       <div class="card section-expand-card" id="guideCardKpi">
         <button type="button" class="section-expand-toggle" data-guide-toggle="guideKpiPanel" aria-expanded="false">
           <span class="section-expand-title-wrap">
-            <span>2.1 Rekap Kehadiran &amp; Penyelesaian Job</span>
-            <span class="section-expand-summary">Pantau persentase jam hadir dan jam kerja job per minggu / bulan</span>
+            <span>2.1 Rekap KPI</span>
+            <span class="section-expand-summary">Persen absensi dan job</span>
           </span>
           <span class="guide-chev">▾</span>
         </button>
-
         <div class="section-expand-panel" id="guideKpiPanel">
           <ul class="guide-list">
             <li>
-              <span class="guide-item-title">Mode Mingguan (per W) &amp; Bulanan (per M)</span>
-              Pilih <strong>per W (Sen–Sab)</strong> untuk melihat rekap satu minggu kerja, atau <strong>per M (1–31)</strong> untuk rekap satu bulan penuh. Pakai tombol <span class="guide-chip">&lt;</span> / <span class="guide-chip">&gt;</span> di atas tabel untuk geser periode.
+              <span class="guide-item-title">Minggu / Bulan</span>
+              Pilih mode di atas, geser periode pakai panah. Ketuk hari buat lihat job-nya.
             </li>
             <li>
-              <span class="guide-item-title">Cara Baca Kolom Kehadiran &amp; Job</span>
-              • <strong>Kehadiran:</strong> membandingkan jam hadir asli (<strong>Aktual</strong>) terhadap jam wajib + lembur (<strong>Target</strong>). Hari cuti, sakit, permisi, dan mangkir dihitung 0 jam.<br />
-              • <strong>Penyelesaian Job:</strong> total jam <strong>Act</strong> yang diinput di tab Job dibandingkan dengan jam hadir <strong>Aktual</strong>. Ketuk angka jam di kolom <strong>Act</strong> untuk langsung lompat ke tanggal tersebut di tab Job.
+              <span class="guide-item-title">Cara baca</span>
+              <strong>Absensi</strong>: jam hadir dibanding jam wajib + lembur.<br /><strong>Job</strong>: total jam Act dibanding jam hadir.
+            </li>
+            <li>
+              <span class="guide-item-title">Download</span>
+              Tombol panah ke bawah buat simpan rekap.
             </li>
           </ul>
         </div>
       </div>
-
       <div class="guide-section-heading">3. Tab Job</div>
-
       <div class="card section-expand-card" id="guideCardJob">
         <button type="button" class="section-expand-toggle" data-guide-toggle="guideJobPanel" aria-expanded="false">
           <span class="section-expand-title-wrap">
-            <span>3.1 Catat WO, Jam Kerja Job &amp; Cari WO</span>
-            <span class="section-expand-summary">Input pekerjaan harian, pantau batas jam max &amp; cari nomor WO</span>
+            <span>3.1 Job harian</span>
+            <span class="section-expand-summary">Catat WO, cek sisa jam, cari WO</span>
           </span>
           <span class="guide-chev">▾</span>
         </button>
-
         <div class="section-expand-panel" id="guideJobPanel">
           <ul class="guide-list">
             <li>
-              <span class="guide-item-title">Tambah &amp; Isi Kartu Job (+ Input)</span>
-              Pilih tanggal di kiri atas, lalu ketuk <strong>+ Input</strong> untuk membuat kartu baru (maksimal 20 job/hari). Ketuk kartu untuk membuka detailnya dan isi nomor <strong>WO</strong>, <strong>Item Desc</strong>, <strong>Sect</strong>, <strong>ID</strong> (Part ID maks 20 karakter), jam <strong>Est</strong>, jam <strong>Act</strong>, dan jumlah <strong>Pcs</strong>.
+              <span class="guide-item-title">Tambah job</span>
+              Pilih tanggal → tombol <strong>+</strong> → isi WO, Item, jam Est, jam Act, Pcs. Maksimal 20 job sehari.
             </li>
             <li>
-              <span class="guide-item-title">Indikator Sisa Jam (max ... jam)</span>
-              Kotak <span class="guide-chip">max ... jam</span> di bagian atas menghitung sisa jatah jam kerja dari absensi hari itu (jam hadir dikurangi Ijin Keluar dan total jam Act yang sudah diinput).
+              <span class="guide-item-title">Sisa jam</span>
+              Total jam di atas ngikut absensi hari itu. Isi jam kerja dulu biar angkanya muncul. Hari cuti/libur tanpa jam kerja dikunci.
             </li>
             <li>
-              <span class="guide-item-title">Hapus Kartu &amp; Cari Job</span>
-              • <strong>Hapus:</strong> tekan tombol <strong>Hapus</strong>, centang kartu yang mau dibuang, lalu konfirmasi.<br />
-              • <strong>Cari:</strong> ketik nomor <strong>WO</strong>, <strong>Item Desc</strong>, atau <strong>Part ID</strong> di kolom pencarian bawah untuk melacak riwayatnya di semua tanggal. Ketuk hasil pencarian untuk langsung lompat ke tanggalnya.
+              <span class="guide-item-title">Cari</span>
+              Tombol kaca pembesar → ketik WO, Item, atau Part ID.
             </li>
           </ul>
         </div>
       </div>
-
       <div class="guide-section-heading">4. Tab Upah</div>
-
       <div class="card section-expand-card" id="guideCardNominal">
         <button type="button" class="section-expand-toggle" data-guide-toggle="guideNominalPanel" aria-expanded="false">
           <span class="section-expand-title-wrap">
-            <span>4.1 Atur Nominal Gaji &amp; Potongan</span>
-            <span class="section-expand-summary">Isi komponen gaji, batas Transport &amp; simpan nominal per bulan</span>
+            <span>4.1 Atur nominal</span>
+            <span class="section-expand-summary">Gaji, tunjangan, potongan</span>
           </span>
           <span class="guide-chev">▾</span>
         </button>
-
         <div class="section-expand-panel" id="guideNominalPanel">
           <ul class="guide-list">
             <li>
-              <span class="guide-item-title">Isi Komponen &amp; Simpan Nominal</span>
-              Masukkan nominal <strong>Gaji Pokok</strong>, tunjangan (DPI, Premi, Uang Beras, Transport), dan potongan (SPSI, BPJS, JHT2, Pensiun), lalu tekan <strong>Simpan Nominal</strong>. Nominal ini otomatis berlaku mulai tanggal 1 di bulan yang sedang dipilih.
+              <span class="guide-item-title">Cara isi</span>
+              Tombol atur (ikon geser) → isi nominal → <strong>Simpan Nominal</strong>. Berlaku mulai bulan yang dipilih.
             </li>
             <li>
-              <span class="guide-item-title">Syarat Transport &amp; Upah Perjam</span>
-              • <strong>Transport:</strong> otomatis aktif kalau <code>(Gaji Pokok × 2)</code> masih di bawah angka <strong>Max GP</strong>.<br />
-              • <strong>Upah perjam:</strong> dihitung otomatis dari <code>((Gaji Pokok × 2) + Uang Beras) ÷ 173</code> sebagai dasar hitung lembur dan potongan absen.
+              <span class="guide-item-title">Rumus</span>
+              Transport aktif kalau (Gaji Pokok × 2) di bawah Max GP.<br />Upah per jam = ((Gaji Pokok × 2) + Uang Beras) ÷ 173.
             </li>
           </ul>
         </div>
       </div>
-
       <div class="card section-expand-card" id="guideCardRekap">
         <button type="button" class="section-expand-toggle" data-guide-toggle="guideRekapPanel" aria-expanded="false">
           <span class="section-expand-title-wrap">
-            <span>4.2 Rekap Periode (1–15 &amp; 16–31) &amp; Log Harian</span>
-            <span class="section-expand-summary">Cek estimasi gaji kotor, potongan, gaji bersih &amp; rincian harian</span>
+            <span>4.2 Rincian gaji</span>
+            <span class="section-expand-summary">Periode 1–15 dan 16–31</span>
           </span>
           <span class="guide-chev">▾</span>
         </button>
-
         <div class="section-expand-panel" id="guideRekapPanel">
           <ul class="guide-list">
             <li>
-              <span class="guide-item-title">Pilih Periode Gajian</span>
-              Gunakan tombol <strong>Periode 1–15</strong> dan <strong>Periode 16–31</strong> untuk melihat rincian pendapatan kotor, potongan, serta total <strong>Gaji Bersih</strong> di masing-masing periode.
+              <span class="guide-item-title">Lihat angka</span>
+              Ketuk ikon mata. Kalau sudah pasang PIN, masukin dulu.
             </li>
             <li>
-              <span class="guide-item-title">Log Harian Periode Ini</span>
-              Daftar di bagian paling bawah menampilkan rincian jam kerja, lembur, dan status tiap hari pada periode yang sedang dibuka supaya gampang dicocokkan ulang.
+              <span class="guide-item-title">Periode</span>
+              Pilih 1–15 atau 16–31. Angkanya perkiraan, cocokin sama slip asli.
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="guide-section-heading">5. Data & Aplikasi</div>
+      <div class="card section-expand-card" id="guideCardData">
+        <button type="button" class="section-expand-toggle" data-guide-toggle="guideDataPanel" aria-expanded="false">
+          <span class="section-expand-title-wrap">
+            <span>5.1 Backup, PIN & update</span>
+            <span class="section-expand-summary">Biar data aman</span>
+          </span>
+          <span class="guide-chev">▾</span>
+        </button>
+        <div class="section-expand-panel" id="guideDataPanel">
+          <ul class="guide-list">
+            <li>
+              <span class="guide-item-title">Data disimpan di hape</span>
+              Hapus data browser atau ganti hape = data hilang.
+            </li>
+            <li>
+              <span class="guide-item-title">Backup</span>
+              <strong>Olah Data → Export data</strong>. Lakukan tiap tanggal 15 dan akhir bulan, simpan filenya di tempat aman. Balikin lewat <strong>Import data</strong>.
+            </li>
+            <li>
+              <span class="guide-item-title">PIN</span>
+              Buat nutup angka gaji. Catat baik-baik, PIN nggak ikut di file backup.
+            </li>
+            <li>
+              <span class="guide-item-title">Lonceng & update</span>
+              Lonceng ngingetin yang belum diisi, jadwal backup, dan versi baru. Kalau ada versi baru, tap <strong>Update sekarang</strong>.
             </li>
           </ul>
         </div>
