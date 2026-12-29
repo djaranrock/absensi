@@ -3,7 +3,7 @@
       const ySel = document.getElementById("yearSelect");
       mSel.innerHTML = MONTHS.map((m, idx) => `<option value="${idx}">${m}</option>`).join("");
       ySel.innerHTML = "";
-      for (let y = 2024; y <= 2030; y++) {
+      for (let y = 2024; y <= new Date().getFullYear() + 5; y++) {
         ySel.innerHTML += `<option value="${y}">${y}</option>`;
       }
       mSel.value = appState.month;
@@ -237,6 +237,8 @@
       } else {
         holEl.innerHTML = `<div>Tidak ada libur nasional atau keterangan tanggal tercatat di ${MONTHS[m]} ${y}.</div>`;
       }
+      // tahun yang daftar liburnya belum diisi: kasih tahu, biar hitungannya tidak dikira final
+      if (!Object.keys(HOLIDAYS_ID).some((t) => t.startsWith(`${y}-`))) holEl.innerHTML = `<div class="cal-note-item"><div>Libur nasional ${y} belum ada</div></div>` + (monthItems.length ? holEl.innerHTML : "");
     }
 
     function populateShiftOptionsForDate(dateKey, preferredShift) {

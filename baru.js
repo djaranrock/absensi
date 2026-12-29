@@ -184,7 +184,7 @@ function minggu(k) {
     const siklus = computeCutiCycleTimeline(k);
     kanan.innerHTML = `<div class="info kJam"><b class="jdl">${tgl}</b><div class="besar">${isiJam}</div><div class="br">${stat === "-" ? "<span></span>" : `<i class="pil ${stat}">${stat}</i>`}${/^[+-]\d/.test(angkaJam) ? `<b class="${angkaJam[0] === "-" ? "kurang" : "lebih"}">${angkaJam} jam</b>` : ""}</div></div>
       <div class="info kShift"><div class="br"><b class="jdl">${regu}</b>${shift ? `<i class="pil ${shift}">${shift}</i>` : ""}</div><div class="besar">${jam === "–" && stat === "OFF" ? "Libur" : jam}</div><div></div></div>
-      <div class="info kTgl"><b class="jdl">${meta.note ? aman(meta.note) : hari}</b><small>${meta.note ? hari : HOLIDAYS_ID[k] ? aman(HOLIDAYS_ID[k]) : e && e.note ? aman(e.note) : "Belum ada catatan"}</small></div>
+      <div class="info kTgl"><b class="jdl">${meta.note ? aman(meta.note) : hari}</b><small>${meta.note ? hari : HOLIDAYS_ID[k] ? aman(HOLIDAYS_ID[k]) : e && e.note ? aman(e.note) : Object.keys(HOLIDAYS_ID).some((t) => t.startsWith(`${sel.getFullYear()}-`)) ? "Belum ada catatan" : `Libur nasional ${sel.getFullYear()} belum ada`}</small></div>
       <div class="info kCuti">${batang(`CT ${getCutiCycleYearForDateKey(k, turun)}`, ct, Math.max(12, siklus.cycleQuota), true)}${batang("CB", cb.sisa, 15, Boolean(cb.turun))}</div>`;
     const nav = document.querySelector('.nav-btn[data-target="view-calendar"]').getBoundingClientRect();
     if (!nav.width || !view.offsetWidth) return; // tab lain sedang dibuka: jangan diukur
