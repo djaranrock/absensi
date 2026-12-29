@@ -176,13 +176,16 @@ function minggu(k) {
     const tgl = `${(sebulan ? HARI[sel.getDay()].slice(0, 3) : HARI[sel.getDay()])}, ${sel.getDate()} ${MONTHS[sel.getMonth()].slice(0, 3)}`;
     const angkaJam = nilai(k)[0], regu = { SHIFT_A: "Shift A", SHIFT_B: "Shift B" }[(appState.shiftPlanner || {}).appliedLabel] || "Non Shift";
     const meta = (appState.dateMeta || {})[k] || {};
-    const hari = { OFF: "OFF", CT: "Cuti Tahunan", CB: "Cuti Besar", BC: "Bon Cuti", S: "Sakit", PM: "Permisi", MK: "Mangkir" }[stat] || "Workday";
-    const batang = (nama, sisa, jatah, ada) => `<div><div class="br"><b>${nama}</b><span>${ada ? `<b class="angka">${sisa}</b> hari` : "belum diisi"}</span></div><div class="btg"><i style="width:${ada && jatah > 0 ? Math.max(0, Math.min(100, (sisa / jatah) * 100)) : 0}%"></i></div></div>`;
+    const libur = HOLIDAYS_ID[k] ? (/cuti bersama/i.test(HOLIDAYS_ID[k]) ? "Cuti Bersama" : "Libur Nasional") : "";
+    const izin = { CT: "Cuti Tahunan", CB: "Cuti Besar", BC: "Bon Cuti", S: "Sakit", PM: "Permisi", MK: "Mangkir" }[stat];
+    const hari = libur || (merah(k) || stat === "OFF" ? "OFF" : "Workday");
+    const isiJam = rentang !== "–" ? rentang : izin || (stat === "OFF" ? (e ? "Masuk hari libur" : libur || "Libur") : "Belum diisi");
+    const batang = (nama, sisa, jatah, ada) => `<div><div class="br"><b>${nama}</b><span>${ada ? `<b class="angka">${sisa}</b> / ${jatah} hari` : "belum diisi"}</span></div><div class="btg"><i style="width:${ada && jatah > 0 ? Math.max(0, Math.min(100, (sisa / jatah) * 100)) : 0}%"></i></div></div>`;
     const siklus = computeCutiCycleTimeline(k);
-    kanan.innerHTML = `<div class="info kJam"><b class="jdl">${tgl}</b><div class="besar">${rentang === "–" ? "Belum diisi" : rentang}</div><div class="br">${stat === "-" ? "<span></span>" : `<i class="pil ${stat}">${stat}</i>`}${/^[+-]\d/.test(angkaJam) ? `<b class="${angkaJam[0] === "-" ? "kurang" : "lebih"}">${angkaJam} jam</b>` : ""}</div></div>
-      <div class="info kShift"><div class="br"><b class="jdl">${regu}</b>${shift ? `<i class="pil ${shift}">${shift}</i>` : ""}</div><div class="besar">${jam}</div><div></div></div>
-      <div class="info kTgl"><b class="jdl">${meta.note ? aman(meta.note) : HOLIDAYS_ID[k] ? aman(HOLIDAYS_ID[k]) : hari}</b><small>${meta.note || HOLIDAYS_ID[k] ? hari : e && e.note ? aman(e.note) : "Belum ada catatan"}</small></div>
-      <div class="info kCuti">${batang(`CT ${getCutiCycleYearForDateKey(k, turun)}`, ct, siklus.cycleQuota, true)}${batang("CB", cb.sisa, 15, Boolean(cb.turun))}</div>`;
+    kanan.innerHTML = `<div class="info kJam"><b class="jdl">${tgl}</b><div class="besar">${isiJam}</div><div class="br">${stat === "-" ? "<span></span>" : `<i class="pil ${stat}">${stat}</i>`}${/^[+-]\d/.test(angkaJam) ? `<b class="${angkaJam[0] === "-" ? "kurang" : "lebih"}">${angkaJam} jam</b>` : ""}</div></div>
+      <div class="info kShift"><div class="br"><b class="jdl">${regu}</b>${shift ? `<i class="pil ${shift}">${shift}</i>` : ""}</div><div class="besar">${jam === "–" && stat === "OFF" ? "Libur" : jam}</div><div></div></div>
+      <div class="info kTgl"><b class="jdl">${meta.note ? aman(meta.note) : hari}</b><small>${meta.note ? hari : HOLIDAYS_ID[k] ? aman(HOLIDAYS_ID[k]) : e && e.note ? aman(e.note) : "Belum ada catatan"}</small></div>
+      <div class="info kCuti">${batang(`CT ${getCutiCycleYearForDateKey(k, turun)}`, ct, Math.max(12, siklus.cycleQuota), true)}${batang("CB", cb.sisa, 15, Boolean(cb.turun))}</div>`;
     const nav = document.querySelector('.nav-btn[data-target="view-calendar"]').getBoundingClientRect();
     if (!nav.width || !view.offsetWidth) return; // tab lain sedang dibuka: jangan diukur
     const sisa = document.querySelector(".bottom-nav").getBoundingClientRect().top - (dua.getBoundingClientRect().top + scrollY) - 8;
