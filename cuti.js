@@ -501,7 +501,7 @@
       const cd = ensureCutiData();
       const hakSelect = document.getElementById("cutiHakSelect");
       if (!hakSelect) return;
-      const refKey = appState.selectedDate || getTodayDateKey();
+      const refKey = window.cutiAcuan?.() || appState.selectedDate || getTodayDateKey();
       const activeCycleYear = getCutiCycleYearForDateKey(refKey, cd.turunDate || "");
       const rawStr = String(hakSelect.value ?? "").trim();
       const cleanVal = rawStr === "" ? 12 : Math.max(0, Math.floor(Number(rawStr) || 0));
@@ -569,7 +569,7 @@
 
     function executeResetCutiCycle() {
       const cd = ensureCutiData();
-      const refKey = appState.selectedDate || formatDateKey(appState.year, appState.month, 1);
+      const refKey = window.cutiAcuan?.() || appState.selectedDate || formatDateKey(appState.year, appState.month, 1);
       const range = getActiveCutiCycleRange(refKey);
       const activeCycleYear = getCutiCycleYearForDateKey(refKey, cd.turunDate || "");
 
@@ -601,7 +601,7 @@
     }
 
     function resetCutiForSelectedYear() {
-      const refKey = appState.selectedDate || formatDateKey(appState.year, appState.month, 1);
+      const refKey = window.cutiAcuan?.() || appState.selectedDate || formatDateKey(appState.year, appState.month, 1);
       const range = getActiveCutiCycleRange(refKey);
       const overlay = document.getElementById("cutiCardConfirmOverlay");
       const descEl = document.getElementById("cutiConfirmCycleDesc");

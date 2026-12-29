@@ -405,3 +405,8 @@ body > .sheet.kananSaja.open { display:flex; flex-direction:column; }
 
 /* mode mingguan pas satu layar: halaman tidak bisa digeser-geser */
 body:has(#view-calendar.active.mingguan) { padding-bottom: calc(env(safe-area-inset-bottom) + 50px); }
+
+/* tombol yang pop-up-nya lagi kebuka */
+.duaKolom .kiri > button.dipilih { background:var(--accent); border-color:var(--accent); color:#06101f; }
+.duaKolom .kiri > button.dipilih .ubin svg, .duaKolom .kiri > button.dipilih .ubin span { color:#06101f !important; }
+.cariCuti button:disabled { background:#263250; color:#8b97b5; }

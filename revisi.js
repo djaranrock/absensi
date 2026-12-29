@@ -46,7 +46,7 @@ function showKpiJobs(k) {
     if (!terbuka || !kartu) return;
     document.body.style.paddingBottom = "";
     Object.assign(terbuka.style, { left: "", right: "", zoom: "", height: "" });
-    back.style.bottom = "";
+    back.style.bottom = back.style.clipPath = "";
     terbuka.classList.remove("kananSaja");
     scrollTo({ top: 0, behavior: "instant" });
     const dua = document.querySelector("#view-calendar.mingguan .kanan");
@@ -63,6 +63,9 @@ function showKpiJobs(k) {
       terbuka.style.height = terbuka.style.maxHeight = ruang / z + "px";
       back.style.bottom = (innerHeight - bawah) + "px";
       back.style.background = "transparent";
+      // lubangi tirai di kolom tombol, biar bisa langsung pindah pop-up
+      const x = r.left - 2 + "px", y = r.top + "px";
+      back.style.clipPath = `polygon(0 0, 100% 0, 100% 100%, ${x} 100%, ${x} ${y}, 0 ${y})`;
       return;
     }
     const ruang = innerHeight - kartu.getBoundingClientRect().top - 10, butuh = terbuka.scrollHeight + 2;
@@ -82,6 +85,22 @@ function showKpiJobs(k) {
   // isi pop-up berubah (tab, pengaturan): ukur ulang
   document.addEventListener("toggle", () => requestAnimationFrame(atur), true);
   document.addEventListener("click", (e) => { if (e.target.closest(".sheet .mode")) requestAnimationFrame(atur); });
+  const daftar = [];
+  // satu pop-up saja: yang baru dibuka menang, yang lama ditutup
+  function cocokkan() {
+    const buka = daftar.filter((d) => d.panel.classList.contains("open"));
+    const baru = buka.find((d) => d.btn !== aktif) || buka[0];
+    daftar.forEach((d) => $(d.id === "toggleJamKerjaBtn" ? "tombolJam" : d.id)?.classList.toggle("dipilih", d === baru));
+    if (baru && baru.btn !== aktif) {
+      const lama = aktif;
+      aktif = baru.btn; terbuka = baru.panel; back.classList.add("on");
+      if (!lama) history.pushState({ sheet: 1 }, "");
+      requestAnimationFrame(atur);
+    } else if (!baru && aktif) {
+      aktif = null; terbuka = null; document.body.style.paddingBottom = ""; back.classList.remove("on");
+      if (history.state && history.state.sheet) history.back();
+    }
+  }
   [["toggleCalEditBtn", "Edit Tanggal"], ["toggleCalShiftBtn", "Atur Shift"], ["toggleJamKerjaBtn", "Jam Kerja"], ["toggleCalCutiBtn", "Cuti"]].forEach(([id, judul]) => {
     const btn = $(id), wrap = btn.closest(".cal-edit-wrap, .cal-shift-wrap, .card");
     let panel = wrap.querySelector(".cal-edit-panel, .cal-shift-panel, .section-expand-panel");
@@ -108,11 +127,9 @@ function showKpiJobs(k) {
     grid.append(btn);
     document.body.append(panel);
     wrap.style.display = "none";
-    new MutationObserver(() => {
-      const buka = panel.classList.contains("open");
-      if (buka && aktif !== btn) { aktif = btn; terbuka = panel; back.classList.add("on"); history.pushState({ sheet: 1 }, ""); requestAnimationFrame(atur); }
-      else if (!buka && aktif === btn) { aktif = null; terbuka = null; document.body.style.paddingBottom = ""; back.classList.remove("on"); if (history.state && history.state.sheet) history.back(); }
-    }).observe(panel, { attributes: true, attributeFilter: ["class"] });
+    daftar.push({ id, btn, panel });
+    // ditunda sebentar: panel Cuti menyusul tombolnya, jangan dikira semua sudah tertutup
+    new MutationObserver(() => setTimeout(cocokkan)).observe(panel, { attributes: true, attributeFilter: ["class"] });
   });
   back.onclick = () => aktif && aktif.click();
   document.querySelector(".bottom-nav").addEventListener("click", () => aktif && aktif.click(), true);

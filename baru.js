@@ -667,13 +667,28 @@ function minggu(k) {
     riwayat = daftar.slice().reverse();
     if (posisi >= riwayat.length) posisi = -1;
     const x = riwayat[posisi], n = riwayat.length;
-    const isiTengah = !n ? "<span>Belum ada pemakaian.</span>"
+    const isiTengah = !n ? `<span>Belum ada cuti di ${tab === "T" ? pilih : "Cuti Besar"}.</span>`
       : x ? `<b>${tgl(x[0])}</b><small>${x[1].leaveType} · pemakaian ${posisi + 1} dari ${n}</small>`
       : `<b>${n} pemakaian</b><small>Tekan panah buat cari</small>`;
     const panah = (arah, label, path) => `<button type="button" data-cari="${arah}" aria-label="${label}" ${n ? "" : "disabled"}>${ikonSvg(path, 3)}</button>`;
     return `<div class="riwayat"><b>${judul}</b><div class="cariCuti">${panah(-1, "Cuti sebelumnya", "M15 5l-7 7 7 7")}<div>${isiTengah}</div>${panah(1, "Cuti berikutnya", "M9 5l7 7-7 7")}</div></div>`;
   }
   const kartu = (sisa, dari, judul, label, ket) => `<div class="heroCuti"><div class="hr"><div><b>${sisa}</b> / ${dari} hari tersisa</div><span>${label}</span></div><small>${judul}${ket}</small><span class="bar"><i style="width:${Math.max(0, Math.min(100, (sisa / dari) * 100))}%"></i></span></div>`;
+  // form pengaturan ikut tahun yang dipilih (bukan tahun tanggal kalender)
+  window.cutiAcuan = () => (sheet.classList.contains("open") && tab === "T" && pilih ? acuan(pilih) : null);
+  function isiForm() {
+    if (tab !== "T" || !pilih) return;
+    const hak = $("cutiHakSelect"), label = document.querySelector('label[for="cutiHakSelect"]');
+    label.textContent = `Hak Cuti ${pilih} (Default 12)`;
+    if (document.activeElement !== hak) hak.value = String(getEffectiveHakCutiForCycleYear(pilih));
+    syncHakCutiInputVisual(pilih, hak.value);
+    if (!t()) return;
+    const tl = computeCutiCycleTimeline(acuan(pilih));
+    $("cutiTurunDisplayBox").textContent = formatReadableDateStr(tl.hasCycle ? tl.cycleStart : t(), false, false);
+    $("cutiMasaBerlakuBox").textContent = `s.d. ${formatReadableDateStr(tl.hasCycle ? tl.cycleEnd : akhirBerlaku(t(), 11), false, true)}`;
+  }
+  const sinkronAsli = syncCutiUI;
+  syncCutiUI = function (...a) { sinkronAsli.apply(this, a); if (sheet.classList.contains("open")) isiForm(); };
   function gambar() {
     const hari = getTodayDateKey(), aktif = getCutiCycleYearForDateKey(hari, t());
     if (!pilih) pilih = aktif;
@@ -693,6 +708,7 @@ function minggu(k) {
       isi += cari(cutiEntri().filter(([, e]) => e.leaveType === "CB"), "Riwayat");
     }
     atas.innerHTML = isi;
+    isiForm();
     sheet.classList.toggle("tabT", tab === "T");
     sheet.classList.toggle("tabB", tab === "B");
   }
@@ -700,7 +716,7 @@ function minggu(k) {
     const b = ev.target.closest("button");
     if (!b) return;
     ev.stopPropagation();
-    if (b.dataset.tab) { tab = b.dataset.tab; posisi = -1; gambar(); }
+    if (b.dataset.tab) { tab = b.dataset.tab; posisi = -1; gambar(); syncCutiUI(); }
     else if (b.dataset.th) { pilih = Number(b.dataset.th); posisi = -1; gambar(); }
     else if (b.dataset.cari && riwayat.length) {
       const arah = Number(b.dataset.cari), n = riwayat.length;
@@ -716,6 +732,7 @@ function minggu(k) {
   new MutationObserver(() => {
     const buka = sheet.classList.contains("open");
     if (buka && !terbuka) { pilih = 0; posisi = -1; gambar(); }
+    else if (!buka && terbuka) sinkronAsli();
     terbuka = buka;
   }).observe(sheet, { attributes: true, attributeFilter: ["class"] });
 })();
