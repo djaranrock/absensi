@@ -231,6 +231,10 @@ function minggu(k) {
     const hasil = [], now = new Date();
     const banner = $("pwaBannerBaru");
     if (banner) hasil.push(["Update tersedia", "Versi baru app udah siap.", "Update sekarang", () => banner.querySelector("button").click()]);
+    // pengingat libur nasional: mulai 15 September, hilang sendiri kalau daftarnya sudah diisi
+    const thn = now.getFullYear(), sudahAda = (y) => Object.keys(HOLIDAYS_ID).some((k) => k.startsWith(`${y}-`));
+    const cari = !sudahAda(thn) ? thn : now >= new Date(thn, 8, 15) && !sudahAda(thn + 1) ? thn + 1 : 0;
+    if (cari) hasil.push([`Libur nasional ${cari} belum ada`, "Cari SKB 3 Menteri, lalu update aplikasi.", "Oke", () => {}]);
     const adaData = Object.keys(appState.entries || {}).length > 0;
     if (!adaData) return hasil;
     // jadwal backup terakhir yang sudah lewat: tanggal 15 atau akhir bulan
