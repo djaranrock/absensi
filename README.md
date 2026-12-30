@@ -46,7 +46,7 @@ Wajar kalau kamu ragu memasang aplikasi dari link yang belum kamu kenal. Di bawa
 #### Langkah 1: Berikan kodenya ke AI
 
 File yang perlu dicek: `index.html`, `sw.js`, `manifest.json`, `galat.js`, `data.js`, `backup.js`, `aturan.js`, `cuti.js`, `kalender.js`, `slip.js`, `job.js`, `kpi.js`, `app.js`, `baru.js`, `revisi.js`.
-(`style.css` dan `baru.css` hanya tampilan, dan file `.png` hanya gambar ikon.)
+(`warna.css`, `style.css` dan `baru.css` hanya tampilan, dan file `.png` hanya gambar ikon.)
 
 **Cara A: kalau AI-mu bisa membuka link.** Berikan link mentah (raw) tiap file. Bentuknya:
 
@@ -103,7 +103,7 @@ Buka satu file di GitHub, lalu pakai **Cari di halaman** dari menu browser (titi
 | `cookie`, `geolocation` | Tidak ada |
 | `indexedDB` | Hanya di `data.js`, tempat data disimpan di hape |
 
-Hasil di atas berlaku untuk versi sekarang (`pwa-59`). Kalau aplikasi diperbarui, angkanya bisa berubah.
+Hasil di atas berlaku untuk versi sekarang (`pwa-60`). Kalau aplikasi diperbarui, angkanya bisa berubah.
 
 </details>
 
@@ -181,6 +181,7 @@ Semua file ada di satu folder (tanpa subfolder) supaya mudah diunggah dari hape.
 | File | Isi |
 |---|---|
 | `index.html` | Kerangka halaman |
+| `warna.css` | Semua warna. Warna pokok tema: `--pokok` |
 | `style.css` | Seluruh tampilan |
 | `galat.js` | Kotak galat merah di layar |
 | `aturan.js` | Hari libur, tarif dan gaji, shift, status, minggu ISO, hitung jam |
@@ -201,7 +202,7 @@ Semua file ada di satu folder (tanpa subfolder) supaya mudah diunggah dari hape.
 ### Cara update
 
 1. Di GitHub: **Add file → Upload files**, unggah file yang berubah (nama sama otomatis menimpa), lalu **Commit changes**.
-2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-59";` (jadi `pwa-60`, `pwa-61`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
+2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-60";` (jadi `pwa-61`, `pwa-62`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
 3. Kalau menambah file baru, tambahkan juga namanya ke daftar `FILE_APP` di `sw.js` dan ke `index.html`.
 4. Kalau suatu hari menambah fitur yang memakai internet atau meminta izin hape, **perbarui bagian "Apakah aplikasi ini aman?"** di README ini, supaya penjelasannya tetap jujur. Angka di tabel "Cara cek manual" juga ikut dicek ulang.
 

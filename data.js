@@ -400,7 +400,7 @@
     (function mulaiApp() {
       const lapis = document.createElement("div");
       lapis.id = "lapisMemuat";
-      lapis.style.cssText = "position:fixed;inset:0;z-index:99997;background:#070b14;color:#94a3b8;" +
+      lapis.style.cssText = "position:fixed;inset:0;z-index:99997;background:var(--dasar);color:var(--netral-65);" +
         "display:flex;align-items:center;justify-content:center;font:600 14px -apple-system,BlinkMacSystemFont,Roboto,sans-serif";
       lapis.textContent = "Memuat data…";
       document.body.appendChild(lapis);

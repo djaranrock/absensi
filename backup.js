@@ -252,8 +252,8 @@ function tampilkanPengingat() {
   const hari = Math.max(HARI_PENGINGAT_BACKUP, Math.floor((Date.now() - acuan) / 86400000));
   const b = document.createElement("div");
   b.id = "pengingatBackup";
-  b.style.cssText = "position:fixed;left:10px;right:10px;bottom:84px;z-index:99996;background:#1e293b;" +
-    "color:#f1f5f9;border:1px solid #fbbf24;border-radius:12px;padding:10px 12px;" +
+  b.style.cssText = "position:fixed;left:10px;right:10px;bottom:84px;z-index:99996;background:var(--netral-17);" +
+    "color:var(--netral-96-2);border:1px solid var(--kuning);border-radius:12px;padding:10px 12px;" +
     "font:600 13px -apple-system,BlinkMacSystemFont,Roboto,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)";
   const t = document.createElement("div");
   t.textContent = (info.backupTerakhir
@@ -266,7 +266,7 @@ function tampilkanPengingat() {
   const ya = document.createElement("button");
   ya.id = "pengingatBackupYa";
   ya.textContent = "Backup sekarang";
-  ya.style.cssText = "background:#fbbf24;color:#1e293b;border:0;border-radius:8px;padding:7px 12px;font-weight:700";
+  ya.style.cssText = "background:var(--kuning);color:var(--netral-17);border:0;border-radius:8px;padding:7px 12px;font-weight:700";
   ya.onclick = async () => {
     ya.disabled = true;
     try {
@@ -282,7 +282,7 @@ function tampilkanPengingat() {
   const nanti = document.createElement("button");
   nanti.id = "pengingatBackupNanti";
   nanti.textContent = "Nanti";
-  nanti.style.cssText = "background:transparent;color:#f1f5f9;border:1px solid #64748b;border-radius:8px;padding:7px 12px;font-weight:700";
+  nanti.style.cssText = "background:transparent;color:var(--netral-96-2);border:1px solid var(--netral-47);border-radius:8px;padding:7px 12px;font-weight:700";
   nanti.onclick = async () => {
     await ubahInfo({ ingatkanLagi: new Date(Date.now() + HARI_TUNDA_PENGINGAT * 86400000).toISOString() });
     sembunyikanPengingat();
