@@ -453,7 +453,6 @@
       const cbMasaBox = document.getElementById("cbMasaBerlakuBox");
       const cbHakBox = document.getElementById("cbHakBox");
       const cbSisaBox = document.getElementById("cbSisaBox");
-      const cbReasonBox = document.getElementById("cbReasonInfoBox");
 
       if (cbTurunInput) cbTurunInput.value = cbStat.turun || "";
       if (cbTurunDisplay) {
@@ -470,19 +469,6 @@
       }
       if (cbHakBox) cbHakBox.textContent = "15";
       if (cbSisaBox) cbSisaBox.textContent = cbStat.statusLabel;
-      if (cbReasonBox) {
-        if (!cbStat.turun) {
-          cbReasonBox.textContent = "CB disembunyikan: Tanggal turun CB belum diinput (sisa tampil 0).";
-        } else if (cbStat.statusReason === "before_start") {
-          cbReasonBox.textContent = `CB disembunyikan: Tanggal ${formatYearOnlyLabel(cbStat.acuan)} belum masuk tanggal turun ${formatYearOnlyLabel(cbStat.turun)}.`;
-        } else if (cbStat.statusReason === "expired") {
-          cbReasonBox.textContent = `CB disembunyikan: Tanggal ${formatYearOnlyLabel(cbStat.acuan)} melewati masa berlaku ${formatYearOnlyLabel(cbStat.berlaku)}.`;
-        } else if (cbStat.statusReason === "exhausted") {
-          cbReasonBox.textContent = "CB disembunyikan: Kuota 15 hari sudah habis terpakai (sisa 0).";
-        } else {
-          cbReasonBox.textContent = `CB aktif (${formatYearOnlyLabel(cbStat.turun)} s.d. ${formatYearOnlyLabel(cbStat.berlaku)}) • Terpakai ${cbStat.usedInWindow}/15.`;
-        }
-      }
 
       if (summaryBadge) {
         const ctText = activeMasa

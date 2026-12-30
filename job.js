@@ -548,7 +548,7 @@
               <div class="${cardClasses.join(" ")}" data-job-id="${escapeAttr(rid)}"${globalSearch ? ` data-job-date="${escapeAttr(dKey)}"` : ""}>
                 <div class="job434-hdr" data-job-hdr="${escapeAttr(rid)}">
                   <div class="job434-num${globalSearch ? " job434-date-badge" : ""}">${globalSearch ? escapeAttr(formatReadableDateStr(dKey, true, false)) : (idx + 1)}</div>
-                  <input type="text" class="job434-hdr-inp" data-job-id="${escapeAttr(rid)}" data-field="wo" value="${escapeAttr(row.wo || "")}" placeholder="WO" inputmode="numeric" ${isExp ? "" : "readonly"} />
+                  <input type="text" class="job434-hdr-inp" data-job-id="${escapeAttr(rid)}" data-field="wo" value="${escapeAttr(row.wo || "")}" placeholder="WO" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase;" ${isExp ? "" : "readonly"} />
                   <input type="text" class="job434-hdr-inp" style="text-transform:uppercase;" data-job-id="${escapeAttr(rid)}" data-field="item" value="${escapeAttr(itemUpper)}" placeholder="ITEM DESC" ${isExp ? "" : "readonly"} />
                   <b class="job434-jam">${escapeAttr(actStr || "0")} jam</b>
                   <div class="job434-tick-slot">
@@ -778,7 +778,15 @@
           const targetRow = rows.find(r => String(r.id) === jid);
           if (!targetRow) return;
 
-          if (field === "wo" || field === "pcs") {
+          if (field === "wo") {
+            const woVal = String(inp.value || "").toUpperCase().replace(/[^A-Z0-9\-\/. ]+/g, "");
+            if (inp.value !== woVal) {
+              const pos = Math.max(0, inp.selectionStart - (inp.value.length - woVal.length));
+              inp.value = woVal;
+              inp.setSelectionRange(pos, pos);
+            }
+            targetRow.wo = woVal;
+          } else if (field === "pcs") {
             const digitsOnly = String(inp.value || "").replace(/\D+/g, "");
             if (inp.value !== digitsOnly) {
               inp.value = digitsOnly;

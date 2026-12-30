@@ -62,7 +62,10 @@
             <div class="form-grid">
               <div class="field">
                 <label for="calEditDaySelect">Tanggal</label>
-                <select id="calEditDaySelect"></select>
+                <div class="cuti-date-input-wrap">
+                  <div class="cuti-quota-box cuti-date-display" id="calEditDayBox"></div>
+                  <input type="date" id="calEditDaySelect" class="cuti-native-date-overlay" aria-label="Tanggal" />
+                </div>
               </div>
               <div class="field">
                 <label for="dateColorSelect">Warna Tanggal</label>
@@ -303,7 +306,6 @@
               </div>
             </div>
 
-            <div class="cb-status-note" id="cbReasonInfoBox">CB belum aktif (belum diinput tanggal turun).</div>
 
             <div class="cuti-action-btn-row">
               <button type="button" class="btn btn-primary" id="saveCbRuleBtn">Simpan</button>

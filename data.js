@@ -373,10 +373,12 @@
           _sig.clear();
           const asal = adaLama ? "localStorage" : "baru";
           const infoBaru = { k: "info", versiData: VERSI_DATA, asal, dibuat: new Date().toISOString() };
+          // potret data yang ditulis: tampilan bisa menambah isian bawaan saat proses simpan masih jalan
+          const ditulis = kanon(JSON.parse(JSON.stringify(appState)));
           await tulisPerubahan(infoBaru);
           _info = infoBaru;
           const cek = susunDariDb(await idbBacaSemua(_db));
-          if (kanon(cek) !== kanon(JSON.parse(JSON.stringify(appState)))) {
+          if (kanon(cek) !== ditulis) {
             throw new Error("Pemeriksaan hasil pemindahan data gagal");
           }
           statusPenyimpanan.asal = asal;

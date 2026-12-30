@@ -457,3 +457,6 @@ body:has(#view-info.active) header { display:none; }
 #view-info .section-expand-card { padding:0; margin-bottom:8px; background:var(--netral-13-3); border:0; border-radius:15px; box-shadow:none; }
 #view-info .section-expand-card > .section-expand-toggle { background:none; border:0; margin:0; }
 #view-info .section-expand-panel { margin:0 8px 8px; }
+
+/* Edit Tanggal: kotak tanggal disamakan dengan pilihan di sebelahnya */
+#calEditDayBox { max-height:47px !important; box-sizing:border-box; height:47px !important; min-height:47px !important; padding:0 8px !important; font-size:13px !important; font-weight:400; white-space:nowrap; background:color-mix(in srgb, var(--dasar) 85%, var(--surface)); }

@@ -363,27 +363,37 @@
     }
 
     function getCalEditDateKey() {
-      const daySel = document.getElementById("calEditDaySelect");
-      const d = Number(daySel && daySel.value) || Number((appState.selectedDate || "2026-12-05").split("-")[2]) || 1;
+      const inp = document.getElementById("calEditDaySelect");
+      const picked = Number(((inp && inp.value) || "").split("-")[2]);
+      const d = picked || Number((appState.selectedDate || "2026-12-05").split("-")[2]) || 1;
       const maxD = new Date(appState.year, appState.month + 1, 0).getDate();
-      const clamped = Math.min(Math.max(1, d), maxD);
-      return formatDateKey(appState.year, appState.month, clamped);
+      return formatDateKey(appState.year, appState.month, Math.min(Math.max(1, d), maxD));
+    }
+
+    function showCalEditDay() {
+      const box = document.getElementById("calEditDayBox");
+      if (!box) return;
+      const [y, m, d] = getCalEditDateKey().split("-").map(Number);
+      box.textContent = `${d} ${MONTHS[m - 1].slice(0, 3)} ${y}`;
     }
 
     function populateCalEditDayOptions(preferredDay) {
-      const daySel = document.getElementById("calEditDaySelect");
-      if (!daySel) return;
+      const inp = document.getElementById("calEditDaySelect");
+      if (!inp) return;
       const totalDays = new Date(appState.year, appState.month + 1, 0).getDate();
       const selDay = preferredDay || Number((appState.selectedDate || "2026-12-05").split("-")[2]) || 1;
-      let opts = "";
-      for (let d = 1; d <= totalDays; d++) {
-        opts += `<option value="${d}">${d} ${MONTHS[appState.month]} ${appState.year}</option>`;
-      }
-      daySel.innerHTML = opts;
-      daySel.value = String(Math.min(Math.max(1, selDay), totalDays));
+      inp.min = formatDateKey(appState.year, appState.month, 1);
+      inp.max = formatDateKey(appState.year, appState.month, totalDays);
+      inp.value = formatDateKey(appState.year, appState.month, Math.min(Math.max(1, selDay), totalDays));
+      inp.onclick = () => { try { inp.showPicker(); } catch (err) {} };
+      showCalEditDay();
     }
 
     function syncCalEditPanel() {
+      const inp = document.getElementById("calEditDaySelect");
+      // tombol "hapus" di kalender hape mengosongkan isian: kembalikan ke tanggal terpilih
+      if (inp && !inp.value) inp.value = getCalEditDateKey();
+      showCalEditDay();
       const key = getCalEditDateKey();
       const [y, m, d] = key.split("-").map(Number);
       const badge = document.getElementById("calEditTargetBadge");
