@@ -1,0 +1,315 @@
+/* Pilihan tema. Malam = warna bawaan di warna.css. */
+:root[data-tema="terang"] {
+  color-scheme: light;
+  --dasar: #f6f7fb; --nuansa: #ffffff; --teks: #0f172a; --pokok: #0369b1; --pokok-2: #4f46e5;
+  --di-pokok: #ffffff; --di-pokok-2: #ffffff; --di-pokok-3: #ffffff;
+  --hero-1: #2453d6; --hero-tengah: #4a41cf; --hero-2: #6d35c9;
+  --khusus-4ade80: #11703a; --khusus-f87171: #c01c34; --hijau-80: #11703a;
+  --hijau: #11703a; --merah: #c01c34; --kuning: #9a5300; --oranye: #a84d08; --ungu: #7332c4;
+  --shadow-card: 0 6px 18px -12px rgba(0, 0, 0, 0.28);
+  --border: color-mix(in srgb, var(--teks) 16%, transparent);
+  --netral-10: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-10-2: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-10-3: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-11: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-2: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-3: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-4: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-5: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-12: color-mix(in srgb, var(--teks) 1.5%, var(--nuansa));
+  --netral-12-2: color-mix(in srgb, var(--teks) 1.5%, var(--nuansa));
+  --netral-13: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-13-2: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-13-3: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-14: color-mix(in srgb, var(--teks) 2.5%, var(--nuansa));
+  --netral-15: color-mix(in srgb, var(--teks) 3.0%, var(--nuansa));
+  --netral-15-2: color-mix(in srgb, var(--teks) 3.0%, var(--nuansa));
+  --netral-16: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-2: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-3: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-4: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-17: color-mix(in srgb, var(--teks) 4.0%, var(--nuansa));
+  --netral-18: color-mix(in srgb, var(--teks) 4.5%, var(--nuansa));
+  --netral-19: color-mix(in srgb, var(--teks) 5.0%, var(--nuansa));
+  --netral-19-2: color-mix(in srgb, var(--teks) 5.0%, var(--nuansa));
+  --netral-23: color-mix(in srgb, var(--teks) 7.8%, var(--nuansa));
+  --netral-23-2: color-mix(in srgb, var(--teks) 7.8%, var(--nuansa));
+  --netral-25: color-mix(in srgb, var(--teks) 9.6%, var(--nuansa));
+  --netral-27: color-mix(in srgb, var(--teks) 11.4%, var(--nuansa));
+  --netral-28: color-mix(in srgb, var(--teks) 12.3%, var(--nuansa));
+  --netral-28-2: color-mix(in srgb, var(--teks) 12.3%, var(--nuansa));
+  --netral-29: color-mix(in srgb, var(--teks) 13.2%, var(--nuansa));
+  --netral-42: color-mix(in srgb, var(--teks) 24.9%, var(--nuansa));
+  --netral-47: color-mix(in srgb, var(--teks) 55%, var(--dasar));
+  --netral-49: color-mix(in srgb, var(--teks) 55%, var(--dasar));
+  --netral-6: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-6-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-6-3: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-63: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-64: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-65: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-67: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-68: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-7: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-7-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-74: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-8: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-8-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-8-3: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-84: color-mix(in srgb, var(--teks) 88%, var(--dasar));
+  --netral-89: var(--teks);
+  --netral-9: color-mix(in srgb, var(--teks) 0%, var(--nuansa));
+  --netral-90: var(--teks);
+  --netral-90-2: var(--teks);
+  --netral-94: var(--teks);
+  --netral-96: var(--teks);
+  --netral-96-2: var(--teks);
+}
+:root[data-tema="autumn"] {
+  color-scheme: light;
+  --dasar: #f7efe4; --nuansa: #fbf3e8; --teks: #3a1f12; --pokok: #b8420f; --pokok-2: #9a3412;
+  --di-pokok: #ffffff; --di-pokok-2: #ffffff; --di-pokok-3: #ffffff;
+  --hero-1: #9f3d17; --hero-tengah: #b4481a; --hero-2: #c2551c;
+  --khusus-4ade80: #11703a; --khusus-f87171: #c01c34; --hijau-80: #11703a;
+  --hijau: #11703a; --merah: #c01c34; --kuning: #9a5300; --oranye: #a84d08; --ungu: #7332c4;
+  --shadow-card: 0 6px 18px -12px rgba(0, 0, 0, 0.28);
+  --border: color-mix(in srgb, var(--teks) 16%, transparent);
+  --netral-10: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-10-2: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-10-3: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-11: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-2: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-3: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-4: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-5: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-12: color-mix(in srgb, var(--teks) 1.5%, var(--nuansa));
+  --netral-12-2: color-mix(in srgb, var(--teks) 1.5%, var(--nuansa));
+  --netral-13: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-13-2: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-13-3: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-14: color-mix(in srgb, var(--teks) 2.5%, var(--nuansa));
+  --netral-15: color-mix(in srgb, var(--teks) 3.0%, var(--nuansa));
+  --netral-15-2: color-mix(in srgb, var(--teks) 3.0%, var(--nuansa));
+  --netral-16: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-2: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-3: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-4: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-17: color-mix(in srgb, var(--teks) 4.0%, var(--nuansa));
+  --netral-18: color-mix(in srgb, var(--teks) 4.5%, var(--nuansa));
+  --netral-19: color-mix(in srgb, var(--teks) 5.0%, var(--nuansa));
+  --netral-19-2: color-mix(in srgb, var(--teks) 5.0%, var(--nuansa));
+  --netral-23: color-mix(in srgb, var(--teks) 7.8%, var(--nuansa));
+  --netral-23-2: color-mix(in srgb, var(--teks) 7.8%, var(--nuansa));
+  --netral-25: color-mix(in srgb, var(--teks) 9.6%, var(--nuansa));
+  --netral-27: color-mix(in srgb, var(--teks) 11.4%, var(--nuansa));
+  --netral-28: color-mix(in srgb, var(--teks) 12.3%, var(--nuansa));
+  --netral-28-2: color-mix(in srgb, var(--teks) 12.3%, var(--nuansa));
+  --netral-29: color-mix(in srgb, var(--teks) 13.2%, var(--nuansa));
+  --netral-42: color-mix(in srgb, var(--teks) 24.9%, var(--nuansa));
+  --netral-47: color-mix(in srgb, var(--teks) 55%, var(--dasar));
+  --netral-49: color-mix(in srgb, var(--teks) 55%, var(--dasar));
+  --netral-6: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-6-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-6-3: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-63: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-64: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-65: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-67: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-68: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-7: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-7-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-74: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-8: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-8-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-8-3: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-84: color-mix(in srgb, var(--teks) 88%, var(--dasar));
+  --netral-89: var(--teks);
+  --netral-9: color-mix(in srgb, var(--teks) 0%, var(--nuansa));
+  --netral-90: var(--teks);
+  --netral-90-2: var(--teks);
+  --netral-94: var(--teks);
+  --netral-96: var(--teks);
+  --netral-96-2: var(--teks);
+}
+:root[data-tema="winter"] {
+  color-scheme: light;
+  --dasar: #b9d1e8; --nuansa: #dbeaf7; --teks: #0b1b3a; --pokok: #1d46c4; --pokok-2: #3730a3;
+  --di-pokok: #ffffff; --di-pokok-2: #ffffff; --di-pokok-3: #ffffff;
+  --hero-1: #1e3a8a; --hero-tengah: #1f4bb8; --hero-2: #2459d8;
+  --khusus-4ade80: #11703a; --khusus-f87171: #c01c34; --hijau-80: #11703a;
+  --hijau: #11703a; --merah: #c01c34; --kuning: #9a5300; --oranye: #a84d08; --ungu: #7332c4;
+  --shadow-card: 0 6px 18px -12px rgba(0, 0, 0, 0.28);
+  --border: color-mix(in srgb, var(--teks) 16%, transparent);
+  --netral-10: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-10-2: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-10-3: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-11: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-2: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-3: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-4: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-5: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-12: color-mix(in srgb, var(--teks) 1.5%, var(--nuansa));
+  --netral-12-2: color-mix(in srgb, var(--teks) 1.5%, var(--nuansa));
+  --netral-13: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-13-2: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-13-3: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-14: color-mix(in srgb, var(--teks) 2.5%, var(--nuansa));
+  --netral-15: color-mix(in srgb, var(--teks) 3.0%, var(--nuansa));
+  --netral-15-2: color-mix(in srgb, var(--teks) 3.0%, var(--nuansa));
+  --netral-16: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-2: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-3: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-4: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-17: color-mix(in srgb, var(--teks) 4.0%, var(--nuansa));
+  --netral-18: color-mix(in srgb, var(--teks) 4.5%, var(--nuansa));
+  --netral-19: color-mix(in srgb, var(--teks) 5.0%, var(--nuansa));
+  --netral-19-2: color-mix(in srgb, var(--teks) 5.0%, var(--nuansa));
+  --netral-23: color-mix(in srgb, var(--teks) 7.8%, var(--nuansa));
+  --netral-23-2: color-mix(in srgb, var(--teks) 7.8%, var(--nuansa));
+  --netral-25: color-mix(in srgb, var(--teks) 9.6%, var(--nuansa));
+  --netral-27: color-mix(in srgb, var(--teks) 11.4%, var(--nuansa));
+  --netral-28: color-mix(in srgb, var(--teks) 12.3%, var(--nuansa));
+  --netral-28-2: color-mix(in srgb, var(--teks) 12.3%, var(--nuansa));
+  --netral-29: color-mix(in srgb, var(--teks) 13.2%, var(--nuansa));
+  --netral-42: color-mix(in srgb, var(--teks) 24.9%, var(--nuansa));
+  --netral-47: color-mix(in srgb, var(--teks) 55%, var(--dasar));
+  --netral-49: color-mix(in srgb, var(--teks) 55%, var(--dasar));
+  --netral-6: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-6-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-6-3: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-63: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-64: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-65: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-67: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-68: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-7: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-7-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-74: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-8: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-8-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-8-3: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-84: color-mix(in srgb, var(--teks) 88%, var(--dasar));
+  --netral-89: var(--teks);
+  --netral-9: color-mix(in srgb, var(--teks) 0%, var(--nuansa));
+  --netral-90: var(--teks);
+  --netral-90-2: var(--teks);
+  --netral-94: var(--teks);
+  --netral-96: var(--teks);
+  --netral-96-2: var(--teks);
+}
+:root[data-tema="daylight"] {
+  color-scheme: light;
+  --dasar: #fdf6e3; --nuansa: #fffdf6; --teks: #2a2010; --pokok: #8a6100; --pokok-2: #92400e;
+  --di-pokok: #ffffff; --di-pokok-2: #ffffff; --di-pokok-3: #ffffff;
+  --hero-1: #ffe07a; --hero-tengah: #fed65c; --hero-2: #fccb3d;
+  --khusus-4ade80: #11703a; --khusus-f87171: #c01c34; --hijau-80: #11703a;
+  --hijau: #11703a; --merah: #c01c34; --kuning: #9a5300; --oranye: #a84d08; --ungu: #7332c4;
+  --shadow-card: 0 6px 18px -12px rgba(0, 0, 0, 0.28);
+  --border: color-mix(in srgb, var(--teks) 16%, transparent);
+  --netral-10: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-10-2: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-10-3: color-mix(in srgb, var(--teks) 0.5%, var(--nuansa));
+  --netral-11: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-2: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-3: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-4: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-11-5: color-mix(in srgb, var(--teks) 1.0%, var(--nuansa));
+  --netral-12: color-mix(in srgb, var(--teks) 1.5%, var(--nuansa));
+  --netral-12-2: color-mix(in srgb, var(--teks) 1.5%, var(--nuansa));
+  --netral-13: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-13-2: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-13-3: color-mix(in srgb, var(--teks) 2.0%, var(--nuansa));
+  --netral-14: color-mix(in srgb, var(--teks) 2.5%, var(--nuansa));
+  --netral-15: color-mix(in srgb, var(--teks) 3.0%, var(--nuansa));
+  --netral-15-2: color-mix(in srgb, var(--teks) 3.0%, var(--nuansa));
+  --netral-16: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-2: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-3: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-16-4: color-mix(in srgb, var(--teks) 3.5%, var(--nuansa));
+  --netral-17: color-mix(in srgb, var(--teks) 4.0%, var(--nuansa));
+  --netral-18: color-mix(in srgb, var(--teks) 4.5%, var(--nuansa));
+  --netral-19: color-mix(in srgb, var(--teks) 5.0%, var(--nuansa));
+  --netral-19-2: color-mix(in srgb, var(--teks) 5.0%, var(--nuansa));
+  --netral-23: color-mix(in srgb, var(--teks) 7.8%, var(--nuansa));
+  --netral-23-2: color-mix(in srgb, var(--teks) 7.8%, var(--nuansa));
+  --netral-25: color-mix(in srgb, var(--teks) 9.6%, var(--nuansa));
+  --netral-27: color-mix(in srgb, var(--teks) 11.4%, var(--nuansa));
+  --netral-28: color-mix(in srgb, var(--teks) 12.3%, var(--nuansa));
+  --netral-28-2: color-mix(in srgb, var(--teks) 12.3%, var(--nuansa));
+  --netral-29: color-mix(in srgb, var(--teks) 13.2%, var(--nuansa));
+  --netral-42: color-mix(in srgb, var(--teks) 24.9%, var(--nuansa));
+  --netral-47: color-mix(in srgb, var(--teks) 55%, var(--dasar));
+  --netral-49: color-mix(in srgb, var(--teks) 55%, var(--dasar));
+  --netral-6: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-6-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-6-3: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-63: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-64: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-65: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-67: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-68: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-7: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-7-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-74: color-mix(in srgb, var(--teks) 72%, var(--dasar));
+  --netral-8: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-8-2: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-8-3: color-mix(in srgb, var(--nuansa) 45%, var(--dasar));
+  --netral-84: color-mix(in srgb, var(--teks) 88%, var(--dasar));
+  --netral-89: var(--teks);
+  --netral-9: color-mix(in srgb, var(--teks) 0%, var(--nuansa));
+  --netral-90: var(--teks);
+  --netral-90-2: var(--teks);
+  --netral-94: var(--teks);
+  --netral-96: var(--teks);
+  --netral-96-2: var(--teks);
+}
+
+/* Kartu gradasi: tulisan dan garis di atasnya */
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) :is(:has(> .garis), .hero, .heroCuti, .slip-summary-box) { --putih: #ffffff; --kuning: #ffd36b; }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .heroCuti { background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .heroCuti .bar i { background: #ffffff; }
+:root[data-tema="daylight"] :is(:has(> .garis), .hero, .heroCuti, .slip-summary-box) { --putih: #2a2010; --kuning: #7a4300; color: #2a2010; }
+:root[data-tema="daylight"] .heroCuti .bar i { background: #2a2010; }
+
+/* Lembar pilih tema */
+#temaPilih { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.55); }
+#temaPilih > div { width: min(100%, 480px); display: grid; gap: 8px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--dasar); color: var(--teks); }
+#temaPilih b { font-size: 18px; }
+#temaPilih button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 16px; border: 2px solid var(--border); background: transparent; color: inherit; font: inherit; font-weight: 700; }
+#temaPilih button[aria-pressed="true"] { border-color: var(--pokok); }
+#temaPilih i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(128,128,128,.5); }
+
+/* Tanggal terpilih: berwarna lembut dengan garis tepi, bukan gelap */
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.on { background: color-mix(in srgb, var(--pokok) 18%, var(--nuansa)); color: var(--teks); box-shadow: inset 0 0 0 2px var(--pokok); }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.on .info { color: var(--pokok); }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.on .minus, :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.on em.st-OFF { color: var(--merah); }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.on em.st-OT { color: var(--hijau); }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.on em:is(.st-OW,.st-S,.st-CT,.st-CB,.st-BC) { color: var(--pokok); }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.on em:is(.st-PA,.st-PM,.st-MK) { color: var(--kuning); }
+
+/* Daylight: tombol kuning */
+:root[data-tema="daylight"] .btn-primary,
+:root[data-tema="daylight"] .job434-btn-input,
+:root[data-tema="daylight"] .job434-card.expanded .job434-num,
+:root[data-tema="daylight"] .job434-num.job434-date-badge,
+:root[data-tema="daylight"] .job-search-btn,
+:root[data-tema="daylight"] #kpiDl,
+:root[data-tema="daylight"] .nav-btn.active,
+:root[data-tema="daylight"] #toggleJamKerjaBtn,
+:root[data-tema="daylight"] .harini > button,
+:root[data-tema="daylight"] .atas .nav button[aria-label],
+:root[data-tema="daylight"] .pesan button,
+:root[data-tema="daylight"] .mode button.on,
+:root[data-tema="daylight"] .geser .bulat,
+:root[data-tema="daylight"] .halaman button,
+:root[data-tema="daylight"] #view-slip .period-tab.active,
+:root[data-tema="daylight"] .tanyaPin .utama,
+:root[data-tema="daylight"] .kartuPin .utama,
+:root[data-tema="daylight"] .cariCuti button,
+:root[data-tema="daylight"] .duaKolom .kiri > button.dipilih { background: #fccb3d !important; color: #2a2010 !important; }
+:root[data-tema="daylight"] .sek i,
+:root[data-tema="daylight"] .bar i.biru,
+:root[data-tema="daylight"] .heroCuti .bar i,
+:root[data-tema="daylight"] .duaKolom .btg i { background: #e0a400 !important; }
+:root[data-tema="daylight"] .btn-primary { background: #fccb3d; color: #2a2010; }
+:root[data-tema="daylight"] .duaKolom .kiri > button.dipilih :is(span, svg) { color: #2a2010 !important; }

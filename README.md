@@ -103,7 +103,7 @@ Buka satu file di GitHub, lalu pakai **Cari di halaman** dari menu browser (titi
 | `cookie`, `geolocation` | Tidak ada |
 | `indexedDB` | Hanya di `data.js`, tempat data disimpan di hape |
 
-Hasil di atas berlaku untuk versi sekarang (`pwa-61`). Kalau aplikasi diperbarui, angkanya bisa berubah.
+Hasil di atas berlaku untuk versi sekarang (`pwa-62`). Kalau aplikasi diperbarui, angkanya bisa berubah.
 
 </details>
 
@@ -182,6 +182,7 @@ Semua file ada di satu folder (tanpa subfolder) supaya mudah diunggah dari hape.
 |---|---|
 | `index.html` | Kerangka halaman |
 | `warna.css` | Semua warna. Warna pokok tema: `--pokok` |
+| `tema.css`, `tema.js` | Pilihan tema (Malam, Terang, Autumn, Winter, Daylight) |
 | `style.css` | Seluruh tampilan |
 | `galat.js` | Kotak galat merah di layar |
 | `aturan.js` | Hari libur, tarif dan gaji, shift, status, minggu ISO, hitung jam |
@@ -202,7 +203,7 @@ Semua file ada di satu folder (tanpa subfolder) supaya mudah diunggah dari hape.
 ### Cara update
 
 1. Di GitHub: **Add file → Upload files**, unggah file yang berubah (nama sama otomatis menimpa), lalu **Commit changes**.
-2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-61";` (jadi `pwa-62`, `pwa-63`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
+2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-62";` (jadi `pwa-63`, `pwa-64`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
 3. Kalau menambah file baru, tambahkan juga namanya ke daftar `FILE_APP` di `sw.js` dan ke `index.html`.
 4. Kalau suatu hari menambah fitur yang memakai internet atau meminta izin hape, **perbarui bagian "Apakah aplikasi ini aman?"** di README ini, supaya penjelasannya tetap jujur. Angka di tabel "Cara cek manual" juga ikut dicek ulang.
 
