@@ -1,6 +1,7 @@
 /* Pilihan tema. Malam = warna bawaan di warna.css. */
 :root[data-tema="terang"] {
   color-scheme: light;
+  --garis-kartu: #d5dae6;
   --dasar: #f6f7fb; --nuansa: #ffffff; --teks: #0f172a; --pokok: #0369b1; --pokok-2: #4f46e5;
   --di-pokok: #ffffff; --di-pokok-2: #ffffff; --di-pokok-3: #ffffff;
   --hero-1: #2453d6; --hero-tengah: #4a41cf; --hero-2: #6d35c9;
@@ -67,7 +68,8 @@
 }
 :root[data-tema="autumn"] {
   color-scheme: light;
-  --dasar: #f7efe4; --nuansa: #fbf3e8; --teks: #3a1f12; --pokok: #b8420f; --pokok-2: #9a3412;
+  --garis-kartu: #d9bc98;
+  --dasar: #f7efe4; --nuansa: #efdfc8; --teks: #3a1f12; --pokok: #b8420f; --pokok-2: #9a3412;
   --di-pokok: #ffffff; --di-pokok-2: #ffffff; --di-pokok-3: #ffffff;
   --hero-1: #9f3d17; --hero-tengah: #b4481a; --hero-2: #c2551c;
   --khusus-4ade80: #11703a; --khusus-f87171: #c01c34; --hijau-80: #11703a;
@@ -133,6 +135,7 @@
 }
 :root[data-tema="winter"] {
   color-scheme: light;
+  --garis-kartu: #8aaed3;
   --dasar: #b9d1e8; --nuansa: #dbeaf7; --teks: #0b1b3a; --pokok: #1d46c4; --pokok-2: #3730a3;
   --di-pokok: #ffffff; --di-pokok-2: #ffffff; --di-pokok-3: #ffffff;
   --hero-1: #1e3a8a; --hero-tengah: #1f4bb8; --hero-2: #2459d8;
@@ -199,6 +202,7 @@
 }
 :root[data-tema="daylight"] {
   color-scheme: light;
+  --garis-kartu: #ecd597;
   --dasar: #fdf6e3; --nuansa: #fffdf6; --teks: #2a2010; --pokok: #8a6100; --pokok-2: #92400e;
   --di-pokok: #ffffff; --di-pokok-2: #ffffff; --di-pokok-3: #ffffff;
   --hero-1: #ffe07a; --hero-tengah: #fed65c; --hero-2: #fccb3d;
@@ -313,3 +317,10 @@
 :root[data-tema="daylight"] .duaKolom .btg i { background: #e0a400 !important; }
 :root[data-tema="daylight"] .btn-primary { background: #fccb3d; color: #2a2010; }
 :root[data-tema="daylight"] .duaKolom .kiri > button.dipilih :is(span, svg) { color: #2a2010 !important; }
+
+/* Kartu dan kotak tanggal tema terang: warna kartu jelas plus garis tepi */
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) :is(.info, .duaKolom .kiri > button:not(.dipilih), .buka, .strip button:not(.on)) { background: var(--nuansa); box-shadow: inset 0 0 0 1px var(--garis-kartu); }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.malam:not(.on) { background: color-mix(in srgb, var(--pokok) 12%, var(--nuansa)); }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.kini:not(.on) { box-shadow: 0 0 0 2px var(--pokok); }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button em:not([class*="st-"]), :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button em.st-- { background: color-mix(in srgb, var(--garis-kartu) 40%, transparent); }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) :is(.info, .duaKolom .kiri > button:not(.dipilih)) { border: 1px solid var(--garis-kartu); }
