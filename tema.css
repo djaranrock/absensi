@@ -269,10 +269,10 @@
 }
 
 /* Kartu gradasi: tulisan dan garis di atasnya */
-:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) :is(:has(> .garis), .hero, .heroCuti, .slip-summary-box) { --putih: #ffffff; --kuning: #ffd36b; }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) :is(:has(> .garis), .hero, .heroCuti, .slip-summary-box, .duo2 > div, .total) { --putih: #ffffff; --kuning: #ffd36b; }
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .heroCuti { background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); }
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .heroCuti .bar i { background: #ffffff; }
-:root[data-tema="daylight"] :is(:has(> .garis), .hero, .heroCuti, .slip-summary-box) { --putih: #2a2010; --kuning: #7a4300; color: #2a2010; }
+:root[data-tema="daylight"] :is(:has(> .garis), .hero, .heroCuti, .slip-summary-box, .duo2 > div, .total) { --putih: #2a2010; --kuning: #7a4300; color: #2a2010; }
 :root[data-tema="daylight"] .heroCuti .bar i { background: #2a2010; }
 
 /* Lembar pilih tema */
@@ -324,3 +324,4 @@
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.kini:not(.on) { box-shadow: 0 0 0 2px var(--pokok); }
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button em:not([class*="st-"]), :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button em.st-- { background: color-mix(in srgb, var(--garis-kartu) 40%, transparent); }
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) :is(.info, .duaKolom .kiri > button:not(.dipilih)) { border: 1px solid var(--garis-kartu); }
+#temaPilih button svg { width: 22px; height: 22px; flex: none; }

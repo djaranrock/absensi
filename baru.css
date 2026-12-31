@@ -464,3 +464,11 @@ body:has(#view-info.active) header { display:none; }
 
 /* Edit Tanggal: kotak tanggal disamakan dengan pilihan di sebelahnya */
 #calEditDayBox { max-height:47px !important; box-sizing:border-box; height:47px !important; min-height:47px !important; padding:0 8px !important; font-size:13px !important; font-weight:400; white-space:nowrap; background:color-mix(in srgb, var(--dasar) 85%, var(--surface)); }
+
+/* Kartu ringkasan KPI dan Job: senada dengan kartu Absensi dan Upah */
+.duo2 > div, .total { background:linear-gradient(135deg,var(--hero-1),var(--hero-2)); color:var(--putih); }
+.duo2 .redup, .total .atasT .redup { color:color-mix(in srgb, var(--putih) 85%, transparent); }
+.duo2 strong, .total strong { display:inline-block; margin:4px 0; padding:0 10px; border-radius:12px; background:var(--netral-13-3); }
+.total > .bar { margin-top:2px; }
+:is(#view-kpi, .duo2) .bar, :is(#view-job, .total) .total .bar { background:color-mix(in srgb, var(--putih) 25%, transparent); }
+:is(#view-kpi, .duo2) .duo2 .bar i, :is(#view-job, .total) .total .bar i { background:var(--putih) !important; }

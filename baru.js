@@ -111,7 +111,7 @@ function minggu(k) {
   const merah = (k) => isCalendarOffDate(k) && !(isSaturdayNightOff(k) && !HOLIDAYS_ID[k] && !(appState.dateMeta[k] && appState.dateMeta[k].color === "red"));
   function gambar() {
     const now = new Date(), sel = new Date((appState.selectedDate || kunci(now)) + "T00:00:00");
-    judul.innerHTML = `<div><small>${HARI[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}</small><h1>Absensi</h1></div><span class="ikon"><button type="button" aria-label="Notifikasi (segera)">${svg("M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4")}</button><button type="button" aria-label="Ganti tema">${svg("M20 14A8 8 0 1110 4a7 7 0 0010 10z")}</button></span>`;
+    judul.innerHTML = `<div><small>${HARI[now.getDay()]}, ${now.getDate()} ${MONTHS[now.getMonth()]}</small><h1>Absensi</h1></div><span class="ikon"><button type="button" aria-label="Notifikasi (segera)">${svg("M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4")}</button><button type="button" aria-label="Ganti tema">${window.ikonTema()}</button></span>`;
     buka.innerHTML = svg(sebulan ? "M5 15l7-7 7 7" : "M5 9l7 7 7-7", 3.5);
     buka.setAttribute("aria-label", sebulan ? "Tutup kalender sebulan" : "Buka kalender sebulan");
     const tahun = [...$("yearSelect").options].map((o) => `<option ${Number(o.value) === sel.getFullYear() ? "selected" : ""}>${o.value}</option>`).join("");
