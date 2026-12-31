@@ -269,19 +269,16 @@
 }
 
 /* Kartu gradasi: tulisan dan garis di atasnya */
-:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) :is(:has(> .garis), .hero, .heroCuti, .slip-summary-box, .duo2 > div, .total) { --putih: #ffffff; --kuning: #ffd36b; }
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) :is(:has(> .garis), .hero, .heroCuti, .slip-summary-box) { --putih: #ffffff; --kuning: #ffd36b; }
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .heroCuti { background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); }
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .heroCuti .bar i { background: #ffffff; }
-:root[data-tema="daylight"] :is(:has(> .garis), .hero, .heroCuti, .slip-summary-box, .duo2 > div, .total) { --putih: #2a2010; --kuning: #7a4300; color: #2a2010; }
+:root[data-tema="daylight"] :is(:has(> .garis), .hero, .heroCuti, .slip-summary-box) { --putih: #2a2010; --kuning: #7a4300; color: #2a2010; }
 :root[data-tema="daylight"] .heroCuti .bar i { background: #2a2010; }
 
-/* Lembar pilih tema */
-#temaPilih { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.55); }
-#temaPilih > div { width: min(100%, 480px); display: grid; gap: 8px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--dasar); color: var(--teks); }
-#temaPilih b { font-size: 18px; }
-#temaPilih button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 16px; border: 2px solid var(--border); background: transparent; color: inherit; font: inherit; font-weight: 700; }
-#temaPilih button[aria-pressed="true"] { border-color: var(--pokok); }
-#temaPilih i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(128,128,128,.5); }
+/* Kartu KPI dan Job: --kuning tidak diganti, supaya angka di kotak terang tetap terbaca */
+:root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) :is(.duo2 > div, .total) { --putih: #ffffff; }
+:root[data-tema="daylight"] :is(.duo2 > div, .total) { --putih: #2a2010; color: #2a2010; }
+
 
 /* Tanggal terpilih: berwarna lembut dengan garis tepi, bukan gelap */
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.on { background: color-mix(in srgb, var(--pokok) 18%, var(--nuansa)); color: var(--teks); box-shadow: inset 0 0 0 2px var(--pokok); }
@@ -324,4 +321,10 @@
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button.kini:not(.on) { box-shadow: 0 0 0 2px var(--pokok); }
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button em:not([class*="st-"]), :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) .strip button em.st-- { background: color-mix(in srgb, var(--garis-kartu) 40%, transparent); }
 :root:is([data-tema="terang"],[data-tema="autumn"],[data-tema="winter"],[data-tema="daylight"]) :is(.info, .duaKolom .kiri > button:not(.dipilih)) { border: 1px solid var(--garis-kartu); }
-#temaPilih button svg { width: 22px; height: 22px; flex: none; }
+
+/* Warna ikon tombol tema ikut temanya */
+#view-calendar .judul .ikon button[aria-label="Ganti tema"] { color:#7dd3fc; }
+:root[data-tema="terang"] #view-calendar .judul .ikon button[aria-label="Ganti tema"] { color:#4a41cf; }
+:root[data-tema="autumn"] #view-calendar .judul .ikon button[aria-label="Ganti tema"] { color:#a63a0c; }
+:root[data-tema="winter"] #view-calendar .judul .ikon button[aria-label="Ganti tema"] { color:#1d46c4; }
+:root[data-tema="daylight"] #view-calendar .judul .ikon button[aria-label="Ganti tema"] { color:#8a5a00; }
