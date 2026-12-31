@@ -410,6 +410,10 @@ body:has(#view-calendar.active.mingguan) { padding-bottom: calc(env(safe-area-in
 .duaKolom .kiri > button.dipilih { background:var(--accent); border-color:var(--accent); color:var(--di-pokok); }
 .duaKolom .kiri > button.dipilih .ubin svg, .duaKolom .kiri > button.dipilih .ubin span { color:var(--di-pokok) !important; }
 .cariCuti button:disabled { background:var(--netral-23-2); color:var(--netral-63); }
+.cariCuti.navTahun { margin:10px 0; gap:6px; } .navTahun > button { flex:none; width:40px; } .navTahun > .tahun { margin:0; min-width:0; }
+.navTahun .tahun button { width:auto; height:auto; min-height:40px; border:1px solid var(--netral-23-2); border-radius:12px; background:var(--netral-13-3); color:var(--netral-96); white-space:nowrap; }
+.navTahun .tahun button.on { border-color:var(--accent); background:color-mix(in srgb, var(--pokok) 14.9%, transparent); } .navTahun .tahun b { display:inline; }
+.kananSaja .cariCuti.navTahun { margin:4px 0; gap:4px; } .kananSaja .navTahun > button { width:28px; height:30px; } .kananSaja .navTahun .tahun { gap:3px; } .kananSaja .navTahun .tahun button { width:auto; height:30px; min-height:0; padding:0; border-radius:10px; }
 
 /* pwa-54: 4 kotak info, sejajar 4 tombol */
 .duaKolom .info { justify-content:space-evenly; padding:4px 12px; }

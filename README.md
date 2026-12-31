@@ -103,7 +103,7 @@ Buka satu file di GitHub, lalu pakai **Cari di halaman** dari menu browser (titi
 | `cookie`, `geolocation` | Tidak ada |
 | `indexedDB` | Hanya di `data.js`, tempat data disimpan di hape |
 
-Hasil di atas berlaku untuk versi sekarang (`pwa-63`). Kalau aplikasi diperbarui, angkanya bisa berubah.
+Hasil di atas berlaku untuk versi sekarang (`pwa-64`). Kalau aplikasi diperbarui, angkanya bisa berubah.
 
 </details>
 
@@ -203,7 +203,7 @@ Semua file ada di satu folder (tanpa subfolder) supaya mudah diunggah dari hape.
 ### Cara update
 
 1. Di GitHub: **Add file → Upload files**, unggah file yang berubah (nama sama otomatis menimpa), lalu **Commit changes**.
-2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-63";` (jadi `pwa-64`, `pwa-65`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
+2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-64";` (jadi `pwa-65`, `pwa-66`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
 3. Kalau menambah file baru, tambahkan juga namanya ke daftar `FILE_APP` di `sw.js` dan ke `index.html`.
 4. Kalau suatu hari menambah fitur yang memakai internet atau meminta izin hape, **perbarui bagian "Apakah aplikasi ini aman?"** di README ini, supaya penjelasannya tetap jujur. Angka di tabel "Cara cek manual" juga ikut dicek ulang.
 

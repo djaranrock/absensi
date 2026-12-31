@@ -712,7 +712,10 @@ function minggu(k) {
       const sisa = info(pilih).cycleRemaining, akhir = t() ? info(pilih).cycleEnd : "";
       const dari = Math.max(12, getEffectiveHakCutiForCycleYear(pilih));
       isi += kartu(sisa, dari, `CT ${pilih}`, pilih === aktif ? "Aktif" : pilih < aktif ? "Lewat" : "Belum turun", akhir ? ` · s.d. ${tgl(akhir)}` : "");
-      isi += `<div class="tahun">${[-2, -1, 0, 1, 2, 3].map((g) => { const y = aktif + g, s = info(y).cycleRemaining; return `<button type="button" data-th="${y}" class="${y === pilih ? "on" : ""}">${y} <b>${s > 0 ? "+" : ""}${s}</b></button>`; }).join("")}</div>`;
+      // 3 tahun cuti: sebelum, yang dipilih (tengah), sesudah; panah geser 1 tahun
+      const tahunBtn = (y) => { const s = info(y).cycleRemaining; return `<button type="button" data-th="${y}" class="${y === pilih ? "on" : ""}">${y} <b>${s > 0 ? "+" : ""}${s}</b></button>`; };
+      const geser = (arah, label, path) => `<button type="button" data-geser="${arah}" aria-label="${label}">${ikonSvg(path, 3)}</button>`;
+      isi += `<div class="cariCuti navTahun">${geser(-1, "Tahun cuti sebelumnya", "M15 5l-7 7 7 7")}<div class="tahun">${[pilih - 1, pilih, pilih + 1].map(tahunBtn).join("")}</div>${geser(1, "Tahun cuti berikutnya", "M9 5l7 7-7 7")}</div>`;
       const pakai = cutiEntri().filter(([k, e]) => (e.leaveType === "BC" ? Number(e.bcYear) === pilih : e.leaveType === "CT" && getCutiCycleYearForDateKey(k, t()) === pilih));
       isi += cari(pakai, `Riwayat ${pilih}`);
     } else {
@@ -731,7 +734,10 @@ function minggu(k) {
     if (!b) return;
     ev.stopPropagation();
     if (b.dataset.tab) { tab = b.dataset.tab; posisi = -1; gambar(); syncCutiUI(); }
-    else if (b.dataset.th) { pilih = Number(b.dataset.th); posisi = -1; gambar(); }
+    else if (b.dataset.th || b.dataset.geser) {
+      pilih = b.dataset.th ? Number(b.dataset.th) : pilih + Number(b.dataset.geser);
+      posisi = -1; gambar();
+    }
     else if (b.dataset.cari && riwayat.length) {
       const arah = Number(b.dataset.cari), n = riwayat.length;
       posisi = posisi < 0 ? (arah < 0 ? n - 1 : 0) : (posisi + arah + n) % n;

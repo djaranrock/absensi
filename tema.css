@@ -309,7 +309,7 @@
 :root[data-tema="daylight"] #view-slip .period-tab.active,
 :root[data-tema="daylight"] .tanyaPin .utama,
 :root[data-tema="daylight"] .kartuPin .utama,
-:root[data-tema="daylight"] .cariCuti button,
+:root[data-tema="daylight"] .cariCuti > button,
 :root[data-tema="daylight"] .duaKolom .kiri > button.dipilih { background: #fccb3d !important; color: #2a2010 !important; }
 :root[data-tema="daylight"] .sek i,
 :root[data-tema="daylight"] .bar i.biru,
