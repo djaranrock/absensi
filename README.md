@@ -84,7 +84,7 @@ katakan dengan jelas. Tutup dengan kesimpulan: aman atau tidak, beserta alasanny
 #### Langkah 3: Cocokkan jawaban AI dengan yang seharusnya
 
 - Tidak ada pengiriman data ke luar. Satu-satunya aktivitas jaringan ada di `sw.js`, yaitu mengambil file aplikasi dari situs ini sendiri supaya bisa dipakai offline.
-- Tidak ada permintaan izin perangkat dan tidak ada login. Kolom `password` hanya untuk PIN lokal di `baru.js`.
+- Tidak ada permintaan izin perangkat dan tidak ada login. Kolom PIN lokal di `baru.js` berupa kolom angka yang disamarkan; tipe `password` cuma jadi cadangan di browser lama.
 - Data hanya disimpan di hape (IndexedDB, dan `localStorage` untuk data versi lama dan mode darurat).
 
 Catatan: AI bisa keliru. Karena itu minta bukti nama file dan nomor baris, dan kalau mau lebih yakin, tanya **dua AI yang berbeda**.
@@ -99,11 +99,11 @@ Buka satu file di GitHub, lalu pakai **Cari di halaman** dari menu browser (titi
 | `fetch` | Hanya ada di `sw.js`, untuk mengambil file aplikasi dari situs sendiri |
 | `XMLHttpRequest`, `WebSocket`, `sendBeacon` | Tidak ada |
 | `eval(` | Tidak ada |
-| `password` | Hanya di `baru.js`, untuk kolom PIN |
+| `password` | Hanya di `baru.js`, cadangan kolom PIN untuk browser lama |
 | `cookie`, `geolocation` | Tidak ada |
 | `indexedDB` | Hanya di `data.js`, tempat data disimpan di hape |
 
-Hasil di atas berlaku untuk versi sekarang (`pwa-66`). Kalau aplikasi diperbarui, angkanya bisa berubah.
+Hasil di atas berlaku untuk versi sekarang (`pwa-67`). Kalau aplikasi diperbarui, angkanya bisa berubah.
 
 </details>
 
@@ -203,7 +203,7 @@ Semua file ada di satu folder (tanpa subfolder) supaya mudah diunggah dari hape.
 ### Cara update
 
 1. Di GitHub: **Add file → Upload files**, unggah file yang berubah (nama sama otomatis menimpa), lalu **Commit changes**.
-2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-66";` (jadi `pwa-67`, `pwa-68`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
+2. **Selalu naikkan nomor versi** di `sw.js`, pada baris `const VERSI = "pwa-67";` (jadi `pwa-68`, `pwa-69`, dan seterusnya). Tanpa ini, hape pengguna tidak tahu ada versi baru.
 3. Kalau menambah file baru, tambahkan juga namanya ke daftar `FILE_APP` di `sw.js` dan ke `index.html`.
 4. Kalau suatu hari menambah fitur yang memakai internet atau meminta izin hape, **perbarui bagian "Apakah aplikasi ini aman?"** di README ini, supaya penjelasannya tetap jujur. Angka di tabel "Cara cek manual" juga ikut dicek ulang.
 

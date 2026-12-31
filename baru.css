@@ -296,7 +296,12 @@ body:has(#view-slip.active) header { display:none; }
 .tanyaPin input, .kartuPin input { width:130px; min-height:44px; text-align:center; font-size:22px; letter-spacing:8px; border-radius:14px; border:1px solid var(--netral-23-2); background:var(--netral-10-2); color:var(--netral-96); }
 .kartuPin input::placeholder { font-size:13px; letter-spacing:0; }
 .kartuPin { margin-bottom:12px; padding:14px; } .kartuPin p { user-select:none; -webkit-user-select:none; touch-action:none; padding:6px 0; }
-.kartuPin .hapusPin { background:none; color:var(--merah); padding-left:0; } .kartuPin [hidden] { display:none; }
+.tanyaPin input.samar, .kartuPin input.samar { -webkit-text-security:disc; }
+.kartuPin .saklarPin { display:flex; width:100%; justify-content:space-between; align-items:center; margin:8px 0 0; padding:8px 0; background:none; }
+.saklarPin i { position:relative; width:48px; height:28px; border-radius:99px; background:var(--netral-23-2); border:1px solid var(--netral-63); }
+.saklarPin i::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:var(--netral-63); transition:left .15s; }
+.saklarPin[aria-checked="true"] i { background:var(--accent); border-color:var(--accent); } .saklarPin[aria-checked="true"] i::after { left:23px; background:var(--di-pokok); }
+.kartuPin [hidden] { display:none; }
 /* slip lebih terang, garis jelas */
 .slip-grid-2col .slip-subbox { background:var(--netral-18); border:1px solid var(--netral-42); }
 .slip-grid-2col .slip-subbox > * { border-color:var(--netral-49); }
