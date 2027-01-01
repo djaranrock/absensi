@@ -45,8 +45,8 @@ Wajar kalau kamu ragu memasang aplikasi dari link yang belum kamu kenal. Di bawa
 
 #### Langkah 1: Berikan kodenya ke AI
 
-File yang perlu dicek: `index.html`, `sw.js`, `manifest.json`, `galat.js`, `data.js`, `backup.js`, `aturan.js`, `cuti.js`, `kalender.js`, `slip.js`, `job.js`, `kpi.js`, `app.js`, `baru.js`, `revisi.js`.
-(`warna.css`, `style.css` dan `baru.css` hanya tampilan, dan file `.png` hanya gambar ikon.)
+File yang perlu dicek: `index.html`, `sw.js`, `manifest.json`, `galat.js`, `data.js`, `backup.js`, `aturan.js`, `cuti.js`, `kalender.js`, `slip.js`, `job.js`, `kpi.js`, `app.js`, `baru.js`, `revisi.js`, `tema.js`.
+(`warna.css`, `tema.css`, `style.css` dan `baru.css` hanya tampilan, dan file `.png` hanya gambar ikon.)
 
 **Cara A: kalau AI-mu bisa membuka link.** Berikan link mentah (raw) tiap file. Bentuknya:
 
